@@ -1,0 +1,131 @@
+k PASS 108316 /10^6
+g PASS 113888 /10^6
+PASS 15 500 margin > 336 / 10^7
+PASS 500 1000 margin > 434 / 10^7
+PASS 1000 1500 margin > 528 / 10^7
+PASS 1500 2000 margin > 630 / 10^7
+PASS 2000 2500 margin > 728 / 10^7
+PASS 2500 3000 margin > 824 / 10^7
+PASS 3000 3500 margin > 824 / 10^7
+PASS 3500 4000 margin > 831 / 10^7
+PASS 4000 4500 margin > 837 / 10^7
+PASS 4500 5000 margin > 837 / 10^7
+PASS 5000 5500 margin > 824 / 10^7
+PASS 5500 6000 margin > 824 / 10^7
+PASS 6000 6500 margin > 832 / 10^7
+PASS 6500 7000 margin > 834 / 10^7
+Tail guard passed 15
+Tail guard passed 500
+Tail guard passed 1000
+Tail guard passed 1500
+Tail guard passed 2000
+Tail guard passed 2500
+Tail guard passed 3000
+Tail guard passed 3500
+Tail guard passed 4000
+Tail guard passed 4500
+Tail guard passed 5000
+Tail guard passed 5500
+Tail guard passed 6000
+Tail guard passed 6500
+Tail guard passed 7000
+Tail caps passed 23
+PASS 80 count 1211
+PASS 90 count 2422
+PASS 100 count 3629
+PASS 110 count 4836
+PASS 120 count 6051
+PASS 130 count 7263
+PASS 140 count 8474
+PASS 150 count 9685
+PASS 160 count 10895
+PASS 170 count 12100
+PASS 180 count 13300
+PASS 190 count 14496
+PASS 200 count 15692
+PASS 210 count 16888
+PASS 220 count 18084
+PASS 230 count 19280
+PASS 240 count 20484
+PASS 250 count 21696
+PASS 260 count 22906
+PASS 270 count 24114
+PASS 280 count 25321
+PASS 290 count 26527
+PASS 300 count 27730
+PASS 310 count 28934
+PASS 320 count 30138
+PASS 325 count 31323
+PASS 500 count 1185
+PASS 1000 count 2382
+PASS 1500 count 3569
+PASS 2000 count 4752
+PASS 2500 count 5931
+PASS 3000 count 7111
+PASS 3500 count 8291
+PASS 4000 count 9471
+PASS 4500 count 10650
+PASS 5000 count 11830
+PASS 5500 count 13010
+PASS 6000 count 14191
+PASS 6500 count 15377
+PASS 7000 count 16563
+Covered all 1120 pairs of parameter intervals and mean intervals
+Checked all 56 recorded ranges with 1705959 accepted outer boxes and 2055734916 inner evaluations.
+PASS k70_15 kmix 27 boxes 6557 visited 13098 tree 10815 eval 8964088 t 15.10
+PASS k130_0 main 27 boxes 8027 visited 16020 tree 35277 eval 9021897 t 13.42
+PASS k140_0 main 27 boxes 7367 visited 14700 tree 11973 eval 8975112 t 12.63
+PASS k70_0 main 14 boxes 6679 visited 13340 tree 19847 eval 9251879 t 14.24
+PASS k120_0 main 27 boxes 13231 visited 26428 tree 36501 eval 12344251 t 18.80
+PASS k110_0 main 27 boxes 9896 visited 19758 tree 38477 eval 13310136 t 20.46
+PASS k170_0 main 27 boxes 7730 visited 15426 tree 39619 eval 7532946 t 11.41
+PASS k90_0 main 27 boxes 12721 visited 25408 tree 26883 eval 17518617 t 26.86
+PASS k80_0 main 27 boxes 12539 visited 25044 tree 15971 eval 16333787 t 25.17
+PASS k160_0 main 27 boxes 7880 visited 15726 tree 5511 eval 7265380 t 11.05
+PASS k150_0 main 27 boxes 8981 visited 17928 tree 30659 eval 8646173 t 13.45
+PASS k210_0 main 27 boxes 5664 visited 11294 tree 7683 eval 5859361 t 8.91
+PASS k220_0 main 27 boxes 5772 visited 11510 tree 24745 eval 5907797 t 8.70
+PASS k200_0 main 27 boxes 5926 visited 11818 tree 28959 eval 5892275 t 8.84
+PASS k180_0 main 27 boxes 20595 visited 41156 tree 35843 eval 15287038 t 24.19
+PASS k100_0 main 27 boxes 13224 visited 26414 tree 36935 eval 19207805 t 29.96
+PASS k250_0 main 27 boxes 3602 visited 7170 tree 28685 eval 4026143 t 5.27
+PASS k260_0 main 27 boxes 3557 visited 7080 tree 23369 eval 4132679 t 5.16
+PASS k230_0 main 27 boxes 7055 visited 14076 tree 21665 eval 5969102 t 9.02
+PASS k310_0 main 27 boxes 3568 visited 7102 tree 34297 eval 4304644 t 6.10
+PASS k300_0 main 27 boxes 4304 visited 8574 tree 30621 eval 4810649 t 6.86
+PASS k280_0 main 27 boxes 5554 visited 11074 tree 27763 eval 6036954 t 8.80
+PASS k240_0 main 27 boxes 4726 visited 9418 tree 33323 eval 4894727 t 6.97
+PASS k270_0 main 27 boxes 3277 visited 6520 tree 16633 eval 3952149 t 5.24
+PASS k190_0 main 27 boxes 13518 visited 27002 tree 11421 eval 9279765 t 15.51
+PASS k320_0 main 27 boxes 2442 visited 4850 tree 20165 eval 3070823 t 4.26
+PASS k290_0 main 27 boxes 4804 visited 9574 tree 35239 eval 5199809 t 7.50
+PASS g1000_20 lift 27 boxes 9612 visited 19200 tree 20885 eval 38013692 t 69.19
+PASS g500_20 lift 27 boxes 71834 visited 143644 tree 1729 eval 93479695 t 169.32
+PASS g15_0 fast 13 boxes 135008 visited 269914 tree 3047 eval 111693151 t 136.20
+PASS g1500_21 lift 27 boxes 5888 visited 11754 tree 37833 eval 15557097 t 27.84
+PASS g500_16 eff 19 boxes 33225 visited 66438 tree 34523 eval 98231110 t 161.45
+PASS g2000_17 slope 19 boxes 6647 visited 13286 tree 29789 eval 19706727 t 34.44
+PASS g500_0 fast 15 boxes 214667 visited 429296 tree 3709 eval 121429655 t 188.92
+PASS g2000_0 fast 16 boxes 27758 visited 55474 tree 3797 eval 32325545 t 46.39
+PASS g2000_20 eff 27 boxes 15073 visited 30126 tree 9405 eval 17060234 t 42.56
+PASS g15_17 eff 27 boxes 42214 visited 84372 tree 8411 eval 180784012 t 277.35
+PASS g2500_20 lift 27 boxes 3360 visited 6696 tree 783 eval 8676364 t 16.08
+PASS g2500_17 fast 19 boxes 8621 visited 17234 tree 30723 eval 13337019 t 22.38
+PASS g1500_0 eff 20 boxes 67106 visited 134160 tree 18461 eval 122869389 t 227.93
+PASS g2500_0 fast 16 boxes 21015 visited 41988 tree 24663 eval 27282353 t 38.04
+PASS g3500_21 lift 27 boxes 3114 visited 6206 tree 30609 eval 7629085 t 14.13
+PASS g3000_23 lift 27 boxes 2688 visited 5364 tree 2411 eval 8666575 t 16.26
+PASS g1000_0 eff 19 boxes 59196 visited 118342 tree 10423 eval 140385028 t 223.86
+PASS g5500_21 lift 27 boxes 2066 visited 4110 tree 7691 eval 5098769 t 9.11
+PASS g15_14 fast 16 boxes 200684 visited 401344 tree 26011 eval 182918058 t 334.80
+PASS g6000_21 lift 27 boxes 2975 visited 5928 tree 28081 eval 6750845 t 11.05
+PASS g5500_0 mix 20 boxes 24213 visited 48374 tree 36333 eval 35306961 t 59.36
+PASS g6500_21 lift 27 boxes 3056 visited 6090 tree 11321 eval 6752556 t 11.46
+PASS g5000_0 mix 27 boxes 70701 visited 141332 tree 3763 eval 57806937 t 113.37
+PASS g4500_0 mix 27 boxes 78959 visited 157848 tree 25739 eval 62287714 t 124.43
+PASS g4000_0 mix 27 boxes 78109 visited 156148 tree 36007 eval 68105297 t 134.69
+PASS g3000_0 mix 22 boxes 84252 visited 168446 tree 11861 eval 70167393 t 145.07
+PASS g6500_0 mix 20 boxes 54955 visited 109858 tree 34397 eval 48916968 t 97.01
+PASS g3500_0 mix 20 boxes 113002 visited 225952 tree 18523 eval 104510858 t 207.00
+PASS g6000_0 mix 20 boxes 56765 visited 113478 tree 19589 eval 122989843 t 212.64
+All split comparisons passed.

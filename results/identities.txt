@@ -1,0 +1,2 @@
+Exact split and curvature identities passed.
+All 42 spline tables passed exact knot checks and binary conversion bounds.

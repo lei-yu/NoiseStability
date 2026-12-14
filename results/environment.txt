@@ -1,0 +1,5 @@
+Python 3.12.16
+NumPy 2.3.5
+SymPy 1.14.0
+Machine x86_64
+g++ (Debian 14.2.0-19) 14.2.0

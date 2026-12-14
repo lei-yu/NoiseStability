@@ -1,0 +1,4004 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\IfFileExists{newtxtext.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{lmodern}}
+\usepackage{microtype}
+\usepackage{booktabs,array,longtable,enumitem}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\definecolor{CASgreen}{RGB}{34,105,68}
+\newcommand{\CASmark}[1]{\ensuremath{\;{\color{CASgreen}\clubsuit_{\scriptscriptstyle\mathrm{#1}}}}}
+\newcommand{\CASbody}[1]{\hypertarget{proof-#1}{\hyperlink{index-#1}{\CASmark{#1}}}}
+\newcommand{\CASrow}[1]{\hypertarget{index-#1}{\hyperlink{proof-#1}{\CASmark{#1}}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{claim}{Claim}
+\newtheorem{conjecture}{Conjecture}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt plus .5pt minus .25pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Noise Stability on the Hypercube: Order 1/2},
+ pdfauthor={Lei Yu},pdfsubject={One-sided noise stability of balanced Boolean functions}}
+\begin{document}
+\title{Noise Stability on the Hypercube: Order $1/2$}
+\author{Lei Yu\thanks{L. Yu is with the School of Statistics and Data Science, LPMC, KLMDASR,
+and LEBPS, Nankai University, Tianjin 300071, China (e-mail: leiyu@nankai.edu.cn).}}
+\date{}
+\maketitle
+
+\begin{abstract}
+We present a proof of 
+the one-sided $1/2$-stability conjecture which states that dictators
+minimize $\E\sqrt{T_\rho f}$ for every dimension and every correlation. Here, 
+$f$ is a balanced Boolean function on the discrete hypercube and 
+$T_\rho$ is the Bonami--Beckner noise operator. 
+At interior positive
+correlations the only minimizers are dictators. 
+%A two-point
+%interpolation argument gives dictator optimality for one-sided Tsallis
+%stability of every order in $[1/2,2]$, including Shannon entropy
+%stability at order one. 
+\end{abstract}
+\noindent\textbf{Keywords.} Noise stability, Boolean functions, noise
+operators, Tsallis stability, isoperimetry, reverse hypercontractivity.
+
+\noindent\textbf{Mathematics Subject Classification (2020).}
+60E15, 94A17, 42C10, 65G30.
+
+\section{Introduction}\label{sec:intro}
+
+Let $X=(X_1,\ldots,X_n)$ be uniformly distributed on $\{-1,1\}^n$.
+For $0\le\rho\le1$, obtain $Y$ from $X$ by flipping each coordinate
+independently with probability $p=(1-\rho)/2$. The Bonami--Beckner
+noise operator is defined by
+\begin{equation}\label{eq:noise}
+ T_\rho f(x)=\E[f(Y)\mid X=x].
+\end{equation}
+For a Boolean function $f\colon\{-1,1\}^n\to\{0,1\}$, this quantity
+is the posterior probability of the event $f(Y)=1$ given $X=x$.
+We say that $f$ is \emph{balanced} if $\E f=1/2$. A function of
+the form $d(x)=(1\pm x_i)/2$ is called a \emph{dictator}.
+
+For $\alpha>0$, the $\alpha$-stability of $f$ is the power moment
+$\E[(T_\rho f)^\alpha]$. We use the notation
+\begin{equation}\label{eq:dictator-benchmark}
+ q=\bar p=1-p=\frac{1+\rho}{2},\qquad
+ s=2\sqrt{pq}=\sqrt{1-\rho^2},\qquad
+ M_\alpha(\rho)=\frac{p^\alpha+q^\alpha}{2}.
+\end{equation}
+The posterior probability for a dictator takes the two values $p,q$
+with equal probabilities. Hence its $\alpha$-stability is
+$M_\alpha(\rho)$. The question is whether a balanced Boolean function
+can have a smaller power moment when $0<\alpha<1$, or a larger one
+when $1<\alpha<2$.
+ 
+\subsection{The one-sided problem and the main results}
+
+The following two conjectures concern a single output value of $f$.
+
+\begin{conjecture}[$1/2$-stability {\cite{Yu}}]\label{conj:main}
+For every balanced Boolean function $f$ and every $0\le\rho\le1$,
+\begin{equation}\label{eq:target}
+ \E[(T_\rho f)^\alpha]\ge M_\alpha(\rho),
+ \qquad \tfrac12\le\alpha<1 .
+\end{equation}
+\end{conjecture}
+\begin{conjecture}[Li--M\'edard {\cite{LiMedard}}]\label{conj:main2}
+For every balanced Boolean function $f$ and every $0\le\rho\le1$,
+the reverse of \eqref{eq:target} holds for $1<\alpha<2$.
+\end{conjecture}
+
+Our main result establishes the lower endpoint of
+\cref{conj:main}. It also shows that this endpoint is sharp.
+
+\begin{theorem}[One-sided half-order stability]\label{thm:main}
+For every $n\ge1$, every balanced Boolean function $f$ on
+$\{-1,1\}^n$, and every $0\le\rho\le1$,
+\begin{equation}\label{eq:main}
+ \E\sqrt{T_\rho f}\ \ge\ \frac{\sqrt p+\sqrt q}{2}
+   =\frac{\sqrt{1+\sqrt{1-\rho^2}}}{2}.
+\end{equation}
+If $0<\rho<1$, equality holds if and only if $f$ is a dictator.
+For each $0<\alpha<1/2$, there is an odd dimension in which the
+majority function has strictly smaller $\alpha$-stability than a
+dictator for all $\rho<1$ sufficiently close to one.
+\end{theorem}
+
+For $0\le t\le1$ define the Tsallis kernel
+\begin{equation}\label{eq:tsallis}
+ H_\alpha(t)=
+ \begin{cases}
+ (t^\alpha-t)/(\alpha-1),&\alpha\ne1,\\
+ t\log t,&\alpha=1 ,
+ \end{cases}
+\end{equation}
+where $0\log0=0$. Logarithms are natural unless a base is indicated.
+Since $\E T_\rho f=1/2$, maximizing $\E H_\alpha(T_\rho f)$
+amounts to minimizing $\alpha$-stability below one and maximizing
+it above one.
+
+\begin{theorem}[One-sided Tsallis stability]\label{thm:tsallis}
+For every balanced Boolean function $f$, every $0\le\rho\le1$ and
+every $1/2\le\alpha\le2$,
+\begin{equation}\label{eq:tsallis-main}
+ \E H_\alpha(T_\rho f)\le\frac{H_\alpha(p)+H_\alpha(q)}2 .
+\end{equation}
+For $0<\rho<1$ the equality cases are precisely the dictators.
+In particular, both \cref{conj:main,conj:main2} hold, and
+\begin{equation}\label{eq:Shannon}
+ \E[(T_\rho f)\log(T_\rho f)]\le\frac{p\log p+q\log q}{2}.
+\end{equation}
+\end{theorem}
+
+Every balanced function attains equality at $\rho=0,1$.
+The statements extend to $-1\le\rho<0$ by
+$T_{-\rho}f(x)=T_\rho f(-x)$. Throughout the proof we restrict
+attention to nonnegative correlations.
+
+\subsection{Motivation and related work}\label{subsec:motivations}
+
+At order two, the problem asks how well one can predict a bit from a
+noisy observation of the input. The maximal-correlation inequality
+of Witsenhausen~\cite{witsenhausen1975sequences}, or the Fourier
+representation of the noise operator, gives dictator optimality.
+For integer $k\ge2$, take $k$ conditionally independent copies
+$Y^{(1)},\ldots,Y^{(k)}$ of $Y$ given $X$. Then
+\[
+ \E[(T_\rho f)^k]
+   =\Pp\{f(Y^{(1)})=\cdots=f(Y^{(k)})=1\}.
+\]
+Adding the analogous probability for zero gives the probability of
+agreement in non-interactive correlation distillation
+\cite{mossel2005coin,LiMedard}. The distinction between one output and
+both outputs persists for nonintegral orders.
+
+At order one, Courtade and Kumar~\cite{CK} asked which Boolean
+function maximizes $I(X;f(Y))$. For a balanced function, writing
+$Z=T_\rho f(X)$, one has
+\begin{equation}\label{eq:info}
+ I(X;f(Y))=\log2+\E[Z\log Z+(1-Z)\log(1-Z)] .
+\end{equation}
+Applying \eqref{eq:Shannon} to $f$ and $1-f$ separately gives
+$I(X;f(Y))\le\log2+p\log p+q\log q$.
+The two separate bounds retain information that is lost when only
+the sum in \eqref{eq:info} is controlled. For earlier work on this
+problem, see \cite{samorodnitsky2016entropy,YuPhi,Yu} and the more recent work of
+\cite{Chen,KT,MB,KramerSaglam,OpenAI2}.
+Li and M\'edard~\cite{LiMedard} related one-sided power stability to
+the Shannon functional, and Barnes and \"Ozg\"ur~\cite{BarnesOzgur}
+studied the corresponding symmetric exponent transfer.
+
+At order $1/2$,
+Javanmard, Mirrokni and Woodruff~\cite{JMW}  and, independently,   Chen, Watanabe and Yu~\cite{CWY}established the symmetric
+inequality
+\[
+ \E\big[\sqrt Z+\sqrt{1-Z}\big]\ge\sqrt p+\sqrt q .
+\]
+For $f(-x)=1-f(x)$ the two expectations coincide, but balance alone
+does not force the posterior law to be symmetric. We give an example
+below in which even the leading corrections to the two expectations
+are different. The result in \cite{JMW} also treats the symmetric
+problem up to order nine.
+
+A difficulty with deducing a one-sided bound from a Hellinger
+estimate can be seen by putting $h(t)=2\sqrt{t(1-t)}$. Then
+$\sqrt t+\sqrt{1-t}=\sqrt{1+h(t)}$.
+A minorant of $\sqrt t$ formed from a multiple of $h$, a function odd
+about $1/2$, and an affine term, with contact at $p,q$, would give
+an affine minorant of $u\mapsto\sqrt{1+u}$ touching at $u=s$.
+Strict concavity rules this out for $0<s<1$.
+The earlier one-sided result~\cite{Yu78} used asymmetric Hellinger
+kernel estimates~\cite{OpenAI} to prove the inequality at order
+$7/8$. Interpolation then gave the orders in $[7/8,2]$, including
+the Li--M\'edard conjecture and the Shannon case. The new range in
+\cref{thm:tsallis} is $[1/2,7/8)$. We prove the half-order estimate
+directly, without assuming a Hellinger contraction inequality or
+invoking the symmetric theorem.
+
+There is also a geometric reason to single out the square root.
+For $A\subseteq\{-1,1\}^n$, let $d_A(x)$ denote the number of
+neighbors of $x$ in $A$. For each fixed dimension and $0<\alpha<1$,
+\begin{equation}\label{eq:expansion}
+ \E[(T_{1-2p}\one_A)^\alpha]
+ =\Pp(A)+p^\alpha\E[\one_{A^c}d_A^\alpha]+o(p^\alpha)
+ \qquad(p\downarrow0).
+\end{equation}
+Thus the first correction to the noiseless value measures the
+boundary from the outside of the set. At half volume, \eqref{eq:main}
+implies $\E[\one_{A^c}\sqrt{d_A}]\ge1/2$.
+This boundary inequality is the half-volume case of the sharp
+small-set inequality of Durcik et al.~\cite[Theorem~1.1]{DIRX}.
+See also \cite{Bobkov,CN} for the connection with isoperimetry on
+the discrete cube. In \cref{sec:completion} we prove the expansion
+and quantify the excess above $1/2$ in terms of the distance to the
+nearest dictator.
+
+For an example of the asymmetry, label the vertices of the four-cube
+by their binary indices and take $A=\{0,7,10,11,12,13,14,15\}$.
+The eight outside degrees $d_A$ are $1,2,2,2,2,2,2,3$, while the
+eight outside degrees of $A^c$ are $0,1,2,2,2,2,3,4$. Hence for
+$Z=T_{1-2p}\one_A(X)$, \eqref{eq:expansion} gives
+\[
+ \E\sqrt Z-\E\sqrt{1-Z}
+    =\frac{\sqrt2-1}{8}\sqrt p+o(\sqrt p).
+\]
+Thus the two summands in the symmetric inequality can differ
+already at the scale of the dictator's leading correction.
+
+\subsection{Proof strategy and organization}\label{sec:strategy}
+The challenge in an induction on dimension is that conditioning a
+balanced function on one coordinate gives two functions whose means
+need not be $1/2$. Suppose the parent mean is $m$ and the means of the
+two sections are $m+x$ and $m-x$. We construct a lower bound indexed by
+$m$ and allow the cost itself to depend on $m$. With $y$ the square
+root of a noisy posterior, the main comparison uses the cost
+\[
+ F_m(y)=y(1-y)+s\sum_{j=1}^2 A_j(m)\frac{y^2(1-y)}{1-k_jy}.
+\]
+The corrections vanish at $m=1/2$. Away from $1/2$, the differences
+$A_j(m+x)-A_j(m-x)$ contribute to the estimate and give the
+additional freedom needed to close the induction.
+
+We combine the child bounds with weights
+$(1-Kx^2)/2\pm sxQ$. Their sum is less than one when $K>0$.
+This permits a common downward shift of the profile to recover the
+exact value for the dictator while leaving a strictly positive
+remainder at every nontrivial split. The weights must work for all
+pairs of posterior values at that split. After normalization the
+pointwise comparison takes the form of a quadratic inequality,
+\eqref{eq:splitquad}. We control the size of $x$ by splitting on
+a coordinate of least influence. A comparison with mixtures of
+Hamming balls sharpens this bound at the means where it is needed.
+
+The argument for $s$ close to zero requires a separate estimate.
+At means $1/2$ and $3/4$, respectively, a dictator and the OR of
+two bits impose constraints on any profile. We prove local estimates
+around these two families and use them when a section enters an
+exceptional neighborhood. In the remaining cases we combine a
+boundary comparison with a positive-noise induction.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The ranges used in the proof of \cref{thm:main}.}
+\label{tab:ranges}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Main estimate & Reference\\
+\midrule
+$0\le\rho\le1/2$ & First level and even part & \cref{thm:lowhalf}\\
+$1/2\le\rho\le183/200$ & Posterior moments & \cref{thm:mid}\\
+$183/200\le\rho\le\sqrt{143359}/400$ & Cubic correction & \cref{thm:cubic}\\
+$1/400\le s\le13/40$ & Two rational corrections & \cref{thm:bridge}\\
+$0<s\le1/400$ & Boundary and unequal weights & \cref{thm:posnoise}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{sec:prelim} gives the basic reductions.
+The first three estimates in \cref{tab:ranges} are proved in
+\cref{sec:lowhalf,sec:mid,sec:cubic}. We develop the estimates
+near perfect correlation in \cref{sec:near,sec:effective,sec:orplus,sec:posnoise}.
+The layer comparison and the induction connecting the two ranges
+occupy \cref{sec:radial,sec:newind}. We complete the proof and
+derive the consequences in \cref{sec:completion}.
+
+\paragraph{Computer-assisted comparisons.}
+A green clover with a subscript, such as \hyperlink{index-01}{\CASmark{01}}, identifies a
+finite calculation. The index in Appendix~\ref{app:CAS-index} specifies the
+mathematical assertion and the verification program for each mark.
+The marks link the text to the index in both directions.
+The programs use exact rational arithmetic, integer enclosures, or
+affine enclosures with explicit rounding allowances. The latter are
+described in Appendix~\ref{sec:cert}. All terminating decimals specifying
+bounds or parameters are exact rationals.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Fourier coefficients and sections}
+Let $\mu$ denote uniform measure on the cube. For a real function $v$,
+write $\chi_S(x)=\prod_{i\in S}x_i$, $S\subseteq[n]=\{1,\ldots,n\}$,
+and put
+\[
+ \widehat v(S)=\E[v(X)\chi_S(X)],\qquad
+ W_k(v)=\sum_{|S|=k}\widehat v(S)^2.
+\]
+The characters form an orthonormal basis and $T_\rho\chi_S=\rho^{|S|}\chi_S$.
+In particular, by Parseval's identity \cite{ODonnell},
+\begin{equation}\label{eq:parseval}
+ \E[(T_\rho v)^2]=\sum_{k=0}^n \rho^{2k}W_k(v).
+\end{equation}
+For a Boolean function $f$ let $g=2f-1$. Its distance from the family
+of dictators is
+\begin{equation}\label{eq:distance}
+ \delta(f):=\min_{i,\,\eta\in\{-1,1\}}\Pp\{g(X)\ne\eta X_i\}
+ =\frac{1-\max_i|\widehat g(\{i\})|}{2}.
+\end{equation}
+
+For a specified coordinate $i$, denote the two sections of $f$ by
+$f_+$ and $f_-$, in the order $X_i=1,-1$. Put $u_\pm=T_\rho f_\pm$
+on the smaller cube. Then
+\begin{equation}\label{eq:sections}
+ (T_\rho f)_+=qu_++pu_-,\qquad (T_\rho f)_-=pu_++qu_-.
+\end{equation}
+A coordinate is active if the sections differ somewhere. Deleting
+inactive coordinates leaves the law of the posterior unchanged.
+Write $X^i$ for $X$ with bit $i$ flipped. For an increasing indicator,
+$f_-\le f_+$ pointwise, so
+\begin{equation}\label{eq:influence}
+ \operatorname{Inf}_i(f):=\Pp\{f(X)\ne f(X^i)\}
+  =\E f_+-\E f_-=2\widehat f(\{i\})=\widehat g(\{i\}).
+\end{equation}
+Thus, if $m=\E f$, the section means are $m\pm x$ with
+$x=\operatorname{Inf}_i(f)/2$.
+
+\subsection{Compression and equality}
+We identify $-1,1$ with $0,1$ when writing bit strings, with earlier
+bits more significant. An increasing function is called \emph{shifted}
+if moving a one to an earlier vacant position never decreases its value.
+We will also use the order generated by filling the last bit and
+replacing adjacent $01$ by $10$. Its up-sets are precisely the supports
+of increasing shifted indicators. Indeed, one can fill a zero by
+induction from the right. If the next bit is zero, fill it and move it
+left. If it is one, move it left and then refill it. A move of a one
+to any earlier vacancy can be made by successive adjacent moves,
+preserving the intervening string in the final configuration.
+
+\begin{lemma}[Compression]\label{lem:compression}
+Let $\Psi$ be concave on $[0,1]$. One can turn any Boolean $f$ into an
+increasing shifted indicator of the same mean by successive sortings
+that do not increase $\E\Psi(T_\rho f)$. If $\Psi$ is strictly concave
+and $0<\rho<1$, equality throughout implies that the final indicator
+is obtained from $f$ by a permutation and sign changes of coordinates.
+\end{lemma}
+\begin{proof}
+For a bit flip or an adjacent transposition $\sigma$, let $H$ consist
+of the preferred members of its two-element orbits. These have a one
+in the flipped position or the pattern $10$ in the swapped positions.
+On each pair put the larger value on $H$ and the smaller one on
+$\sigma H$. The noise kernel is
+$K(x,y)=p^{d(x,y)}q^{n-d(x,y)}$, where $d$ is Hamming distance.
+Since $\sigma$ is an isometry, the sum of the two outputs on any
+orbit is preserved, and outputs at fixed points are unchanged.
+For $x\in H$ the difference of the outputs before sorting is
+\[
+ \sum_{y\in H}\big(K(x,y)-K(x,\sigma y)\big)
+                      \big(f(y)-f(\sigma y)\big).
+\]
+Here $d(x,y)<d(x,\sigma y)$. The coefficients are nonnegative and
+are positive for $0<\rho<1$. Sorting replaces each difference of
+inputs by its absolute value. The absolute difference of the outputs
+can only increase, which proves the assertion by concavity. In the
+strict case equality requires all nonzero differences of inputs to
+have the same sign. Each such sorting either fixes $f$ or applies
+$\sigma$ to it.
+
+Sorting once in each bit makes $f$ increasing, since minima and
+maxima preserve the previous inequalities. Sorting a transposed pair
+preserves monotonicity as well. The two mixed sections remain between
+the $00$ and $11$ sections, and are increasing in the other bits.
+Finally every sorting that changes $f$ strictly increases the sum of
+the binary indices of the vertices in its support. The process
+therefore terminates and yields the claimed up-set.
+\end{proof}
+
+In particular, for a strictly concave objective it suffices to prove
+the sharp inequality and characterize equality among the compressed
+indicators. We will sometimes use just the first, coordinatewise
+stage of the lemma. A sorting in coordinate $j$ preserves every
+coefficient $\widehat f(\{i\})$ with $i\ne j$.
+
+\subsection{Reverse hypercontractivity}
+For $v>0$ let $\|v\|_a=(\E v^a)^{1/a}$ for $a\ne0$, with
+$\|v\|_0=\exp(\E\log v)$. We use the uniform-cube reverse
+hypercontractive inequality \cite[Eq.~(1.2)]{MOS}
+\begin{equation}\label{eq:rhc}
+ \|T_\rho v\|_b\ge\|v\|_a,\qquad
+ b<a<1,\quad \rho^2\le\frac{1-a}{1-b}.
+\end{equation}
+Negative exponents are allowed. For nonnegative inputs we apply
+the inequality to $v+\varepsilon$ and pass to the limit.
+
+\section{Low correlations and the even part of a Boolean function}
+\label{sec:lowhalf}
+
+In this section we write $r$ for the correlation and $\bar p$ for
+the probability of retaining a bit. The main estimate couples two
+Fourier quantities that arise when we average the noisy values at
+$x$ and $-x$. A loss in the bound for the even part can then be
+compensated by a stronger bound on the first Fourier level.
+
+\begin{theorem}[Low correlations]\label{thm:lowhalf}
+Let $f\colon\{-1,1\}^n\to\{0,1\}$ have uniform mean $1/2$.
+For $0\le r\le 1/2$, put $p=(1-r)/2$ and $\bar p=1-p$. Then
+\begin{equation}\label{eq:half-low}
+ \E\sqrt{T_r f}\ \ge\ \frac{\sqrt p+\sqrt{\bar p}}{2}.
+\end{equation}
+At $0<r\le 1/2$, equality holds precisely for dictators.
+\end{theorem}
+
+\subsection{A neighborhood of the dictators}
+
+The case $r=0$ is immediate. For $0<r\le1/2$, by
+Lemma~\ref{lem:compression} it suffices to prove the result for
+increasing indicators. We first handle those with a large first-level
+coefficient. Here and throughout the proof, terminating decimals
+represent exact rational numbers.
+
+Write $g=2f-1$, $U=T_rg$ and
+$m=\max_i|\widehat g(\{i\})|$. In a coordinate attaining the maximum,
+the two sections of $f$ are nested and have means
+$\delta=(1-m)/2$ and $1-\delta$.
+With $\beta=1-r^2/2$, reverse hypercontractivity \cite{MOS} gives
+\begin{equation}\label{eq:half-L}
+ \E\sqrt{T_rf}\ge L_r(\delta)
+ :=\frac12\sum_{q\in\{p,\bar p\}}
+  \big(\delta+(1-2\delta)q^\beta\big)^{1/(2\beta)} .
+\end{equation}
+Indeed, after mixing only the selected coordinate, each section has
+masses $\delta,1-2\delta,\delta$ at $0,q,1$, respectively.
+Apply $\|T_r v\|_{1/2}\ge\|v\|_{\beta}$ in the remaining coordinates.
+
+Suppose $m\ge .55$, so that $0\le\delta\le.225$.
+Since $L_r(0)$ is the dictator value and $L_r$ is concave in $\delta$,
+it suffices to prove $L_r(.225)>L_r(0)$. To establish strictness
+uniformly as $r\downarrow0$, let $\ell=.6932>\log 2$ and set
+\[
+ A(z)=.45e^{-\ell z^2/2}+.55(1+z)^{1-z^2/2},
+ \qquad J(z)=A(z)^{1/(2-z^2)}-\sqrt{1+z}.
+\]
+Factoring out $2^{-\beta}$ in \eqref{eq:half-L} gives
+$L_r(.225)-L_r(0)\ge [J(r)+J(-r)]/(2\sqrt2)$.
+We choose the branches of the logarithm and square root that are real
+at $z=0$. On $|z|\le .7$, the triangle inequality gives
+\[
+ |A(z)-1|\le .45\cdot .19+.55(1.7\cdot 1.35-1)<.8.
+\]
+Here $|\log(1+z)|\le\log(10/3)$,
+$e^{.17}<1.19$ and $e^{.245\log(10/3)}<1.35$.
+Thus $\log A$ is analytic on this disk, with $|\log A|\le\log 5$,
+and $|J|<5$.
+For $J_j=[z^j]J(z)$, exact series arithmetic yields
+\[
+ J_2+\sum_{i=2}^{18}2^{2-2i}\min(0,J_{2i})>.00045 .
+\]
+\CASbody{01}~The program \texttt{certlow.py} performs this check by multiplying
+series modulo $z^{37}$ and using $(e^F)'=F'e^F$ and $F(\log F)'=F'$.
+Since $J_0=0$, Cauchy's estimate gives
+\[
+ \frac{J(r)+J(-r)}{2r^2}
+ > .00045-20\frac{(5/7)^{38}}{1-25/49}>0.
+\]
+This proves \eqref{eq:half-low} strictly when $0<\delta\le.225$.
+If $\delta=0$, the two sections are constant with different values,
+so $f$ is a dictator.
+
+\subsection{A joint bound on the first level and the even part}
+
+We next bound the contribution of the first Fourier level while
+retaining information about the even part of $g$. Write
+\[
+ h(x)=\frac{g(x)+g(-x)}2,\qquad k(x)=\frac{g(x)-g(-x)}2,
+ \qquad D=\E h^2,\qquad W=\sum_i\widehat g(\{i\})^2 .
+\]
+Since $k$ contains all the odd levels, $W+D\le1$. We claim that
+\begin{equation}\label{eq:half-joint}
+ m\le.55\quad\Longrightarrow\quad W+.33D\le.7525 .
+\end{equation}
+Choose a maximizing coordinate, say $x_1$, and write
+$g=u(x')+x_1v(x')$. Monotonicity gives $v=1-|u|$ and $\E v=m$.
+For the even and odd parts on the remaining cube, we have
+$|v_{\rm odd}|\le|u_{\rm even}|$ by the reverse triangle inequality
+applied to $u(x')$ and $-u(-x')$. Since
+$h=u_{\rm even}+x_1v_{\rm odd}$ and $\E u^2=1-m$, it follows that
+\[
+ D\le 2\E u_{\rm even}^2,\qquad
+ W\le m^2+\E u_{\rm odd}^2\le m^2+1-m-D/2 .
+\]
+Suppose, to the contrary, that $m\le.55$ and $W+.33D>.7525$.
+Then $W+D\le1$ implies $W>.63$, while the bound just proved gives
+$m^2+1-m>.7525+.17D$. This excludes $.45\le m\le.55$.
+If $.42<m<.45$, it gives $.17D<.7564-.7525$, hence $D<.023$
+and $W>.744$.
+For $m\le.42$ we use $W>.63$ directly. In either case $m^2/W<17/60$.
+
+Set $Z=\sum_i b_i x_i$ with $b_i=\widehat g(\{i\})/\sqrt W$.
+We use the polynomial $P$ from Appendix~B of \cite{Yu78}.
+For $\sum_i b_i^2=1$ and $\max_i b_i^2\le17/60$, we have
+\begin{equation}\label{eq:half-P}
+ P(t)\ge\max(\sqrt t,1/4)\quad(t\ge0),\qquad
+ \E P(Z^2)<.866 .
+\end{equation}
+To see how this yields a contradiction, note that $h^2+k^2=1$
+and $hk=0$ pointwise. Hence the lower bound
+$1/4$ yields a saving of $D/4$ on the set $\{h\ne0\}$, giving
+\[
+ \sqrt W=\E kZ\le\E P(Z^2)-D/4<.866-D/4 .
+\]
+Squaring shows $W+.33D<.866^2-.103D+D^2/16<.7525$, a contradiction.
+
+\paragraph{Verification of \eqref{eq:half-P}.}
+For completeness, we give the polynomial calculation. Set
+$P(t)=\frac35 Q(25t/9)$, where
+\[
+ Q(t)=\frac{3809025+5707611t-726070t^2+58998t^3-2235t^4+31t^5}{8847360}.
+\]
+For $a\ge0$, $8847360(Q(a^2)-a)$ factors as
+\[
+ (a-1)^2(a-3)^2(a-5)^2
+ (31a^4+558a^3+3872a^2+12594a+16929).
+\]
+This proves $P(t)\ge\sqrt t$. Grouping consecutive terms gives
+$Q(t)\ge Q(0)$ on $[0,1]$, so $P(t)\ge\tfrac35Q(0)>1/4$
+for $0\le t\le1/16$.
+
+Write $x=\sum_i b_i^4$, $y=\sum_i b_i^6$, $z=\sum_i b_i^8$,
+$w=\sum_i b_i^{10}$ and $a=y/x$. Then $0<x\le a\le17/60$,
+$w\le17z/60$ and $z\ge xa^2$. The first inequality $x\le a$ follows
+from $x^2\le y$, and the last from $y^2\le xz$, both by
+Cauchy--Schwarz. Expanding
+$\E e^{sZ}=\prod_i\cosh(b_i s)$ through degree ten and substituting
+$w\le17z/60$ yields
+\begin{align*}
+ \E P(Z^2)\le{}
+ &\frac{34711015}{40310784}
+ -\frac{805375x}{3779136}
+ +\frac{50426875y}{60466176}
+ -\frac{1664140625z}{1632586752}\\
+ &+\frac{112109375x^2}{120932352}
+ -\frac{423828125xy}{181398528}.
+\end{align*}
+Replacing $z$ by $xa^2$ and $y$ by $xa$ gives a convex quadratic in $x$
+on $[0,a]$. Its value at zero is less than $.866$ and at $x=a$ it equals
+\[
+ F(a)=\frac{34711015}{40310784}-\frac{805375a}{3779136}
+ +\frac{212963125a^2}{120932352}-\frac{2739296875a^3}{816293376}.
+\]
+On each of $[0,.27]$ and $[.27,17/60]$ the four cubic Bernstein
+coefficients of $B=.866-F$ exceed $.0001$. Indeed, on $[l,u]$ these
+are $B(l)$, $B(l)+(u-l)B'(l)/3$, $B(u)-(u-l)B'(u)/3$ and $B(u)$.
+This proves \eqref{eq:half-P}.
+
+\subsection{Averaging the two antipodal values}
+
+It remains to prove \eqref{eq:half-low} for $m\le.55$.
+To express the desired inequality in terms of the noisy sign $U$,
+define
+\[
+ \Phi(u)=2(\sqrt{1+u}-1)^2,\qquad
+ \Psi(r)=\tfrac12\big(\Phi(r)+\Phi(-r)\big).
+\]
+Since $\E U=0$, \eqref{eq:half-low} is equivalent to
+$\E\Phi(U)\le\Psi(r)$. For $\gamma<0$ and
+$\beta_\gamma=1+(\gamma-1)r^2>0$, reverse hypercontractivity
+applied to $1+g$ gives
+\begin{equation}\label{eq:half-neg}
+ \E(1+U)^\gamma\le 2^{\gamma-\gamma/\beta_\gamma}.
+\end{equation}
+In fact $\|1+g\|_{\beta_\gamma}=2^{1-1/\beta_\gamma}$, and raising
+the reverse hypercontractive bound to the negative power $\gamma$
+reverses its direction. One may first apply the bound to
+$1+g+\varepsilon$ and let $\varepsilon\downarrow0$, since
+$1+U$ is strictly positive.
+
+\paragraph{The range $0<r\le.1$.}
+The weighted arithmetic--geometric mean inequality gives
+$\Phi''(u)=(1+u)^{-3/2}\le 3/4+(1+u)^{-6}/4$.
+Integrating twice, using \eqref{eq:half-neg} with $\gamma=-4$ and
+$\E U^2\le r^2[W+(1-W)r^2]$, yields
+\[
+ \E\Phi(U)
+ \le\frac38 r^2(.7525+.2475r^2)
+   +\frac{2^{20r^2/(1-5r^2)}-1}{80}
+ <\frac{r^2}{2}\le\Psi(r).
+\]
+Indeed, the upper bound divided by $r^2$ is at most
+$\frac38(.7525+.002475)+14/(80\cdot.81)<1/2$
+by $\log2<.7$ and $e^x-1\le x/(1-x)$ for $0\le x<1$.
+The final lower bound follows from $\Psi''\ge1$.
+
+\paragraph{The range $.1\le r\le.5$.}
+The next majorant treats $T_r h$ and $T_r k$ separately. It
+retains their correlations with $h$ and $k$, respectively, so that
+the higher odd levels will give a nonpositive contribution.
+Multiply every entry after the first column by $10^{-5}$.
+\[
+\begin{array}{c|rrrrrrrrr}
+ r & a&b&c&d&e&\eta&\ell&C&G\\ \hline
+ [.1,.4]&197716&13536&67088&4294&2512&3588&46&80&245\\
+ {[.4,.5]}&382989&91585&94973&27171&-14647&1841&2194&2311&4137
+\end{array}
+\]
+For $(h,k)\in\{(\pm1,0),(0,\pm1)\}$ and $-1<v\pm y\le1$, we use
+\begin{align}
+ \frac{\Phi(v+y)+\Phi(v-y)}2
+ &\le av^2-bhv+cy^2-dky+ev+\ell h+Ch^2+G \notag\\
+ &\hspace{5mm}+\eta\left(\frac{1+v}{(1+v)^2-y^2}-1\right).
+ \label{eq:half-scalar}
+\end{align}
+We verify this majorant below. For now, take $v=T_r h$, $y=T_r k$.
+Then $v\pm y$ are the two antipodal values of $U$. The expectation
+of the left-hand side is $\E\Phi(U)$. The even part $h$
+has mean zero, and all its nonzero Fourier levels have multiplier
+at most $r^2$. Thus
+\[
+ \E(av^2-bhv)\le\max(0,ar^4-br^2)D
+\]
+by convexity of $at^2-bt$ on $[0,r^2]$. Since $d\ge cr^3$ in each row,
+all odd levels above one contribute nonpositively to
+$\E(cy^2-dky)$. Using \eqref{eq:half-neg} with $\gamma=-1$
+in \eqref{eq:half-scalar} gives
+\begin{align}
+ \E\Phi(U)
+ &\le G+CD+(cr^2-dr)W+\max(0,ar^4-br^2)D \notag\\
+ &\hspace{5mm}+\eta\big(2^{2r^2/(1-2r^2)}-1\big)
+ \le \Psi(r)-10^{-5}.
+ \label{eq:half-margin}
+\end{align}
+This proves the required strict inequality for $m\le.55$.
+
+\paragraph{Exact checks of the scalar bounds.}
+For \eqref{eq:half-scalar} set
+$x=\sqrt{1+v+y}$, $z=\sqrt{1+v-y}$, so
+$v=(x^2+z^2)/2-1$ and $y=(x^2-z^2)/2$. Multiply the right side minus
+the left side by $2x^2z^2$ to get the polynomial
+\begin{align*}
+ 2x^2z^2\big[&av^2-bhv+cy^2-dky+ev+\ell h+Ch^2+G\\
+ &-(x-1)^2-(z-1)^2\big]+\eta(x^2+z^2-2x^2z^2).
+\end{align*}
+On $[0,3/2]^2$ the polynomial has nonnegative Bernstein coefficients
+of bidegree $(6,6)$ after at most seven dyadic midpoint subdivisions in each
+variable. For $(h,k)=(1,0),(-1,0),(0,1)$ the respective depths are
+$(6,5,6)$ for the first row and $(7,7,7)$ for the second.
+Swapping $x$ and $z$ proves the case $(0,-1)$.
+
+For \eqref{eq:half-margin} the constraints $W,D\ge0$, $W+D\le1$ and
+\eqref{eq:half-joint} give a polygon with vertices
+\[
+ (0,0),\qquad (0,1),\qquad (301/400,0),\qquad (169/268,99/268).
+\]
+It suffices to check each vertex for both choices $0$ and $ar^4-br^2$
+inside the maximum. Put $q=1-2r^2$ and $X=1.3864r^2/q$.
+Use
+\[
+ \Psi(r)\ge-4\sum_{j=1}^6\binom{1/2}{2j}r^{2j},
+ \qquad
+ 2^{2r^2/q}-1\le\sum_{j=1}^{9}\frac{X^j}{j!}
+              +\frac{11X^{10}}{10\cdot10!}.
+\]
+These follow from the binomial series and the exponential series with
+$X\le.6932$. Substituting the lower and upper bounds into the last
+comparison in \eqref{eq:half-margin} and clearing $q^{10}$ gives eight
+polynomials per row, each with nonnegative degree-$32$ Bernstein coefficients
+on its entire interval.
+
+\CASbody{02}~The program \texttt{certlow.py} uses rational arithmetic for these
+checks. After rescaling to $[0,1]$, the degree-$N$ Bernstein coefficient
+of $t^j$ at index $i$ is $\binom{i}{j}/\binom Nj$, with value zero
+for $i<j$. Taking products gives the corresponding rule on a square.
+Midpoint subdivision amounts to repeated averaging of adjacent
+coefficients. Nonnegativity of the coefficients implies nonnegativity
+of the polynomial, since the Bernstein basis is nonnegative.
+This completes the proof of Theorem~\ref{thm:lowhalf}.\hfill$\square$
+
+\section{An induction at intermediate correlations}\label{sec:mid}
+
+\begin{theorem}[Intermediate correlations]\label{thm:mid}
+For every balanced Boolean indicator $f$ and $1/2\le\rho\le183/200$,
+\[
+ \E\sqrt{T_\rho f}\ge (\sqrt p+\sqrt q)/2,
+ \qquad p=(1-\rho)/2,\quad q=1-p.
+\]
+Equality holds exactly for dictators.
+\end{theorem}
+
+We prove the theorem by induction on the number of active coordinates.
+Restricting a balanced indicator to a coordinate generally produces
+two unbalanced indicators. Accordingly, the induction hypothesis
+bounds the mean square root of a noisy indicator as a function of its
+mean. In the induction step we also exploit the variance of the
+average of the two noisy sections. This additional moment constraint
+leads to a scalar comparison in three variables, namely the noise
+parameter, the parent mean, and the difference of the section means.
+
+\subsection{The profile and the one-coordinate cost}
+
+Set
+\[
+ s=\sqrt{1-\rho^2},\qquad h=\sqrt{1+s}-1,\qquad M=(1+h)/2.
+\]
+Then $M=(\sqrt p+\sqrt q)/2$ and $.1845\le h\le.3661$.
+For all Boolean indicators $f$ of mean $m$, we will prove
+\begin{equation}\label{eq:midind}
+ \E\sqrt{T_\rho f}\ge B(m),\qquad
+ B(m)=M+(m-1/2)\left(C_0+\sum_{i=1}^{k}\frac{C_i}{m+k_i}\right).
+\end{equation}
+The coefficients depend on $h$, which stays fixed during the
+induction. We specify two profiles on adjacent intervals of $h$.
+Both are exact at $m=1/2$, and they need not agree elsewhere.
+On $\mathcal I=[.198,.3661]$, take $k=14$ and
+\[
+\begin{split}
+ (k_i)={}&(.0015,.005,.018,.06,.2,.48,1.2,4,\\
+ &\hspace{9mm}-3,-1.7,-1.25,-1.081,-1.025,-1.007).
+\end{split}
+\]
+Use nodes $h_j=.198+.002j$ for $0\le j\le84$ and $h_{85}=.3661$.
+For $0\le i\le14$, take $C_i(h_j)$ to be $10^{-12}$ times
+entry $(j,i)$ in the integer array \texttt{coefficients} of the
+program \texttt{middle.cpp}, indexed from zero. Interpolate linearly
+between successive nodes.
+\CASbody{03}~For $\mathcal J=[.1845,.198]$ use \texttt{upper.cpp}, $k=18$, and
+\[
+\begin{split}
+(k_i)={}&(.0003,.0011,.0035,.012,.04,.12,.38,1,3,-3,-1.65,\\
+ &\hspace{9mm}-1.2,-1.07,-1.025,-1.008,-1.0028,-1.0009,-1.0003).
+\end{split}
+\]
+Use the same scaling and interpolation rule with $h_j=.1845+.0005j$,
+$0\le j\le27$. At $.198$ either profile may be chosen, provided it is used
+consistently throughout the induction. In particular $B(1/2)=M$ identically.
+
+\paragraph{The cost of mixing the sections.}
+Suppose the square roots of the two noisy section values at a point
+are $y-z$ and $y+z$, where $0\le z\le y$. After applying noise in
+the remaining coordinate, the average of the two square roots is
+\[
+ H(y,z)=\tfrac12\big(\sqrt{y^2+z^2+2\rho yz}
+                    +\sqrt{y^2+z^2-2\rho yz}\big).
+\]
+We lower bound the gain $H(y,z)-y$ by a polynomial in $z/y$
+times $y$. Use the following coefficients, with either adjacent
+row allowed at a common endpoint.
+\[
+\begin{array}{c|cc}
+ h&c&e\\ \hline
+ [.1845,.198]&s^2/2&.064\\
+ {[.198,.266]}&s^2/2&.072\\
+ {[.266,.358]}&s^2/2&h-c\\
+ {[.358,.360]}&h-.0018&h-c\\
+ {[.360,.3661]}&h-.00001&h-c
+\end{array}
+\]
+The first row is paired with the profile on $\mathcal J$ and the
+remaining rows with the profile on $\mathcal I$. We claim that
+\begin{equation}\label{eq:midquartic}
+ H(y,z)\ge y+c\frac{z^2}{y}+e\frac{z^4}{y^3},
+\end{equation}
+with the continuous interpretation at $y=0$. For $v=z^2/y^2$,
+$H^2/y^2$ is the larger root of $(t-1)(t-v)=s^2v$.
+Since $0\le v\le1$, the left-hand side of this root equation
+is nondecreasing for $t\ge1$. Thus, on putting
+$U=(1+cv+ev^2)^2-1$, it suffices to show
+$U(1-v+U)-s^2v\le0$. The coefficients of $v,v^2$ in
+$U(1-v+U)-s^2v$ are $2c-s^2$ and $5c^2-2c+2e$.
+The coefficients of degrees four and five are
+$c^4+(12c^2-2c)e+5e^2$ and $(12c-1)e^2+4c^3e$, respectively,
+and the higher ones are nonnegative.
+
+On $\mathcal J$, $.0812<c<.0948$, so $c+e<h$ and the quadratic
+coefficient is negative by endpoint evaluation.
+On $.198\le h\le.266$, $.0947<c<.182$ and $e=.072$.
+Here $c+e\le h$ by concavity of $h-c$ and endpoint evaluation.
+The quadratic coefficient is negative by convexity in $c$.
+On $.266\le h\le.358$, $c=s^2/2$ and $e=h-c$. The expression
+$5c^2-4c+2h$ is negative at both endpoints. Its second derivative
+$10(c')^2+(10c-4)c''$ is positive since $c'>1.5$,
+$0<c''<9.2$ and $c>.181$.
+On $[.358,.3661]$, the difference $h-s^2/2$ decreases, and
+its values at $.358$ and $.360$ are less than $.0018$ and $0$,
+respectively. Hence $c\le s^2/2$. Also
+$e\le .0018$, so the quadratic coefficient is again negative.
+In all cases the fourth coefficient is positive
+(use $12c^2-2c\ge-1/12$ when $c<1/6$), and the linear coefficient
+is nonpositive. Dividing the polynomial by $v^3$ makes the
+cubic coefficient irrelevant to monotonicity. The quotient is
+nondecreasing for $0<v\le1$. Indeed the degree-five coefficient
+before division is nonnegative for $c\ge1/12$. For $c<1/12$ it
+is greater than $-.001$, while the degree-four coefficient exceeds
+$.014$. Hence their combined contribution after division is
+increasing in both cases. At $v=1$ the polynomial is nonpositive since
+$c+e\le h$. This proves \eqref{eq:midquartic}.
+
+\subsection{The split and its moment constraints}
+
+By Lemma~\ref{lem:compression}, we may assume that $f$ is
+increasing. When at least six coordinates are active, choose one
+for which the section means $m-x,m+x$ satisfy
+$0<x\le\min(m,1-m,5/32)$. We justify the choice, with a sharper
+bound on $x$, in Section~\ref{sec:midbase}. Apply $T_\rho$ on the
+other coordinates to obtain the noisy sections. By monotonicity,
+their square roots can be written in the same order as $y-z,y+z$,
+where $0\le z\le y$ and $y+z\le1$. We obtain the identities
+\[
+ \E\sqrt{T_\rho f}=\E H(y,z),\quad
+ \E(y^2+z^2)=m,\quad \E yz=x/2.
+\]
+For the rest of the proof put
+\[
+ S=\tfrac12[B(m+x)+B(m-x)],\quad
+ T=\frac{B(m+x)-B(m-x)}{2x},\quad
+ N=\frac{B(m)-S}{x^2}.
+\]
+The induction hypotheses give $\E(y\pm z)\ge S\pm xT$.
+Averaging the two inequalities and retaining the one for the
+larger section gives
+\begin{equation}\label{eq:midchildren}
+ Y:=\E y\ge S,\qquad Z:=\E z\ge xT-(Y-S).
+\end{equation}
+
+In the definitions of $S,T,N$ we may replace either $B(m\pm x)$
+by a stronger lower bound for the corresponding child, keeping
+$B(m)$ fixed. On $\mathcal J$, when $m+x\ge.998$, we sometimes
+replace $B(m+x)$ by $1-(1-1.27s/2)(1-m-x)$, as justified in
+Section~\ref{sec:midbase}. If this gives $S>B(m)$, then
+$\E H(y,z)\ge Y\ge S$ proves the desired strict inequality.
+
+\paragraph{A variance bound.}
+The variable $y^2+z^2$ is obtained by applying noise to the
+average of the two original sections.
+Before noise, this average $b$ takes values $0,1/2,1$ with probabilities
+$1-m-x,2x,m-x$. Consequently
+\begin{equation}\label{eq:midV}
+ \operatorname{Var}(y^2+z^2)\le V:=
+ \rho^2\left[\rho^2\left(m(1-m)-\frac x2\right)
+ +\frac{s^2}2\left(\min(m,1-m)-\frac x2\right)\right].
+\end{equation}
+Indeed, if $L_b$ is the first-level projection of $b$, then
+$L_b$ has a symmetric distribution and $b\ge0$. Therefore
+\[
+ \E L_b^2=\E bL_b\le\E b(L_b)_+
+ \le (\E b^2\,\E L_b^2/2)^{1/2}.
+\]
+Applying this argument also to $1-b$ bounds the first-level weight by
+$\min(\E b^2,\E(1-b)^2)/2$.
+Since $\operatorname{Var}(b)=m(1-m)-x/2$, multiplying the
+first-level weight by $\rho^2$ and the remaining nonconstant
+weights by at most $\rho^4$ gives \eqref{eq:midV}.
+
+Write $A=\E(z^2/y)$, $L=\E z^2$, with quotients taken as
+zero when $y=0$. Here $A>0$ since $x>0$. Two additional constraints are
+\begin{align}
+ (1-t^2)L&\le A-2t(Z-x/2)+t^2(Y-m),\qquad t\in\mathbb R,
+ \label{eq:midPSD}\\
+ \E y^3&\le mY+
+ \tfrac12\big[\lambda(m-L-Y^2)+V/\lambda\big]-L^2/A,
+ \qquad \lambda>0.\label{eq:midcube}
+\end{align}
+For the first, expand $\E[(1-y)(z-ty)^2/y]\ge0$.
+For the second, write
+$\E y^3=mY+\operatorname{Cov}(y,y^2+z^2)-\E(yz^2)$.
+By Cauchy--Schwarz and \eqref{eq:midV}, the covariance is at most
+$\sqrt{(m-L-Y^2)V}$. Apply the arithmetic--geometric mean inequality
+with parameter $\lambda$ to this expression and Cauchy--Schwarz
+once more to obtain $\E(yz^2)\ge L^2/A$.
+
+\subsection{A sufficient scalar comparison}
+
+We first give two sufficient conditions that use only the means
+of the two square roots. Throughout the comparison we have $S,T>0$. In terms of the two independent nonnegative inputs $y-z,y+z$,
+the function $H$ is an average of weighted Euclidean norms.
+It is therefore convex and nondecreasing in each input.
+Jensen's inequality thus proves $\E H>B(m)$ if either
+\begin{align}
+ &M(S+xT)>B(m),\label{eq:midfast1}\\
+ &S-xT\ge0,\qquad
+ s^2 S^2T^2>(B(m)+S)N(B(m)^2-x^2T^2).
+ \label{eq:midfast2}
+\end{align}
+For \eqref{eq:midfast1}, replace the smaller input by zero and
+the larger by $S+xT$. For \eqref{eq:midfast2}, use $S\pm xT$ as
+the two inputs. Then $H(S,xT)^2$ is the larger root of
+$(t-S^2)(t-x^2T^2)=s^2S^2x^2T^2$. Since
+$B(m)^2-S^2=x^2N(B(m)+S)$, the strict inequality in
+\eqref{eq:midfast2} puts $B(m)^2$ between the two roots.
+
+\paragraph{The comparison using the additional moments.}
+For the remaining splits, we use \eqref{eq:midPSD} and
+\eqref{eq:midcube} to control the cost of deviations of the two
+noisy sections from their means. Take $a,d,P,D\ge0$,
+$Q,\lambda>0$, and put
+$X=x^2$. Take $\beta\ge0$ with
+\[
+ P^2X<1,\qquad
+ \beta(1-P^2X)\ge 2a-a^2(\lambda/2+2d).
+\]
+Define
+\begin{align*}
+ D_0&= S-2am+a^2\big[mS+\tfrac12(\lambda(m-S^2)+V/\lambda)\big]\\
+    &\quad +\beta X\big[P^2(S-m)-2P(T-1/2)\big],\\
+ D_1&=1+a^2(m-\lambda S)+\beta(2Px+P^2X),\\
+ \Gamma&=1+Q^2 X(a^2d^2+\beta),\qquad
+ \alpha=1-eD^2 X^2,\qquad \gamma=c+2eDX .
+\end{align*}
+It suffices that
+\begin{align}
+ \alpha\Gamma &> \gamma(2Qx+Q^2XD_1),\label{eq:midtest1}\\
+ \gamma\big[2Q(T-a/2)-Q^2D_0\big]
+ &>\Gamma\big[N+eD^2XS\big].\label{eq:midtest2}
+\end{align}
+
+To prove sufficiency, write $R=Y-S$.
+Using \eqref{eq:midcube} together with $-L^2/A\le -2dL+d^2A$
+and $-Y^2\le-S^2-2SR$, we obtain
+\begin{align*}
+ \E y(1-ay)^2
+ &\le S-2am+a^2\big[mS+\tfrac12(\lambda(m-S^2)+V/\lambda)\big]\\
+ &\quad +[1+a^2(m-\lambda S)]R+a^2d^2A
+       +[2a-a^2(\lambda/2+2d)]L\\
+ &\le D_0+D_1R+(a^2d^2+\beta)A.
+\end{align*}
+The last step uses \eqref{eq:midPSD} with $t=Px$ and
+\eqref{eq:midchildren}. Completing the square gives
+\[
+ A\ge 2Qx(Z-ax/2)-Q^2X\E y(1-ay)^2,
+\]
+so that
+\[
+ \Gamma A\ge X[2Q(T-a/2)-Q^2D_0]-(2Qx+Q^2XD_1)R.
+\]
+Finally \eqref{eq:midquartic} with the tangent inequality
+$(z/y)^4\ge2DX(z/y)^2-D^2X^2$ gives
+$\E H\ge\alpha Y+\gamma A$. Substituting the last estimate,
+\eqref{eq:midtest1} makes the coefficient of $R$ positive and
+\eqref{eq:midtest2} gives $\E H>B(m)$, as required.
+
+\subsection{Base cases and finite verification}\label{sec:midbase}
+
+\paragraph{Means near the endpoints.}
+We use the following cutoffs and numerical constants.
+\[
+\begin{array}{c|cc|cc|c}
+&l&r&b_l&b_r&d\\\hline
+\mathcal I&.006&.989&5.11599581&.01106095&25\\
+\mathcal J&.001&.998&6.90775528&\text{--}&37
+\end{array}
+\]
+For $0\le m\le l$ in either interval and for $r\le m\le1$ in $\mathcal I$, reverse hypercontractivity
+gives $\E\sqrt{T_\rho f}\ge m^{1/(1+s^2)}\ge B(m)$.
+For the second comparison we check the inner endpoints and the sign
+of $(1+s^2)mB'(m)-B(m)$, positive on the left interval and negative
+on the right, by differentiating $B(m)m^{-1/(1+s^2)}$.
+These checks are included in the certificates. At $t=l,r$, the
+degree-$d$ Taylor polynomial for $\exp$ at $-b_t/(1+s^2)$ is a
+lower bound for $t^{1/(1+s^2)}$. Indeed
+$t\sum_{i=0}^{38}b_t^i/i!>1$ in the three cases used.
+For $r\le m\le1$ in $\mathcal J$ use the stronger estimate
+\[
+ \E\sqrt{T_\rho f}\ \ge\ m+1.27(s/2)(1-m)\ \ge\ B(m).
+\]
+Indeed, apply \cref{lem:medium} in Section~\ref{sec:near} to $1-f$,
+with $\sigma=s/2\in[.20,.22]$ and $1-m\le.002$.
+\CASbody{04}~The two relevant rows of \texttt{medium} in \texttt{cert16.py} have
+$K=(0,8,18,40,110)$ and coefficient vectors
+$(1.120,0,.222,.109,0)$ up to $.215$ and
+$(1.060,0,.075,.166,0)$ thereafter.
+For each row $R$ decreases and $R(.002)>1.27$. The proof of
+\cref{lem:medium} uses no result of the present section.
+The second inequality above is checked directly in \texttt{upper.cpp}.
+
+\paragraph{The five-bit case.}
+If at most five coordinates are active, add dummy bits to reach
+dimension five. We enumerate all increasing truth tables recursively
+by joining ordered pairs of increasing tables $a\le b$ on one fewer bit.
+The initial list consists of the two constants. The five-bit list
+has $7581$ entries. The constants were just covered, and the five
+coordinate indicators have cost $M$. For each of the other $7574$
+tables the certificate computes $T_\rho f$ by five successive
+two-point averages with weights $p,q$ and verifies the strict
+inequality in \eqref{eq:midind} on every parameter interval.
+
+\paragraph{The range of splits.}
+With at least six active coordinates, take six of them and set
+$W=X_1+\cdots+X_6$ after relabeling. The sum of the corresponding
+half-differences of means is $\E fW$. This is maximized
+at fixed $m$ by filling the largest values of $W$ first, allowing
+a fractional value at a tied level. By symmetry it suffices to
+use $u=\min(m,1-m)$. Dividing the resulting bound by six shows
+that at least one active coordinate has $x\le L(u)$, where
+\[
+ L(u)=\begin{cases}
+ u,&0\le u\le 1/64,\\
+ (2u+1/64)/3,&1/64\le u\le7/64,\\
+ (u+1/8)/3,&7/64\le u\le22/64,\\
+ 5/32,&22/64\le u\le1/2.
+ \end{cases}
+\]
+Thus the split check ranges over $.1845\le h\le.3661$,
+$l\le m\le r$, $x=t L(\min(m,1-m))$, $0\le t\le1$.
+The original divided differences extend continuously to $x=0$.
+Indeed, with $v_i=m+k_i$ and $X=x^2$, we have
+\[
+ T=C_0+\sum_i\frac{C_i(k_i+1/2)}{v_i^2-X},
+ \qquad N=\sum_i\frac{C_i(k_i+1/2)}{v_i(v_i^2-X)}.
+\]
+\paragraph{The interval tests.}
+Unless the improved child bound already gives $S>B(m)$, the programs
+bisect the parameter boxes until $S,T>0$ and one of
+\eqref{eq:midfast1}, \eqref{eq:midfast2}, or
+the pair \eqref{eq:midtest1}--\eqref{eq:midtest2} holds throughout.
+For the last test the trial parameters are constant on a box except
+for $\beta$, obtained by dividing a nonnegative upper bound for
+$2a-a^2(\lambda/2+2d)$ by $1-P^2X$.
+
+On $\mathcal I$ and $\mathcal J$, respectively, the five-bit
+check uses $643\,790$ and $204\,498$ parameter intervals in total. The verified counts for the split check are recorded in
+the source archive. The programs are independent of the numerical search
+for profiles.
+The programs use enclosures of the form
+$(a+b\xi+c\eta+d\zeta\pm e)2^{-j}$ with $j=40$ on $\mathcal I$ and $j=44$ on $\mathcal J$, integer coefficients
+and three variables in $[-1,1]$. Products retain the constant and
+linear terms, bounding the remainder by absolute values and adding
+one unit per truncated coefficient. For a proposed reciprocal $v$
+of $u$ the residual bound $|1-uv|/\inf|u|$ encloses the error.
+The analogous bound $|w-uv|/\inf|u|$ is used to check a quotient
+$w/u$ directly when updating a child bound. The parameter $D$ is stored
+as $D/64$ in \texttt{upper.cpp}. For a proposed positive square root $v$ of $u$ the bound is
+$|u-v^2|/\inf v$. All checks use signed integer arithmetic with
+128-bit intermediate products. Floating-point calculations propose
+parameters and subdivision directions only, and the integer checks
+validate the resulting bounds. This proves \eqref{eq:midind} by induction.
+At balance, the strict split comparisons, the five-bit check and
+the equality criterion in Lemma~\ref{lem:compression} complete
+the proof of Theorem~\ref{thm:mid}.\hfill$\square$
+
+\section{An induction with a cubic correction}\label{sec:cubic}
+
+\begin{theorem}[The cubic correction]\label{thm:cubic}
+For every balanced Boolean indicator $f$ and
+$183/200\le\rho\le \sqrt{1-(129/400)^2}$,
+\[
+ \E\sqrt{T_\rho f}\ge (\sqrt p+\sqrt q)/2.
+\]
+Equality holds exactly for dictators.
+\end{theorem}
+
+In this range we modify the quantity to which we apply induction.
+The modification will vanish for a balanced function, but the two
+sections of such a function will in general carry opposite corrections.
+As in Section~\ref{sec:mid}, write $s=\sqrt{1-\rho^2}$,
+$h=\sqrt{1+s}-1$ and $M=(1+h)/2$.
+We verify the bounds on the slightly larger interval $.150\le h\le.185$.
+For an indicator of mean $m$ we use the cost
+\[
+ \mathcal C(f)=\E F_a(\sqrt{T_\rho f}),\qquad
+ F_a(u)=u-au^3,\qquad a=a(m)=d(m-1/2),\quad d=.63s.
+\]
+For a split into sections of means $m\pm x$, the parameters
+are $a\pm dx$. Their difference introduces the term $3y^2z+z^3$
+in the comparison of the parent cost with the two section costs.
+Since $|a|<.13$, the second derivative of
+$F_a(\sqrt t)$ is $-(1+3at)/(4t^{3/2})<0$ on $(0,1]$.
+Hence Lemma~\ref{lem:compression} applies to the modified cost.
+
+\subsection{Two overlapping bounds}
+
+We prove simultaneously that $\mathcal C(f)\ge B(m)$ for $0\le m\le1$ and
+$\mathcal C(f)\ge P(m)$ for $.87\le m\le1$, where
+\begin{align*}
+ B(m)&=M+(m-1/2)\left(C_0+\sum_{i=1}^{16}\frac{C_i}{m+k_i}\right),\\
+ P(m)&=(1-a)m+s(1-m)\big[u-.795(1-m)\big].
+\end{align*}
+For the rational profile we take
+\[
+\begin{split}
+(k_i)={}&(.002,.006,.02,.06,.15,.35,1,4,-3,-1.8,\\
+          &\hspace{15mm}-1.3,-1.11,-1.04,-1.015,-1.005,-1.001).
+\end{split}
+\]
+At $h_j=.150+.001j$ for $0\le j\le35$, $C_i$ equals $10^{-13}$
+times entry $(j,i)$ in the array \texttt{coefficients} of
+\texttt{cubic.cpp}, with indices starting at zero. Interpolate linearly.
+On the successive intervals with endpoints
+$.150,.165,.170,.175,.181,.185$, use respectively
+\[
+ u=.823,\quad .8218,\quad .8208,\quad .8201,\quad
+ .820-.875(h-.181).
+\]
+At shared endpoints either adjacent choice works.
+The certificate verifies
+\begin{equation}\label{eq:cubcross}
+ B\ge P\quad (.74\le m\le .87),\qquad
+ P\ge B\quad (57/64\le m\le1).
+\end{equation}
+
+\paragraph{Small means.}
+For $l=.013$ and $\beta=1/(1+s^2)$,
+let $p_0$ be the degree-33 Taylor polynomial of $\exp$ at zero
+evaluated at $-4.34280593\beta$. Here $l<p_0\le l^\beta$.
+Indeed $l\sum_{i=0}^{30}4.34280593^i/i!>1$,
+$\beta<.91$, and the Taylor error is at most $4.35^{34}/34!$.
+Put $t=m/l$ and $C(m)=p_0t^\beta-a(l)l^2t^{2-\beta}/p_0$.
+The program checks $B(l)\le C(l)$ and, for $0<m\le l$,
+\[
+ (1+s^2)mB'(m)-B(m)>-2s^2a(l)ml/p_0
+ \ge (1+s^2)mC'(m)-C(m).
+\]
+The last expression is $-2s^2a(l)l^2t^{2-\beta}/p_0$.
+Thus $(B-C)m^{-\beta}$ is increasing and $B\le C$ on $[0,l]$.
+For $0<m\le l$ put $Y=\E\sqrt{T_\rho f}$.
+Reverse hypercontractivity gives $Y\ge m^\beta\ge p_0t^\beta\ge m$.
+By Cauchy--Schwarz, $\E(T_\rho f)^{3/2}\ge m^2/Y$.
+Since $a\le a(l)<0$ and $v-a(l)m^2/v$ increases for $v\ge m$,
+\[
+ \mathcal C(f)\ge Y-a(l)m^2/Y\ge C(m)\ge B(m).
+\]
+The constants are covered by $B(0)\le0$ and $P(1)=F_{a(1)}(1)$.
+
+\paragraph{Order of the induction.}
+Assume both bounds for all smaller dimensions. First consider $P$
+at $.87\le m<1$ and split along any active coordinate. Since
+$x\le1-m$, the smaller section has mean $m-x\ge.74$. If its mean
+is below $.87$, the induction hypothesis for $B$ and
+\eqref{eq:cubcross} give the bound by $P$ for this section as well.
+Thus we may use $P$ for both sections. Once the split comparison
+for $P$ is proved, \eqref{eq:cubcross} gives the bound by $B$ in
+the current dimension for $m\ge57/64$.
+
+It remains to establish the bound by $B$ for $l\le m\le57/64$.
+With at most five active coordinates, we use the enumeration in
+Section~\ref{sec:midbase}. The program verifies strict inequality
+for all $7574$ nonconstant increasing indicators other than dictators.
+For a dictator the cost is $M=B(1/2)$. With at least six active
+coordinates, we use the split $0<x\le L(\min(m,1-m))$ obtained in
+that section and apply the induction hypothesis for $B$ to both
+sections. We now prove the two split comparisons.
+
+\subsection{A pointwise comparison}
+
+Use $y,z$ and $V$ from Section~\ref{sec:mid}, so that $0\le z\le y$,
+$y+z\le1$, and, with $b=y^2+z^2$,
+\[
+ \E b=m,\qquad \E yz=x/2,\qquad
+ \E b^2\le J:=m^2+V.
+\]
+Write $X=x^2$, and let $S,T,N$ denote the three divided differences
+defined there, using whichever profile $B$ or $P$ is being proved.
+Put
+\[
+ c=s^2/2,\qquad D(t)=1-(1-2.6c)t+(c/h-2.6c)t^2,
+ \qquad t=z^2/y^2,\qquad a_+=\max(a,0).
+\]
+The parent cost at this pair satisfies
+\begin{align}
+ H_a&:=\tfrac12\sum_{\pm} F_a\big(\sqrt{b\pm 2\rho yz}\big)\notag\\
+ &\ge y-a(y^3+3yz^2)+
+ \frac{c z^2}{y}\frac{1+3y^2(a-a_+t)}{D(t)}.
+ \label{eq:cubpair}
+\end{align}
+At $y=0$ interpret the last term as zero. To prove this, put
+$H_0=y(1+v)$ and $j=2v+v^2$. Then $j(1-t+j)=2ct$,
+where $j\ge0$ since $H_0\ge y$. The function
+$j\mapsto j(1-t+j)$ is increasing on $[0,\infty)$, and its value
+at $st$ exceeds $2ct$ by $st(1-s)(1-t)\ge0$. Thus $j\le st\le t$.
+To bound $v$ from below, note that
+$D(t)=(1-t)(1+2.6ct)+(c/h)t^2>0$. Set $U=2ctD(t)+c^2t^2$.
+We claim that
+\[
+  2ctD(t)^4-U\big((1-t)D(t)^2+U\big)\ge0.
+\]
+The latter polynomial divided by $ct^2(1-t)$ has bidegree $(16,6)$
+in $h,t$. After $h=(.150+.185w)/(1+w)$, $t=r/(1+r)$ and clearing
+the denominators, all $119$ coefficients are positive. Their minimum
+is $16641/1600000$. \CASbody{05}~The check is in \texttt{kernel.py}.
+Dividing the claimed inequality by $D(t)^4$ and using the same
+monotonicity shows that $U/D(t)^2\le j$, or equivalently
+$v\ge ct/D(t)$. Finally, the difference between $H_a$ and
+$y-a(y^3+3yz^2)$ equals
+\[
+ yv\big[1+3ay^2(1-t+2v+2v^2/3)\big].
+\]
+Since $0\le2v+2v^2/3\le j\le t$, the expression in brackets is
+at least $1+3y^2(a-a_+t)>0$. This proves \eqref{eq:cubpair}.
+
+\paragraph{Combining the two section bounds.}
+Take real $Q,W,K,L_0,M_0$ such that $M_0\ge0$ and
+$1-XK\ge2x|Q|$. Put
+\begin{align*}
+ R&=d(1-XK)+2aQ,\qquad Z=2Qd-Ka,\\
+ A&=2QT-W-KS-N-L_0m-M_0J.
+\end{align*}
+We claim that it suffices to prove the following pointwise inequality.
+\begin{align}
+ 0&< A+Ky+L_0b+Z(y^3+3yz^2)+M_0 b^2\notag\\
+ &+\frac{2Wyz-2Qz+R(3y^2z+z^3)}{x}
+ +\frac{c z^2}{X y}\frac{1+3y^2(a-a_+t)}{D(t)} .
+ \label{eq:cubtest}
+\end{align}
+To see this, denote the half-sum and half-difference of
+$F_{a\pm dx}(y\pm z)$ by $C,E$, respectively. Expanding gives
+\begin{align*}
+ C&=y-a(y^3+3yz^2)-dx(3y^2z+z^3),\\
+ E&=z-a(3y^2z+z^3)-dx(y^3+3yz^2).
+\end{align*}
+Subtract $(1-XK)C+2QxE$ from both sides of \eqref{eq:cubpair} and use
+\eqref{eq:cubtest}. After taking expectations, the two moment
+equalities and $M_0(\E b^2-J)\le0$ give
+\[
+ \E H_a>
+ (1-XK)\E C+2Qx\E E+X(KS-2QT+N).
+\]
+The weights of the two section costs are $(1-XK)/2\pm Qx$,
+both nonnegative. The induction hypotheses therefore bound the first
+two terms below by $(1-XK)S+2Qx^2T$. The entire right-hand side
+is at least $S+XN$, the required value of the parent profile.
+
+\paragraph{A reduction for the quadratic profile.}
+For $P$, it suffices to verify the test at $m=.87$,
+$0<x\le.13$, with additional constraints. Here
+$N=d+.795s$ and $T=P'(m)$. Require $Q\ge0$ and
+\begin{equation}\label{eq:cubmono}
+ -4QN-KT-L_0-M_0J'\ge\max(0,Kd)
+ \qquad\text{at }m=.87,1,
+\end{equation}
+where $J'=2m(1-\rho^4)+\rho^4-\rho^2c$ is computed with $x$ fixed.
+The left side is affine in $m$. With the same multipliers, $A'$ is
+exactly this left side and $Z'=-Kd$. Since $y^3+3yz^2\le1$,
+$R'=2dQ\ge0$ and the last term of \eqref{eq:cubtest} is
+nondecreasing in $m$, the test extends to every $.87\le m<1$
+with $x\le1-m$.
+
+\subsection{Verification of the split comparisons}
+
+\CASbody{06}~The integer verifier in \texttt{cubic.cpp} bisects boxes in $h,m$
+and the ratio of $x$ to its upper bound. A floating-point linear
+program proposes five dyadic multipliers. Only the subsequent
+integer comparisons enter the proof. The arithmetic is as in
+Section~\ref{sec:mid}, with $40$ fractional bits.
+
+For $z<y$ set $w=z/(y-z)$, $r=y+z$ and $\xi=w/x$.
+Then $y=r(1+w)/(1+2w)$, $z=rw/(1+2w)$.
+Multiply the right side of \eqref{eq:cubtest} by
+\[
+ (1+2w)^4(1+w)^4 D\big(w^2/(1+w)^2\big).
+\]
+The result, as generated by \texttt{poly}, is
+\[
+ p_0(r)+p_1(r)\xi+\xi^2\sum_{j=2}^8 p_j(r)w^{j-2},
+ \qquad \deg p_j\le4.
+\]
+Check positivity in the Bernstein basis in $r\in[0,1]$,
+bisecting this interval when necessary. At $r=0$ the original
+test is simply $A>0$. For each other control polynomial write
+$p_j$ for the corresponding coefficients. Two tests are used.
+
+\begin{enumerate}
+\item If $p_2,\ldots,p_8\ge0$, use a positive quadratic lower
+bound, first by discarding terms of order above two, or by taking
+a tangent. For any $u_0\ge0$, $j\ge3$, convexity gives
+\[
+ \xi^j\ge(j-1)u_0^{j-2}\xi^2-(j-2)u_0^{j-1}\xi.
+\]
+The resulting quadratic is tested by its coefficients or its discriminant.
+\item For boxes separated from $x=0$, multiply by $x^2$ and test
+the univariate polynomial with power coefficients
+$(x^2p_0,xp_1,p_2,\ldots,p_8)$ in $w\ge0$. After the substitution
+$w=v/(1-v)$ and multiplication by $(1-v)^8$, its Bernstein
+coefficients are the indicated numbers divided by $\binom8j$.
+Use lower enclosures and dyadic subdivision. When the direct lower
+enclosures are insufficient, keep the common affine variables of
+the box enclosures, subtract the error radii and test the eight
+vertices of their cube. Affine interpolation gives the interior.
+\end{enumerate}
+Both tests require $p_8>0$, which covers $z=y>0$ by the limit
+$w\to\infty$. At $y=z=0$ use $A>0$.
+
+This completes the simultaneous induction. At balance $a=0$ and
+$B(1/2)=M$. The strict split comparisons and the five-bit check
+exclude all increasing indicators other than dictators. The equality
+condition in Lemma~\ref{lem:compression} now gives the assertion of
+Theorem~\ref{thm:cubic}.\hfill$\square$
+
+\section{Small sets and a neighborhood of a dictator}\label{sec:near}
+
+When an indicator is close to a dictator, the errors on its two
+sections have opposite effects on the square root. We first estimate
+the cost of removing a set from the section on which the dictator is
+one. The same estimate will be used for three sections in the
+comparison with the two-bit OR.
+
+Throughout this section let
+\[
+ \sigma=\sqrt{pq}=s/2,\qquad C=\sqrt p+\sqrt q=\sqrt{1+2\sigma},
+ \qquad G(t)=\sqrt t-t.
+\]
+For an indicator $e$ of arbitrary mean, write
+\[
+ Z(e)=\E G(1-T_\rho e).
+\]
+We will bound $Z(e)$ below by a function of $\E e$.
+
+\subsection{A two-point inequality}
+
+Define
+\[
+ H(t)=2G(1-t),\qquad W(t)=t-H(t)=(1-\sqrt{1-t})^2.
+\]
+For $u,v\in[0,1]$ let
+\[
+ S=\tfrac12[H(u)+H(v)],\qquad
+ D=\tfrac12[H(qu+pv)+H(pu+qv)]-S.
+\]
+Thus $S$ is the average cost before mixing the two inputs, and $D$
+is the gain from mixing.
+
+\begin{lemma}\label{lem:pair}
+For $0\le p\le1/2$, we have $D\ge0$ and
+\[
+ D\bigl(2S+(1+\sigma)D\bigr)\ge\sigma^2\bigl(W(v)-W(u)\bigr)^2.
+\]
+In particular, $D(S+D)\ge(\sigma^2/2)(W(v)-W(u))^2$.
+\end{lemma}
+
+\begin{proof}
+Concavity gives $D\ge0$. By symmetry we may assume $u\le v$.
+The cases $p=0$ and $u=v$ are immediate. Otherwise put
+\[
+ a=\sqrt{1-u},\qquad r=\sqrt{1-v}/a,\qquad
+ U=\sqrt{q+pr^2},\qquad V=\sqrt{p+qr^2},\qquad d=U+V-1-r.
+\]
+Then $D=ad$. After dividing by $a^2$, the desired bound becomes
+\[
+ d\big[2(1+r)-2a(1+r^2)+(1+\sigma)d\big]
+ \ge \sigma^2(1-r)^2[2-a(1+r)]^2.
+\]
+The difference of the two sides is concave in $a$, so it suffices
+to check $a=0,1$. At zero, $2UV\le U^2+V^2=1+r^2$ gives
+\[
+ d(2+2r+d)=2(UV-r)
+ =\frac{2pq(1-r^2)^2}{UV+r}\ge4pq(1-r)^2.
+\]
+At one, use
+\[
+ d(2r+d)=2(1-U)(1-V)=\frac{2pq(1-r^2)^2}{(1+U)(1+V)}.
+\]
+Since $d>0$, we may cancel $d$ to reduce the claim to
+\[
+ 2(1+r)^2[2r(1-r)+(1+\sigma)d]
+ -(1-r)^2(1+U)(1+V)(2r+d)\ge0.
+\]
+Substituting $(1+U)(1+V)=2(1+r)+(2+r)d+d^2/2$, the left side is
+\begin{align*}
+ &8r^2(1-r^2)+2rd(1+5r-r^2-r^3)\\
+ &\quad+d\big[2\sigma(1+r)^2-(1-r)^2((2+2r)d+d^2/2)\big].
+\end{align*}
+All three terms are nonnegative. For the last one, $d$ is convex
+in $r$ and hence $d\le(1-r)(C-1)$. Now use
+$2(C-1)+(C-1)^2=2\sigma$.
+\end{proof}
+
+\subsection{Profiles for the removal cost}
+
+Consider a concave function of the form
+\begin{equation}\label{eq:removal-form}
+ B(t)=tR(t),\qquad R(t)=\sum_k c_k\frac{1-t}{1+kt},
+ \qquad k>-1,\quad c_k\ge0,
+\end{equation}
+where the sum is finite. In particular $R$ is nonincreasing.
+For $0\le x\le\min(m,1-m)$ write $B_\pm=B(m\pm x)$ and
+$A=(B_++B_-)/2$.
+
+\begin{lemma}[A profile for the upper tail]\label{lem:medium}
+Suppose $0<\sigma\le .34$ and all the $k$ in \eqref{eq:removal-form}
+are nonnegative. For $0\le t\le1/2$ put
+\[
+ A_0(t)=\sum_k\frac{c_k(1+k)t}{(1+kt)(1+2kt)},\qquad
+ J(t)=\sum_k\frac{c_k(1-2t)}{1+2kt}.
+\]
+If
+\begin{equation}\label{eq:mediumtest}
+ \sqrt{2R(t)A_0(t)}+2\sigma J(t)\le1\qquad(0\le t\le1/2),
+\end{equation}
+then $Z(e)\ge\sigma B(\E e)$ for every Boolean indicator $e$.
+In particular this holds for the two profiles used in
+\cref{sec:midbase} on their respective parameter intervals.
+\end{lemma}
+
+\begin{proof}
+Induct on the dimension, starting with the constants. At a split into
+sections of means $m\pm x$, write $y=Z(e_+)$, $z=Z(e_-)$ and
+$Y=Z(e)$. Apply the last inequality in \cref{lem:pair} to
+$u=T_\rho e_-$ and $v=T_\rho e_+$. Taking square roots, averaging
+and using Cauchy--Schwarz gives
+\[
+ Y\big(Y-(y+z)/2\big)\ge \tfrac12\sigma^2(x-y+z)^2.
+\]
+Since $Y\ge(y+z)/2$, it is at least the larger root
+\[
+ \tfrac14\big(y+z+\sqrt{(y+z)^2+8\sigma^2(x-y+z)^2}\big).
+\]
+This root is nondecreasing in both costs. The first squared
+term under the radical increases in either variable, and the loss
+from the second component of the Euclidean norm is at most
+$\sqrt8\,\sigma<1$ per unit increase. Substitute the inductive lower
+bounds $\sigma B_\pm$. For $x=0$ the result is immediate. For $x>0$,
+since $B(m)\ge A$, it suffices to check
+\[
+ 2B(m)\frac{B(m)-A}{x^2}
+ \le\left(1-2\sigma\frac{B_+-B_-}{2x}\right)^2 .
+\]
+For a single term $m(1-m)/(1+km)$ the two divided differences are
+\[
+ \frac{1+k}{(1+km)((1+km)^2-k^2x^2)},\qquad
+ \frac{1-2m-k(m^2-x^2)}{(1+km)^2-k^2x^2}.
+\]
+For $m\le1/2$ both are maximal at $x=m$. For $m\ge1/2$ the first
+and $B(m)$ are bounded above by their counterparts at $1-m$, and
+the second is nonpositive. Hence, with $t=\min(m,1-m)$, the left
+side is at most $2R(t)A_0(t)$ and the slope
+$(B_+-B_-)/(2x)$ is at most $J(t)$. This proves the claim.
+
+For the two rows of \texttt{medium} in \texttt{cert16.py} specified
+in \cref{sec:midbase}, use the upper endpoint of the parameter row
+in \eqref{eq:mediumtest}. On a subinterval $[l,h]\subseteq[0,1/2]$
+bound $R,J$ by their values at $l$ and each term of $A_0$ by using
+$h$ in the numerator and $l$ in the denominator. The routine
+\texttt{basic} bisects until both the sign check and the squared
+inequality hold in rational arithmetic.
+\end{proof}
+
+\begin{lemma}\label{lem:removal}
+Let $0<\sigma\le .202$. Suppose $B(1/2)\le .45$,
+$B(m)\ge m(1-m)$, and for all $m,x$ as above,
+\begin{equation}\label{eq:refinedprofile}
+ B(m)^2+\sigma(B(m)-A)^2
+ \le A^2+[x-\sigma(B_+-B_-)]^2.
+\end{equation}
+Then every Boolean indicator $e$ of mean $m$ satisfies
+\begin{equation}\label{eq:Ylow}
+ Z(e)\ge\sigma B(m).
+\end{equation}
+These hypotheses hold for the refined profiles in
+\texttt{cert16.py} when $0<\sigma\le .05$ and the interpolated
+profiles in \texttt{certA.py} when $0<\sigma\le .202$, as specified below.
+\end{lemma}
+
+\begin{proof}
+We induct on the number of active coordinates. The assertion for
+constants follows from $B(0)=B(1)=0$. For one active coordinate,
+\[
+ Z(e)/\sigma=(C-1)/(2\sigma)=1/(1+C)>.45.
+\]
+If there are at least two active coordinates, we can split on one
+of them so that the child means $m\pm x$ satisfy $0\le x\le1/4$.
+Indeed the half-difference of the means in coordinate $i$, taken
+in absolute value, is $|\E e(X)X_i|$. The sum of any two such
+quantities is at most $\E(X_1+X_2)_+=1/2$, by choosing signs
+and using $0\le e\le1$.
+
+Let $e_+,e_-$ denote the sections, ordered by their means, and put
+\[
+ y=Z(e_+)/\sigma,\qquad z=Z(e_-)/\sigma,\qquad
+ M=(y+z)/2,\qquad b=Z(e)/\sigma.
+\]
+Apply Lemma~\ref{lem:pair} with $u=T_\rho e_-$ and $v=T_\rho e_+$
+on the remaining coordinates. We have
+\[
+ \E S=2\sigma M,\qquad \E D=2\sigma(b-M),\qquad
+ \E[W(v)-W(u)]=2x-2\sigma(y-z).
+\]
+Taking square roots and applying Cauchy--Schwarz yields
+\[
+ b\ge M,\qquad b^2+\sigma(b-M)^2\ge M^2+[x-\sigma(y-z)]^2.
+\]
+The child bounds give $y\ge B_+$ and $z\ge B_-$. Suppose
+$b<B(m)$. Throughout the rectangle $[B_+,y]\times[B_-,z]$ the
+average $M'$ of the two coordinates satisfies
+\[
+ x/2\le x(1-2x)\le m(1-m)-x^2\le A\le M'\le M<B(m).
+\]
+At $(y',z')$ in this rectangle, both partial derivatives of
+\[
+ (M')^2+[x-\sigma(y'-z')]^2-\sigma(B(m)-M')^2
+\]
+are at least $(1-4\sigma^2)M'-2\sigma x\ge0$, since
+$|y'-z'|\le2M'$ and $\sigma\le.202$. Its value at $(y,z)$ is
+strictly less than $B(m)^2$, whereas its value at $(B_+,B_-)$
+is at least $B(m)^2$ by \eqref{eq:refinedprofile}. This contradiction
+proves the induction step.
+
+\paragraph{Verification of the profiles.}
+For the refined profiles use $k=(-19/20,-1/2,0,2,40)$.
+\CASbody{07}~Each row of the array \texttt{small} in \texttt{cert16.py}
+specifies $10^4 l,10^4 h$ and the five integers $10^5c_k$ on
+$l\le\sigma\le h$. The program verifies the stronger upper bound
+$B(m)\le.42$ throughout $[0,1]$. In \eqref{eq:refinedprofile}
+replace $\sigma$ on the left by $h$ and check both endpoints
+on the right. This suffices because $B'\le\sum_k c_k<3$, so
+$x-\sigma(B_+-B_-)\ge0$ on the whole interval.
+
+For the interpolated profiles use $k=(-.9,-.55,0,2,15)$.
+The array \texttt{coeff} in \texttt{certA.py} lists $1000\sigma$
+and the five integers $10^5c_k$ at the parameter knots. Interpolate
+the coefficients linearly in $\sigma$. The two bounds on $B$ need
+only be checked at the knots. The difference in
+\eqref{eq:refinedprofile} is a polynomial of degree at most four in
+the interpolation parameter. Its Bernstein coefficients are recovered
+from the five equally spaced evaluations by the inverse matrix verified
+in the program.
+
+For both families substitute $m=t/2$ or $1-t/2$ and $x=tu/2$,
+where $t,u\in[0,1]$. Clear the positive denominators and cancel
+$t^2u^2$ in the split comparison, with the boundary cases included by
+continuity. The programs certify nonnegativity by dyadic subdivision
+until all bivariate Bernstein coefficients are nonnegative. This uses
+$541$ patches for the refined profiles and $201$ for the interpolated
+profiles.
+\end{proof}
+
+\subsection{The two error sections}\label{sec:major}
+
+\begin{proposition}\label{prop:major}
+Let $0<s\le1/400$. If a balanced Boolean indicator $f$ differs
+from a signed dictator $d$ on a set of probability
+$0<\delta\le1/25$, then
+\[
+ \E\sqrt{T_\rho f}>\tfrac12\sqrt{1+s}.
+\]
+\end{proposition}
+
+\begin{proof}
+By symmetry take $d(x)=(1+x_1)/2$. The two errors $a=1-f_+$
+and $b=f_-$ both have mean $\delta$ by balance. Set $V=T_\rho a$
+and $U=T_\rho b$ on the remaining coordinates. The sum of the two
+conditional square roots is
+\[
+ F(U,V)=\sqrt{q(1-V)+pU}+\sqrt{p(1-V)+qU}.
+\]
+Its mixed derivative is nonnegative in the open unit square. By
+integration and continuity,
+$F(U,V)\ge F(0,V)+F(U,0)-F(0,0)$.
+Since $F(0,V)=C\sqrt{1-V}$ and
+$F(U,0)\ge C+(2-C)U$ by concavity, we obtain
+\begin{equation}\label{eq:gain}
+ 2\E\sqrt{T_\rho f}-C\ge C Z(a)-2(C-1)\delta.
+\end{equation}
+Here $\sigma=s/2\le1/800$. For each of the first three rows
+of \texttt{small} in \texttt{cert16.py}, substitution into
+\eqref{eq:removal-form} gives
+\begin{equation}\label{eq:removal-endpoint}
+ R(1/25)>2.04.
+\end{equation}
+In fact the respective lower bounds are $2.047$, $2.044$ and
+$2.041$. Hence Lemma~\ref{lem:removal} gives
+$Z(a)\ge\sigma\delta R(\delta)>2\sigma\delta$. The right side
+of \eqref{eq:gain} is strictly positive since $C>1$ and
+$2(C-1)/C=4\sigma/[C(C+1)]<2\sigma$.
+\end{proof}
+
+\section{A boundary estimate for the high-correlation regime}\label{sec:effective}
+
+We use separate inductions for the boundary problem and for
+positive noise. For $0<\rho<1$ write
+\[
+ s=\sqrt{1-\rho^2},\quad p=(1-\rho)/2,\quad q=1-p,\quad
+ G(t)=\sqrt t-t,\quad Y(f)=s^{-1}\E G(T_\rho f).
+\]
+For an increasing indicator let $d_1,d_2$ be the minimum distances
+in probability to a positive coordinate indicator and to an OR of two
+positive coordinates, respectively. One may add dummy coordinates
+in these definitions. Distances below $1/4$ can only involve active
+coordinates, since a dictator and an OR differ from every function
+independent of one of their defining bits on at least $1/2$ and
+$1/4$ of the cube, respectively.
+
+For a subset $A$ of the cube put $h_A(x)=\mathbf 1_A(x)\#\{i:x^i\notin A\}$,
+where $x^i$ denotes $x$ with bit $i$ flipped. Define
+\[
+ H(f)=\tfrac12\E\sqrt{h_{\{f=0\}}}.
+\]
+On each fixed cube $Y(f)\to H(f)$ as $s\downarrow0$. In fact, at a
+zero of $f$ the posterior equals $p h_{\{f=0\}}+O(p^2)$, whereas at
+a one it equals $1-O(p)$, and $s=2\sqrt{pq}$. The values of $H$ at
+a dictator and a two-bit OR are $1/4$ and $\sqrt2/8$, respectively.
+In order to obtain a strict improvement at mean $1/2$ away from
+dictators, we exclude small neighborhoods of both families in the
+induction. We control a parent of an excluded section by choosing a
+coordinate of least positive influence.
+
+\subsection{The boundary profile}\label{sec:tworational}
+For $R_k(m)=m(1-m)/(1+km)$ set
+\[
+ B_*(m)=10^{-12}\sum_{i=0}^{27}w_iR_{K_i/1000}(m),
+\]
+where $K,w$ are the integer arrays in \texttt{bcert.cpp}, indexed
+from zero. All poles lie outside $[0,1]$.
+For $r\ge1$ and $0\le t\le1$ let $L_r(t)$ be $1/r$ times the
+largest possible expectation of $Z\sum_{i=1}^r X_i$ with
+$0\le Z\le1$ and $\E Z=t$. Fill the largest levels first, as in
+Section~\ref{sec:mid}. Put $u=\min(t,1-t)$. On each interval
+\[
+ 2^{-r}\sum_{i<j}\binom ri \le u\le 2^{-r}\sum_{i\le j}\binom ri,
+ \qquad
+ L_r(t)=\frac{(r-2j)u+2^{1-r}\sum_{i<j}(j-i)\binom ri}{r}.
+\]
+The profile $B_*$ is nonnegative and satisfies
+\begin{equation}\label{eq:lines}
+ B_*(m)\le
+ \begin{cases}
+ .25210-.05(m-.5),& |m-.5|\le.028,\\
+ .18162-.54(m-.75),& |m-.75|\le.0625 .
+ \end{cases}
+\end{equation}
+Its other required properties are
+\begin{align}
+ 2B_*(m)&\le B_*(m+x)+\sqrt{B_*(m-x)^2+x^2}
+   &&(0\le m\le127/128,\ 0\le x\le L_9(m)),\label{eq:bdsteps}\\
+ B_*(m)&\le 1.32(1-m) &&(127/128\le m\le .9956),\notag\\
+ B_*(m)&\le 1.38(1-m) &&(.9956\le m\le1).\label{eq:bdtail}
+\end{align}
+
+\paragraph{Exact verification.}
+For $T=[B_*(m+x)-B_*(m-x)]/(2x)$ and
+$N=[2B_*(m)-B_*(m+x)-B_*(m-x)]/(2x^2)$, the test for
+\eqref{eq:bdsteps} is $4N(B_*(m)-xT)\le1$. Indeed, this implies
+$(2B_*(m)-B_*(m+x))^2\le B_*(m-x)^2+x^2$.
+The contributions to $T,N$ for $R_k$ are
+\[
+ \frac{1-2m-k(m^2-x^2)}{(1+km)^2-k^2x^2},
+ \qquad \frac{1+k}{(1+km)((1+km)^2-k^2x^2)} .
+\]
+At $x=0$ these are $R_k'$ and $-R_k''/2$.
+\CASbody{08}~The program \texttt{bcert.cpp} verifies nonnegativity and
+\eqref{eq:lines}--\eqref{eq:bdtail} using
+the integer enclosures of Section~\ref{sec:mid} with grid $2^{-42}$.
+For \eqref{eq:bdsteps} it uses $x=tL_9(m)$, $0\le t\le1$,
+and the initial mean grid
+$(0,1,10,46,130,256,382,466,502,508)/512$.
+The final point is $127/128$, beyond which only \eqref{eq:bdtail}
+is needed. There are $140514$ accepted boxes for the split comparison.
+
+\subsection{Boundary estimates near the exceptional families}
+We use the following shifted form of the boundary inequality.
+For $\mu(A)=1-t$ and $(j,c,k)=(1,1.8,7)$ or $(2,1.275,3)$,
+\begin{equation}\label{eq:shiftboundary}
+ \E[\sqrt{j+h_A}-\sqrt j]\ge D_j(t):=cR_k(t).
+\end{equation}
+Write $D=D_j$ and split along a coordinate so the larger section has measure
+$1-t+x$ and the smaller $1-t-x$. On a subset of the larger section
+of measure at least $2x$ the split adds one to the boundary count.
+If the original expected shifted cost on that section is $v$, the
+increment is at least
+$\sqrt{(v+2\sqrt j x)^2+4x^2}-(v+2\sqrt j x)$.
+To see this take a subset of measure exactly $2x$, integrate the
+Euclidean norm of $(\sqrt{j+h},1)$ there and use the fact that the
+integral of $\sqrt{j+h}$ on the subset is at most $v+2\sqrt j x$.
+The new lower bound on that section is increasing in $v$.
+Starting at constant functions, induction therefore reduces to
+\[
+ 2D(t)\le D(t+x)+\sqrt{(D(t-x)+2\sqrt j x)^2+4x^2}-2\sqrt j x .
+\]
+For $x>0$, set $T=[D(t+x)-D(t-x)]/(2x)$ and
+$N=[2D(t)-D(t+x)-D(t-x)]/(2x^2)$. Squaring reduces the claim to
+$N[D(t)+x(2\sqrt j-T)]\le 1$. By convexity of $D'$,
+$D'(t)\le T\le c$. Since $x\le t$, we also have
+$N\le c(1+k)/[(1+kt)(1+2kt)]$. Using $c\le2\sqrt j$ and
+$D(t)-tD'(t)=c(1+k)t^2/(1+kt)^2$, the left side is at most
+\[
+ C\frac{y}{(1+y)(1+2y)}
+ \left(2\sqrt j+C\frac{y}{(1+y)^2}\right)
+ \le C(3-2\sqrt2)(2\sqrt j+C/4)<1,
+\]
+where $y=kt$ and $C=c(1+k)/k$.
+
+\paragraph{Near a two-bit OR.}
+For an indicator $f$ increasing in the two specified coordinates,
+put $m=\E f$ and $d=\Pr(f\ne\mathrm{OR})$, where
+$\mathrm{OR}$ vanishes only at $00$ on these bits.
+For $1/64\le d<1/16$ we claim
+\begin{equation}\label{eq:orboundary}
+ H(f)\ge \tfrac{\sqrt2}8-.54(m-.75)+.00485
+ >.18162-.54(m-.75).
+\end{equation}
+Write $u=\E f_{00}$ and $t_i=\E(1-f_i)$ for
+$i=1,2,3$ indexing $01,10,11$, renaming the two bits so that
+$t_1\ge t_2\ge t_3$. Thus $u+\sum_i t_i=4d$ and
+$u-\sum_i t_i=4(m-.75)$. Write $F(t)=t\sqrt{\log_2(1/t)}$
+with $F(0)=0$. Then
+\begin{align*}
+ 8H(f)
+ &\ge \sqrt2(1-u)+D_2(u)-(\sqrt2-1)t_1-t_2 \\
+ &\quad +.92\sum_i F(t_i)+.39(t_1+t_2-2t_3).
+\end{align*}
+In the $00$ section there are at most two boundary edges in the
+distinguished coordinates, so the gain from the remaining coordinates
+is at least the shifted cost just proved. If exactly one or both of the
+two adjacent sections vanish, the loss in the distinguished coordinates
+is $\sqrt2-1$ or $\sqrt2$, respectively. Their overlap has measure
+at most $t_2$. On each other section apply the small-set boundary
+inequality of Durcik et al.\ \cite[Theorem~1.1]{DIRX} to the internal count $h$,
+using $t_i<1/4$. In sections $01,10$ also use
+$\sqrt{h+1}\ge .92\sqrt h+.39$ when the $11$ section is one.
+
+For fixed $4d=t$ the lower bound for
+$H(f)-\sqrt2/8+c(m-.75)$, with $c=.54$, is concave on the simplex
+$u+t_1+t_2+t_3=t$, $t_1\ge t_2\ge t_3\ge0$.
+Thus it suffices to take $u=t$, or the first $j$ of the $t_i$ equal
+to $t/j$ and all other variables zero, $1\le j\le3$.
+The resulting excesses divided by $d$ are respectively
+\[
+ c+\frac{D_2(t)/t-\sqrt2}{2},\qquad
+ .46\sqrt{\log_2(j/t)}-c+
+ \tfrac12\begin{cases}
+ .39-(\sqrt2-1),&j=1,\\
+ .39-\sqrt2/2,&j=2,\\
+ -\sqrt2/3,&j=3 .
+ \end{cases}
+\]
+The excesses themselves are concave in $d$.
+Each excess at both endpoints is greater than
+$.00485$ (use the continuous limit at $4d=1/4$). For
+$t=4d=1/16,1/4$ use respectively $(4,5,5.58)$ and $(2,3,3.58)$
+as lower bounds for $\log_2(j/t)$, verified by raising to the
+hundredth power. Thus $H(f)\ge .18162-.54(m-.75)$ throughout.
+
+\paragraph{Near a dictator.}
+Suppose $.006\le d_1\le .028$.
+Take $u=\E f_-$ and $t=\E(1-f_+)$ for the minimizing bit,
+so $u+t=2d_1$ and $u-t=2(m-.5)$. We have
+\[
+ 4H(f)\ge 1-u+\frac{1.8u(1-u)}{1+7u}-t+
+                  t\sqrt{\log_2(1/t)} .
+\]
+Here we used $D_1(u)$ in the lower section.
+The lower section loses at most $t$ on those points where the
+upper section vanishes. Apply the small-set bound to the upper
+section. For $z=u+t=2d_1$, concavity gives
+\[
+ H(f)+.05(m-.5)\ge .25+\tfrac14\min\left\{
+ \frac{1.8z(1-z)}{1+7z}-.9z,\ z(\sqrt{\log_2(1/z)}-1.1)\right\}.
+\]
+On $[.012,.056]$ each entry is concave and exceeds $.0084$ at both
+endpoints. Thus the right side exceeds $.25210$.
+
+\subsection{Induction on the active coordinates}
+\begin{lemma}\label{lem:bstar}
+For every increasing indicator of mean $m$ with
+$d_1\ge.006$ and $d_2\ge1/64$, one has $H(f)\ge B_*(m)$.
+\end{lemma}
+\begin{proof}
+For $m\ge127/128$, the small-set bound
+$H(f)\ge(1-m)\sqrt{\log_2(1/(1-m))}/2$ and
+\eqref{eq:bdtail} suffice. We use induction on the active coordinates.
+If there are at most eight, pad by dummy bits and apply the adjacent
+transpositions in Section~\ref{sec:prelim}. They preserve monotonicity,
+as the two changed sections are replaced by their pointwise minimum
+and maximum. They can only decrease $H$ by passing to the limit in
+the noise comparison, since for a fixed cube $Y(f)\to H(f)$ as
+$s\downarrow0$. A transposition can produce a dictator only from
+a dictator. Indeed, if the output depends on one of the swapped bits,
+the two original interchanged sections sum to one and are both
+increasing, hence are constant. Otherwise the transposition leaves
+the function unchanged.
+
+For the eight-bit base we exclude, besides the sorted dictator,
+the increasing sorted functions differing from the sorted OR in
+at most three vertices. This is legitimate because $3/256<1/64$
+and a transposition cannot first enter this exceptional
+neighborhood. To see this for a single transposition, the distance to
+the selected OR is unchanged if both swapped coordinates or neither
+are defining coordinates. Otherwise fix the other defining bit to
+zero. On the two interchanged vertices of the pair the old sections
+are increasing functions $g,h$ on the remaining five bits. If the
+new distance counts at most three vertices, then $g=h$ occurs at most
+three times, since the new pair of values is the pointwise maximum and
+minimum and the target pair has one of each. The larger of the
+two new values must occur on the side where the target is one,
+since the opposite ordering would give at least one error on every
+pair. Relabel so that
+$a=\E g\ge b=\E h$. Positive association gives
+\[
+ 3/32\ge\Pr(g=h)\ge ab+(1-a)(1-b).
+\]
+This forces $a\ge 1/2\ge b$ since otherwise the last expression is
+at least $1/2$. In that order it is at least $\max\{b,1-a\}$.
+Here positive association follows directly by induction on the bits
+and conditioning on the last one. Consequently
+$\Pr(g=0,h=1)\le(1-a)b\le (3/32)^2<1/32$ and $g\ge h$
+pointwise. Choosing the appropriate swapped bit for the original OR
+therefore gives the same distance as after transposition. On fixing
+the other defining bit to one, both target values equal one, so this
+part of the distance is unchanged as well.
+
+\CASbody{09}~The program \texttt{uplenum.cpp} enumerates all $16\,175\,190$
+up-sets of the order in Section~\ref{sec:prelim} by branching on the
+least undecided vertex. It omits one set each of sizes
+$128,194,195$, two each of sizes $189,190,192,193$, and three of size $191$.
+For every other set it counts, at each zero,
+the neighbors belonging to the set and substitutes
+$10^{-6}\lfloor10^6\sqrt j\rfloor$ for the square root of each count
+$j$. The program checks the direction of rounding by integer
+squaring. The minima of the integer sums at each cardinality $i$ are
+passed to \texttt{bcert.cpp} and compared after division by
+$512\cdot10^6$ with $B_*(i/256)$. The two constant cases hold directly.
+
+For nine or more active coordinates take an active one with smallest
+half-difference $x$ of the section means. Summing the half-differences $\E f X_i$ on any nine active coordinates gives $9x\le9L_9(m)$.
+For nested sections $f_-\le f_+$, the extra boundary count in
+the lower section occurs on a set of probability $2x$. Minkowski's
+inequality applied to the two components of the boundary gives
+\[
+ 2H(f)\ge H(f_+)+\sqrt{H(f_-)^2+x^2}.
+\]
+If both sections satisfy the distance assumptions we are done by
+\eqref{eq:bdsteps}.
+
+Otherwise, let $g$ be a dictator or OR within distance $d'<.006$
+or $d'<1/64$, respectively, of one section. Let $d$ be its distance
+to the parent, so that $d\le d'+x$ by nesting. For any $r$
+active coordinates outside the defining bits of $g$, their
+half-differences sum to
+\[
+ \E(f-g)\sum_{i=1}^r X_i
+ =\E|f-g|(1-2g)\sum_{i=1}^r X_i\le r L_r(d),
+\]
+since $1-2g$ is a sign independent of these coordinates. Thus $x\le L_r(d)\le (1-2/r)d+2^{1-r}/r$,
+using the affine extension of the second segment of the concave
+function $L_r$. Taking $r=8$ for a dictator gives
+$d\le4d'+1/256<.028$. For an OR take $r=7$, giving
+$d\le3.5d'+1/128<1/16$. The corresponding boundary estimates
+above and \eqref{eq:lines} finish the induction.
+\end{proof}
+
+\section{Local estimates at positive noise}\label{sec:orplus}
+
+We next estimate the change in $Y(f)$ under a perturbation of the
+two-bit OR. A perturbation adds mass on the $00$ section and removes
+mass on the other three sections. The two effects can be separated by
+concavity. A shifted square root controls the additions, and the
+profiles of Lemma~\ref{lem:removal} control the removals. We give the
+estimates for a range of $s$ that also covers the induction in
+Section~\ref{sec:newind}.
+
+\subsection{Perturbing the two-bit OR}\label{sec:orlemma}
+Fix the two coordinates and put $m=\E f$, $d=\Pr(f\ne\mathrm{OR})$.
+Let $z=pq=s^2/4$, $w=q^2$, $a=1-w=2z+p^2$ and
+$S=\sqrt a+2\sqrt{1-z}+\sqrt{1-p^2}-3$.
+Write $W_{yi}$ for the noise transition probabilities on the two
+bits, indexing the vertices by $0=00,1=01,2=10,3=11$. Put
+$c_y=1-W_{y0}$,
+$A_i=\sum_y W_{yi}/\sqrt{c_y}$ for $i>0$ and $r=z/\sqrt a$.
+
+Then $S=4sY(\mathrm{OR})$, and
+\[
+ A_1-r=A_2-r=\frac{1-2z}{\sqrt{1-z}}+\frac z{\sqrt{1-p^2}},
+ \qquad A_3=\frac{p^2}{\sqrt a}+\frac{2z}{\sqrt{1-z}}
+            +\frac{q^2}{\sqrt{1-p^2}}.
+\]
+We will use the lower bound
+\begin{equation}\label{eq:or-baseline}
+ S/s\ge 1/\sqrt2-s/4\qquad (0<s\le.15).
+\end{equation}
+Indeed $\sqrt a+s/\sqrt2\le1.5s$, so
+$\sqrt a\ge s/\sqrt2+2p^2/(3s)$. The bound
+$1-\sqrt{1-t}\le t/2+.13t^2$ for $0\le t\le.006$ gives
+$S\ge\sqrt a-z-.26z^2-.51p^2$, which suffices since $z\le p$.
+
+Define the chord excess
+\[
+ L(v)=\sqrt{a+q^2v}-(1-v)\sqrt a-v .
+\]
+Write $b=f_0$, $e_i=1-f_i$ for $1\le i\le3$,
+$u=\E b$, $t_i=\E e_i$. Then
+$u+\sum_i t_i=4d$ and $u-\sum_i t_i=4(m-.75)$.
+Write $U=T_\rho b$, $V_i=T_\rho e_i$, and
+$Y_i=\E G(1-V_i)$, using noise on the remaining coordinates.
+We have
+\begin{align}
+ 4\E G(T_\rho f)
+ &\ge S(1-u)+\E L(U)
+  +\sum_{i=1}^3 [A_iY_i-(A_i-1)t_i]\notag\\
+ &\quad +r\big((\sqrt2-1)|t_1-t_2|-Y_1-Y_2\big)_+ .
+ \label{eq:orperturb}
+\end{align}
+In fact, for each $y$, by concavity the gain from adding $W_{y0}U$
+to $c_y-\sum_{i>0}W_{yi}V_i$ is at least the gain from adding it to
+$c_y$. The latter gain in $G$ is bounded below by
+$-G(c_y)U$ plus the chord excess, retained only at $y=0$.
+For the other terms use
+\[
+ \sqrt{\sum_{i>0}W_{yi}(1-V_i)}
+ \ge \sum_{i>0}\frac{W_{yi}}{\sqrt{c_y}}\sqrt{1-V_i}.
+\]
+At $y=0$ we may also group the first two summands before this step,
+replacing $\sqrt{1-V_1}+\sqrt{1-V_2}$ by
+$\sqrt{2(2-V_1-V_2)}$. The latter is at least
+$2-V_1-V_2+(\sqrt2-1)|V_1-V_2|$ by concavity on each of the
+two triangles $V_1\le V_2$ and $V_1\ge V_2$. Taking the better of
+the two bounds after averaging gives \eqref{eq:orperturb}.
+
+\subsection{A shifted square root for additions}
+\begin{lemma}\label{lem:bothshifts}
+Let $0<s=\sqrt{1-\rho^2}\le .15$, $0<\rho<1$, $0<r\le .7085s$,
+and $Y=\sqrt{r^2+(1-r^2)T_\rho b}$ for an indicator $b$ of mean $u$.
+If $u\le .2$ then
+\[
+ s^{-1}\E [Y-(1-T_\rho b)r-T_\rho b]
+ \ \ge\ P((1-s^2)u),\qquad
+ P(t)=(.575-1.31s)\frac{t(1-t)}{1+3t}.
+\]
+Both $r=\sqrt p$ and $r=\sqrt{1-q^2}$ are allowed, where
+$p=(1-\rho)/2$ and $q=1-p$.
+\end{lemma}
+\begin{proof}
+By differentiation in $r$, the chord excess for any fixed posterior $t$ has derivative
+$(1-t)(r/\sqrt{r^2+(1-r^2)t}-1)\le0$. Hence it suffices to
+work at $r=.7085s$, where $1.99r^2\le s^2\le 2r^2$.
+Indeed $q>.994$ and $(1-q^2)/s^2=(1+q)/(4q)<.7085^2$.
+Use $g(y)=(1-y)(y-r)/(1+r)$ and
+\[
+ W(y)=1-\frac{(1-y)^2}{(1-r)^3}\left[1-r+\frac{4r(y-r)}{y+r}\right]
+ \qquad (r\le y\le1).
+\]
+Then $W(r)=0$, $W(1)=1$, and $W'\ge0$, since $W'$ vanishes at
+both ends and $W'''(y)=-48r^2(1+r)^2/[(1-r)^3(y+r)^4]<0$. Moreover $W'-yW''$ is increasing, from
+$-2(1+2r)/(1-r)^2$ to $2(1+5r)/((1+r)(1-r)^2)$.
+Write $L=2(1+5R)/((1+R)(1-R)^2)$, $R=.711s$.
+The functions $L\sqrt t\pm W(\sqrt t)$ are thus concave on $[r^2,1]$.
+
+For $r\le b_0\le a\le1$ let
+$d=(\sqrt{qa^2+pb_0^2}+\sqrt{pa^2+qb_0^2}-a-b_0)/2$.
+We use
+\begin{equation}\label{eq:ornewpair}
+ d[g(a)+g(b_0)+7d]\ge (.041-.135R)s^2[W(a)-W(b_0)]^2 .
+\end{equation}
+Set $h=a-b_0$ and
+\[
+ U=\frac{a+b_0}{16ab_0 (1+r/8)
+   [1+r^2(a^2-b_0^2)^2/(8a^2 b_0^2)]}.
+\]
+We have $d\ge s^2 h^2 U$. Indeed squaring yields
+\[
+ 16d(a+b_0+d)[ab_0+(a+b_0)d+d^2]=s^2(a^2-b_0^2)^2 .
+\]
+Thus $d/(a+b_0)\le s^2h^2/(16ab_0)\le r/8$, and
+$[(a+b_0)d+d^2]/(ab_0)\le s^2(a^2-b_0^2)^2/(16a^2b_0^2)$.
+It remains to verify
+\[
+ U[g(a)+g(b_0)+13.93r^2h^2U]\ge
+ (.041-.135r)\left(\frac{W(a)-W(b_0)}h\right)^2 .
+\]
+Use $a=X$, $b_0=XY$, $r=XYZ$ on the unit cube. The divided
+difference, multiplied by $(1-r)^3$, equals
+\[
+ (1+3r)(2-a-b_0)+8r^2-\frac{8YZ^2(1+r)^2}{(1+YZ)(1+Z)}.
+\]
+Clearing the remaining positive denominators gives a polynomial of
+degrees $(12,19,14)$. \CASbody{10}~The program \texttt{pair\_cert.py} verifies
+nonnegativity by dyadic Bernstein subdivision, omitting boxes with
+$XYZ\ge.12$ and using seven leaves.
+
+For an arbitrary mean we prove by induction that $Y_0=s^{-1}\E g(Y)\ge P(M)$,
+where $M=\E W(Y)$. This is immediate for constant inputs.
+Split along any coordinate and let $A$ be the average cost of the two
+sections and $m\pm x$ their values of $M$, with $x\ge0$. Apply the
+pair inequality to the two values of $Y$ on the sections at a common
+input, ordered pointwise as $a\ge b_0$. By concavity as above,
+$D=Y_0-A=\E d/s\ge0$ and $|M-m|\le LsD$.
+Cauchy--Schwarz in \eqref{eq:ornewpair} gives
+\[
+ D(2A+7D)\ge 4(.041-.135R)x^2 .
+\]
+Set $c=.575-1.31s$, $\gamma=1-cLs>0$. Since $|P'|\le c$,
+we need only $A+\gamma D\ge P(m)$. With $D$ set to the least
+allowed root, the left side becomes
+\[
+ (1-\gamma/7)A+(\gamma/7)\sqrt{A^2+28(.041-.135R)x^2},
+\]
+which is increasing in $A$. By induction we may therefore substitute
+$A=(P(m+x)+P(m-x))/2=P(m)-Nx^2$, where
+\[
+  N=\frac{4c}{(1+3m)((1+3m)^2-9x^2)}.
+\]
+It suffices that
+$N[2\gamma P(m)+(7-2\gamma)x^2 N]\le4(.041-.135R)\gamma^2$.
+For $t=\min(m,1-m)$ we have $P(m)\le P(t)$ and
+$N\le n(t)=4c/[(1+3t)(1+6t)]$. The program \texttt{verifysh.py}
+checks the last comparison after replacing $P(m),N,x$ by
+$P(t),n(t),t$ respectively, using $60$ Bernstein boxes on
+$0\le s\le .15$, $0\le t\le1/2$.
+
+Finally $g(Y)$ equals the chord excess. If $Y_0\ge cu$
+there is nothing to prove. Otherwise put $\xi=(Y-r)/(1-r)$.
+By substitution $\xi^2\le W(Y)\le2\xi-\xi^2$ and
+\[
+ u-\frac{2r}{(1-r)^2}sY_0\le M\le
+ u+\frac{2}{(1-r)^2}sY_0 .
+\]
+Since $c\le.575(1-r)^2$, we get $(1-s^2)u\le M\le(1+2s)u<1/3$ when $u\le.2$,
+where $P$ increases. This proves the assertion.
+\end{proof}
+
+\subsection{The contribution of the three remaining sections}
+\begin{lemma}\label{lem:ann}
+Let $0<s=\sqrt{1-\rho^2}\le.15$ and $0<\rho<1$. If $f$ is
+increasing in two specified bits, $m=\E f$ and
+$d=\Pr(f\ne\mathrm{OR})\le.042$ for the OR on those bits, then
+\begin{equation}\label{eq:ann}
+ \frac{\E G(T_\rho f)}{s}\ge
+ \frac{\E G(T_\rho\mathrm{OR})}{s}
+ -\lambda(m-.75)+c\min\{1,d/.011\}.
+\end{equation}
+Each column is valid for all positive $s$ up to the stated endpoint.
+\[
+\begin{array}{c|ccccc}
+ s\ \text{up to}&.01&.025&.05&.10&.15\\ \hline
+ \lambda&.55&.55&.55&.538&.52\\
+ c&.00340&.00315&.00280&.00229&.00153
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+We use the notation of \eqref{eq:orperturb}, with $t_1\ge t_2\ge t_3$.
+We sharpen the comparison at the two output sections
+$y=1,2$. Write $b_0=\sqrt p$. For parameters $0\le\alpha\le1$ and
+$\beta\ge0$ used below we have
+\begin{equation}\label{eq:group}
+ \sqrt{qU+pV}\ \ge\
+ q[U+\alpha(\sqrt U-U)]+pV+\beta b_0(V-U),\qquad
+ 0\le U\le V\le1 .
+\end{equation}
+By concavity in $V$ only $V=U$ and $V=1$ matter. The former
+follows from $q\alpha\le1$. For the latter put $\sqrt U=b_0 t$.
+After dividing by $b_0(1-U)$ it suffices that
+\[
+ q\left[\frac{\sqrt{1+qt^2}}{1+b_0\sqrt{1+qt^2}}
+             -\frac{\alpha t}{1+b_0 t}\right]\ge\beta .
+\]
+For $\alpha=1$ take $\beta=0$ and use $b_0 t\le1$.
+For $\alpha\le.98$ and $s\le h\le.15$, replace $q$ by
+$Q=1-b_*^2$, $b_*=.502h$, and $b_0$ by $b_*$. Indeed
+$\sqrt{1+Qt^2}\ge\sqrt\alpha\,t$, so the bracket with $Q$ in
+the first term is nonnegative and nonincreasing in $b_0$.
+For $B=Q-\beta b_*$, $D=(B-Q\alpha)b_*$ we check $D\ge0$ and
+\[
+ (1+Qt^2)(B+Dt)^2\ge [\beta+(Q\alpha+b_*\beta)t]^2
+ \qquad(t\ge0).
+\]
+\CASbody{11}~The program \texttt{certann.py} selects $\beta$ in multiples of
+$10^{-4}$ and verifies the quartic by the substitution $t=v/(1-v)$
+and Bernstein subdivision on $[0,1]$.
+
+At output $y=i\in\{1,2\}$ group input sections $i,3$ of respective
+weights $q^2,pq$ before the Jensen step in \eqref{eq:orperturb}.
+The group has weight $q$, so use \eqref{eq:group} with
+$U=1-V_i$, $V=1-V_3$ (ordered by monotonicity).
+Compared with the original right side this adds
+\[
+ \frac{q}{\sqrt{1-z}}\left[
+ \beta b_0(t_1+t_2-2t_3)-(1-\alpha)q(Y_1+Y_2)-2pY_3\right].
+\]
+For this range of $s$ we use
+\begin{align*}
+ S/s&\le .70711-.24s,\qquad .353s\le r\le.354s,\\
+ 1-.13s^2&\le A_1-r=A_2-r\le1-.12s^2,\qquad
+ 1\le A_3\le1+.0023s,\\
+ q^2/\sqrt{1-z}&\le1,\qquad qb_0/\sqrt{1-z}\ge .498s.
+\end{align*}
+These follow from $z\le p\le.2515s^2$,
+$\sqrt a/s\le1/\sqrt2+.045s^2$ and
+$1+t/2\le1/\sqrt{1-t}\le1+.51t$ on $0\le t\le.006$,
+by the explicit formulas for $A_i$ above.
+
+Fix an interval $[l,h]$ of the grid in $s$ specified below. Set
+$J(t)=4c\min(1,t/.044)$. We seek a contribution of at least
+$J(u)-\lambda u$ from the added mass and at least
+$J(T)+\lambda T$ from the removed mass, where $T=t_1+t_2+t_3$,
+in units of $s$. This suffices by subadditivity of $J$.
+For additions, Lemma~\ref{lem:bothshifts} gives the lower bound
+\[
+ (.575-1.31h)\frac{v(1-v)}{1+3v}-(.70711-.24l)u,\qquad
+ v=(1-h^2)u .
+\]
+By concavity in $u$ it suffices to test $u=.044,.168$, as done
+in the program.
+
+For removals set $v_i=t_i/T$ if $T>0$. By Lemma~\ref{lem:removal}
+with $\sigma=s/2$, we have $Y_i/s\ge\Psi(t_i)$, where $\Psi$ is
+half of a concave profile from \texttt{cert16.py} or
+\texttt{certA.py}. For the latter take coefficientwise minima over the
+interval. Write
+$Z=\Psi(Tv_1)+\Psi(Tv_2)$. By the preceding bounds the removal
+contribution divided by $s$ is bounded below by
+\begin{align*}
+ &(\alpha-.13h^2)Z
+ +\max\{.353l Z,\ .146T(v_1-v_2)\}
+ +.498\beta T(1-3v_3)\\
+ &\hspace{6mm}-(.354-.12l)T(1-v_3)
+ +(1-.51h^2)\Psi(Tv_3)-.0023T v_3 .
+\end{align*}
+For a fixed choice of profile, $\alpha,\beta$ and entry of the maximum,
+the expression is concave separately in $T$ and the vector $v$.
+The program divides the triangle $v_1\ge v_2\ge v_3\ge0$,
+$\sum v_i=1$, by joining edge midpoints. On each accepted triangle a
+single choice gives the bound $J(T)+\lambda T$ at all three vertices
+for both $T=.044$ and $.168$. It also holds at zero, hence throughout.
+The choices of $\alpha$ are $.83,.86,.88,.90,.92,.94,.96,.98,1$.
+Use a grid in $s$ of step $.002$ with the extra knot $.025$ and
+the endpoints of the refined profiles. This takes $583$ triangles
+including the ones subdivided. The successive columns are checked on successive intervals. Each
+column implies the next on their common domain
+because $|m-.75|\le d\le.042$.
+\end{proof}
+
+\begin{lemma}\label{lem:annplus}
+Under the assumptions of Lemma~\ref{lem:ann}, but allowing $d\le1/16$,
+we have
+\[
+ \frac{\E G(T_\rho f)}s\ge
+ \frac{\E G(T_\rho\mathrm{OR})}s
+ -\lambda(m-.75)+c\min\{1,d/.0125\}.
+\]
+Each column is valid from $s=0$ (excluded) up to the stated endpoint.
+\[
+\begin{array}{c|ccccc}
+ s\ \text{up to}&.01&.02&.03&.04&.05\\ \hline
+ \lambda&.517&.514&.510&.510&.508\\
+ c&.00400&.00373&.00360&.00346&.00320\\[1mm]
+ s\ \text{up to}&.06&.07&.08&.09&.10\\ \hline
+ \lambda&.509&.510&.511&.512&.513\\
+ c&.00290&.00250&.00210&.00170&.00147
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+We first strengthen the shifted profile for $s\le.10$. The conclusion
+of Lemma~\ref{lem:bothshifts} holds for $u\le1/4$ with right side
+$P_*((1-1.3s^2)u)$, where
+\[
+ P_*(t)=t(1-t)\sum_j\frac{c_j}{1+k_jt},
+ \quad (k_j)=(0,1,4,32),\quad
+ (c_j)=(1-3s)(.100,.177,.196,.347).
+\]
+In the same induction put $C=\sum_j c_j=.82(1-3s)$, so
+$|P_*'|\le C$ and $\gamma=1-CLs>0$.
+The normalized second difference is now
+\[
+ N=\sum_j\frac{c_j(1+k_j)}
+ {(1+k_jm)((1+k_jm)^2-k_j^2x^2)}
+ \le n(t)=\sum_j\frac{c_j(1+k_j)}{(1+k_jt)(1+2k_jt)},
+ \quad t=\min(m,1-m).
+\]
+We again have $P_*(m)\le P_*(t)$. Thus it suffices to check
+\[
+ n(t)[2\gamma P_*(t)+(7-2\gamma)t^2 n(t)]
+ \le4(.041-.135R)\gamma^2 .
+\]
+After multiplying by
+$\left[(1+R)(1-R)^2\prod_j(1+k_jt)(1+2k_jt)\right]^2$
+the polynomial has bidegree $(8,14)$ in $s,t$. On
+$[0,.10]\times[0,1/2]$, \texttt{certplus.py} verifies this
+inequality in three Bernstein boxes. Finally, if $Y_0<Cu$, then
+$(1-1.3s^2)u\le M\le(1+2s)u\le.30$ by the bounds on $M$
+in Lemma~\ref{lem:bothshifts} and $C\le.82(1-r)^2$. Here $P_*'(.30)>0$ and $P_*$ is
+concave. The case $Y_0\ge Cu$ is immediate.
+
+Apply the proof of Lemma~\ref{lem:ann} with $J(t)=4c\min(1,t/.05)$.
+For the added mass use
+$P_*((1-1.3h^2)u)-(.70711-.24l)u$ with the coefficients taken at
+$s=h$. Test $u=.05,.25$ and use these same endpoints for $T$ in
+the removal calculation. \CASbody{12}~The program \texttt{certplus.py} uses
+the subdivisions in \texttt{certann.py}, with the same grid in $s$
+except that the extra knot $.025$ is omitted. Each column is
+verified from $s=0$ to the stated endpoint, with a total of
+$1783$ triangles including those subdivided.
+\end{proof}
+
+\begin{corollary}\label{cor:highor}
+In Lemma~\ref{lem:ann}, if $s\le.005$ and $d\le.040$ then
+\[
+ \frac{\E G(T_\rho f)}s\ge
+ \frac{\E G(T_\rho\mathrm{OR})}s
+ -.54(m-.75)+.0043\min\{1,64d\}.
+\]
+\end{corollary}
+\begin{proof}
+Apply the proof of Lemma~\ref{lem:ann} with $J(t)=.0172\min(1,16t)$, testing $u$
+and $T$ at $1/16$ and $.16$. \CASbody{13}~The program \texttt{certhighor.py}
+verifies the comparisons for the grid
+$(0,4,10,16,20,22,25)/5000$ in $s$, with $22$ triangles
+including those subdivided.
+\end{proof}
+
+\section{The high-correlation theorem}\label{sec:posnoise}
+
+Here we prove a dimension-free estimate by induction on the number
+of active coordinates. For at most $36$ such coordinates the first-order
+boundary estimate in Lemma~\ref{lem:bstar} suffices, with a uniform
+bound on the error. In higher dimensions we use a weighted comparison
+for small differences between section means and a comparison modeled
+on the boundary inequality for larger differences.
+
+\begin{theorem}\label{thm:posnoise}
+If $0<s\le1/400$, every increasing balanced indicator with
+$d_1\ge .008$ satisfies
+\[
+ \E\sqrt{T_\rho f}\ge\tfrac12+\frac{.25006s}{1+.12s}.
+\]
+In particular \eqref{eq:main} and the equality criterion hold for
+$\sqrt{1-1/160000}\le\rho\le1$.
+\end{theorem}
+
+In the remainder of this section we assume $0<s\le1/400$.
+
+\subsection{A comparison with unequal weights}\label{sec:skew}
+Write $g(a)=a(1-a)$ and define
+\[
+ W(0)=0,\quad W'(a)=\min\{\sqrt{1-a},6(1-a)\},\quad
+ K=W(1)=2/3-1/(6\cdot6^3).
+\]
+For $0\le b\le a\le1$ let
+\[
+ d=\tfrac12\big(\sqrt{qa^2+pb^2}+\sqrt{pa^2+qb^2}-a-b\big).
+\]
+For every $t\ge0$, let $0\le\beta<1$ satisfy
+$\beta/(1-\beta^2)=\sqrt2\,t/s$. We claim
+\begin{equation}\label{eq:skew}
+ (1+2st+4t^2)d\ge st(W(a)-W(b))
+  -t^2\big[(1-\beta)g(a)+(1+\beta)g(b)\big].
+\end{equation}
+First suppose $a>b>0$ and put $h=t/s$. The auxiliary inequality is
+\[
+ T(a,b):=\frac{(a-b)^2(a+b)}{16ab}
+ \ge h(W(a)-W(b))-h^2[(1-\beta)g(a)+(1+\beta)g(b)].
+\]
+Indeed write $y=(a+b)/2$, $u=(a-b)/(2y)$.
+Jensen gives $W(a)-W(b)\le2yu\sqrt{1-y}$.
+After division by $y$ and minimization of the resulting quadratic
+in $\sqrt{1-y}$, it suffices that
+\[
+ \frac{u}{1-u^2}\ge 4h^2(u-\beta)+\frac{u}{1+u^2-2\beta u}.
+\]
+Replacing the last denominator by $1-\beta^2$ gives exactly the
+tangent to the convex function on the left at $\beta$.
+
+To pass to finite noise, let $a>b\ge0$, $b'=b+2d$ and $A=a+b$.
+The triangle inequality on the two mixed roots gives
+$2d\le(\sqrt{1+s}-1)(a-b)<a-b$. Squaring twice gives
+\[
+ s^2(a-b)^2 A^2=16d(A+d)(ab+Ad+d^2).
+\]
+Since $ab'\ge ab+Ad+d^2$ and
+$(a-b-2d)(A+2d)\le(a-b)A$, we obtain $d\ge s^2T(a,b')$.
+Apply the auxiliary inequality at $a,b'$ and the unit Lipschitz
+bounds for $W,g$. The error is at most $2d(st+2t^2)$.
+This proves \eqref{eq:skew}, including equality of the two inputs.
+
+\subsection{Two comparisons for a coordinate split}
+For $m=\E f$ introduce the modified mean
+\[
+  M=\E W(\sqrt{T_\rho f})/K.
+\]
+Direct differentiation gives
+\begin{equation}\label{eq:pendiff}
+ 1.5 g(a)\le W(a)/K-a^2\le 2g(a),\quad
+ 1.5 sY(f)\le M-m\le 2sY(f).
+\end{equation}
+Indeed $W'(a)/(1-a)$ increases, so $W(a)\le K(2a-a^2)$.
+Also $W(a)-K a^2-g(a)$ vanishes at both ends and its derivative
+changes sign only from positive to negative. Use $1/K>1.5$
+for the lower bound.
+
+Split an increasing indicator $f$ along an active coordinate, and denote by $Y_\pm,M_\pm,m_\pm$
+the three quantities $Y,M,m$ for its two sections.
+Let $a\ge b$ denote the square roots of the noisy sections at an input
+in the smaller cube. Write $d$ for the gain in their average after
+mixing the two posteriors, as in \eqref{eq:skew}. With $A=(Y_++Y_-)/2$,
+$D=Y(f)-A=\E d/s$, $M_\pm=z\pm x$ and
+$m_\pm=m\pm x_0$ we have
+\begin{align}
+ 0\le M-z&\le (6/K)sD,\qquad
+ x_0\ge x-s(Y_+-.75Y_-),\label{eq:poff}\\
+ (1+2st+4t^2)D
+ &\ge 2tKx-t^2[(1-\beta)Y_++(1+\beta)Y_-].\label{eq:pskew}
+\end{align}
+Indeed $0\le W'-aW''\le6$ wherever $W''$ exists. Thus
+$W(\sqrt v)$ and $6\sqrt v-W(\sqrt v)$ are concave, which gives
+the bounds on $M-z$ by Jensen's inequality. The bound on $x_0$
+follows from \eqref{eq:pendiff} applied to the two sections.
+The last comparison is \eqref{eq:skew} averaged
+over the inputs, with $\beta/(1-\beta^2)=\sqrt2\,t/s$ and $t\ge0$.
+
+For larger splits we use
+\begin{equation}\label{eq:pbd}
+ 2D\ge\sqrt{Y_-^2+x_0^2}-Y_--.501s x_0.
+\end{equation}
+To prove it let $F(v)=\sqrt{s^2+v^2}-v$. For
+$u=a^2-b^2>0$ put $r=b/a$. By homogeneity and rationalization,
+\[
+ \frac{4d}{u}\ge
+ \frac{2p}{\sqrt{p+qr^2}+r}-\frac{2p}{1+\sqrt{q+pr^2}}
+ \ge F(2r)-2(1-\sqrt q).
+\]
+The first fraction dominates $2pq/(\sqrt{pq+r^2}+r)$.
+Since $2g(b)/u\ge 2r/(1+r)$ and
+$0\le-F'(v)\le s^2/(2v^2)$, integration from $2r/(1+r)$
+to $2r$ gives $F(2r)\ge F(2g(b)/u)-s^2/4$, also at $r=0$.
+Thus
+\[
+  g(b)+2d\ge\sqrt{g(b)^2+s^2u^2/4}-(u/2)[s^2/4+2(1-\sqrt q)].
+\]
+The same holds at $u=0$. Average and apply the triangle inequality,
+using $\E u=2x_0$ and $s^2/4+2(1-\sqrt q)\le.501s^2$.
+
+\subsection{The profile and its finite comparisons}
+Use $B_*$ of Lemma~\ref{lem:bstar} and put
+\[
+ P(z)=10^{-12}\sum_{i=0}^{27}v_i R_{K_i/1000}(z)
+\]
+with integer array $v$ from \texttt{pos.cpp}. Both profiles use
+indices $0,\ldots,27$ and the same denominator parameters $K_i/1000$. In
+\texttt{pos.cpp} the arrays $w,v$ correspond to $B_*,P$,
+respectively, and $K,w$ agree entrywise with those in
+\texttt{bcert.cpp}. Let
+$L(z)=\max(P'(z),0)$ and $\lambda(z)=1-.02253L(z)$.
+Write $J(z)=(-P'(z))_+\mathbf1_{\{z<.81\}}$. The profile satisfies
+\begin{align}
+ &0\le P(z)\le.7\sqrt{z(1-z)},\quad |P'|\le4,\quad
+ P''\le0\ \text{or}\ P'\le0\quad\text{at each }z,\label{eq:pprof}\\
+ &P''(z)\le0,\quad P'(z)\ge-1 \quad (z\le.82),\notag\\
+ &P(z)\le(.996175-.005L(z)+.00372J(z)) B_*(z)\quad(z\le.98),\notag\\
+ &
+ P(z)\le1-z\quad(z\ge.98),\notag\\
+ &P(.5)>.25006,\qquad P'(z)\ge-.06\quad(.5\le z\le.502),\notag\\
+ &P(z)\le.25017-.05(z-.5)\quad(|z-.5|\le.02),\notag\\
+ &P(z)\le.18091-.54(z-.75)\quad(|z-.75|\le.036).\notag
+\end{align}
+In particular $L$ is nonincreasing, so that
+$P(z+h)\le P(z)+hL(z)$ for $0\le h\le1-z$.
+
+For $0<z\le.98$, $0<x\le\min(z,1-z)$ define
+\[
+\begin{gathered}
+ S=(P(z+x)+P(z-x))/2,\qquad T=(P(z+x)-P(z-x))/(2x),\\
+ N=(P(z)-S)/x^2,\qquad U=P(z)-xT .
+\end{gathered}
+\]
+Use $\lambda=\lambda(z)$. For $N>0$ the following tests hold.
+If $x\le.04P(z)$ then
+\begin{equation}\label{eq:psmall}
+ 2NP(z)\{1+.04[(-T)_++ .020]\}\le .44341\lambda .
+\end{equation}
+If $.04P(z)\le x\le.137\sqrt{z(1-z)}$ then
+\begin{align}
+ U\le x/2&\quad\Longrightarrow\quad Nx\le .395,\label{eq:plarge}\\
+ U\ge x/2&\quad\Longrightarrow\quad
+ 4NU+.00376P(z)/x+.00126+.00625T_++ .00251(-T)_+\le\lambda/(2-\lambda).\notag
+\end{align}
+\CASbody{14}~The program \texttt{pos.cpp} checks these inequalities by the
+affine integer enclosures of Section~\ref{sec:mid} with 42 fractional
+bits. It uses the divided differences in Section~\ref{sec:tworational}.
+For \eqref{eq:psmall} put $x=.04tP(z)$ with $0\le t\le1$.
+For \eqref{eq:plarge} put $x=t\min(z,1-z)$ on the same range.
+Cancel $\min(z,1-z)$ in comparing $U$ to $x/2$ and in $P(z)/x$,
+and multiply the final inequality by $t(2-\lambda)$.
+The three checks use $1489$, $76828$ and $80243$ boxes respectively,
+with another $246$ for the two affine bounds.
+
+\subsection{Induction}
+\begin{proof}[Proof of Theorem~\ref{thm:posnoise}]
+We prove the following assertion for every increasing indicator by
+induction on the number $n$ of active coordinates.
+\begin{equation}\label{eq:posind}
+ d_1\ge.008,\quad d_2\ge1/64\quad\Longrightarrow\quad Y(f)\ge P(M).
+\end{equation}
+We may suppose $Y(f)<.35$ by \eqref{eq:pprof}.
+If $M\ge.98$ then $m>.978$ by \eqref{eq:pendiff}.
+By Lemma~\ref{lem:removal} with $e=1-f$ and $\sigma=s/2$,
+\eqref{eq:removal-endpoint} gives $Y(f)\ge1-m\ge1-M$.
+Assume therefore $M<.98$.
+
+\paragraph{At most 36 active coordinates.}
+For $1\le n\le36$ active bits put $h=h_{\{f=0\}}$ and
+$H=H(f)=\E\sqrt h/2$. On the zeros use the single-flip
+lower bound $T_\rho f\ge pq^{n-1}h$, and on the ones
+$1-\sqrt{T_\rho f}\le (1-T_\rho f)/(1+q^{n/2})$.
+By the union bound on successive flips,
+$\E[\mathbf1_{\{f=1\}}(1-T_\rho f)]\le p\E h$.
+Indeed, every path from a one to a zero crosses a directed boundary
+edge, and the vertex just before each possible flip is uniform.
+Since $\E h\le 2\sqrt n H$, we obtain
+\[
+ Y(f)\ge\left(q^{(n-1)/2}-\frac{2p\sqrt n}{s(1+q^{n/2})}\right)H
+ \ge (1-1.53s) B_*(m)
+\]
+by Lemma~\ref{lem:bstar}, using $p\le.25001s^2$.
+For $m<.81$ we have $M<.82$, so concavity and
+\eqref{eq:pendiff} give
+\[
+ P(M)\le P(m)+s(2L(m)-1.5J(m))Y(f).
+\]
+For $m\ge.81$ the same follows by the nonincrease of $L$.
+Since $LJ=0$ and $0\le J\le1$,
+\[
+ (1-1.53s)(1-2sL+1.5sJ)
+ \ge .996175-.005L+.00372J
+\]
+by taking $s=1/400$ on the left where it is smallest.
+This proves $P(M)\le Y(f)$ by \eqref{eq:pprof}. Constants are immediate.
+
+\paragraph{A section near a dictator or an OR.}
+For $n>36$, split at a coordinate of least positive influence.
+Suppose first that a child violates one of the distance conditions.
+For the relevant dictator or OR let $d'$ be its distance to the
+child, and $d$ its distance to the parent. Then $d\le d'+x_0$
+by nesting. By the signed-sum bound in Lemma~\ref{lem:bstar},
+$x_0\le L_{35}(d)\le d\sqrt{2\log(1/d)/35}$.
+The last estimate follows by Jensen's inequality conditional on
+an event of measure $d$ and the bound
+$\E\exp(t\sum_{j=1}^{35}X_j)\le \exp(35t^2/2)$.
+Since $d\ge.008$, we have $x_0\le.526d$.
+For an OR this gives $1/64\le d\le.033$ and
+\[
+ Y(f)\ge\sqrt2/8-s/16-.54(m-.75)+.0043
+\]
+by Corollary~\ref{cor:highor} and \eqref{eq:or-baseline}.
+
+For a dictator we have $.008\le d\le.0169$. Put $a=1-f_+$,
+$b_0=f_-$ for its defining bit and let $t=\E a$, $u=\E b_0$.
+Thus $u+t=2d$, $u-t=2(m-.5)$. Write $C=\sqrt{1+s}$.
+Apply the mixed derivative inequality from the proof of
+Proposition~\ref{prop:major} with $U=T_\rho b_0$, $V=T_\rho a$.
+In $F(U,0)$ use the chord bound
+$\sqrt{q+pU}\ge(1-U)\sqrt q+U$ and retain the other square root.
+After subtracting $2m$ and dividing by $s$, we obtain
+\begin{align}
+ 2Y(f)&\ge\frac{C-1}s(1-u-t)+\frac{C}{s}\E G(1-V)\notag\\
+ &\quad+\frac1s\E\big[\sqrt{p+qU}-(1-U)\sqrt p-U\big].
+ \label{eq:dictann}
+\end{align}
+By Lemma~\ref{lem:removal} and \eqref{eq:removal-endpoint},
+$\E G(1-V)/s\ge.6t$ as $t\le.034$. For the last term use
+Lemma~\ref{lem:bothshifts} with $r=\sqrt p$ and
+$(.575-1.31s)(1-s^2)(1-.034)/(1+3\cdot.034)>.50$.
+Together with $(C-1)/s\ge.5-s/8$ this gives
+\[
+ 2Y(f)\ge (.5-s/8)(1-u-t)+.6t+.50u .
+\]
+Thus $Y(f)+.05(m-.5)\ge.25-s/16+.05d$.
+In both cases $0\le M-m\le.00175$, so the affine bounds in
+\eqref{eq:pprof} give \eqref{eq:posind}.
+
+\paragraph{Two admissible sections.}
+Assume now that both children satisfy the distance conditions and
+use the notation of \eqref{eq:poff}. By induction $Y_\pm\ge P(z\pm x)$.
+Since $P(M)\le P(z)+L(z)(M-z)$ and $6s/K\le.02253$,
+\eqref{eq:poff} shows that it suffices to prove
+$A+\lambda D\ge P(z)$. Suppose to the contrary that
+$A+\lambda D<P(z)$, so $A<P(z)$ and $x>0$, $N>0$.
+The least positive half-difference satisfies
+$x_0\le L_{37}(m)\le .1321\sqrt{m(1-m)}$.
+For the latter comparison, on each interval defining $L_{37}$
+its square minus $.1321^2m(1-m)$ is convex. At the endpoints it is
+nonpositive by direct integer comparison. Explicitly for
+$j=0,\ldots,18$ put $a=\sum_{i=0}^j\binom{37}{i}$ and
+$b=\binom{36}{j}$. Then $10^8 b^2\le1321^2 a(2^{37}-a)$.
+Since $0\le z-m\le2sA$ and $P(z)\le4(1-z)$, we have
+$1-m\le1.02(1-z)$. Consequently
+\[
+ x\le x_0+2sA\le(.1321\sqrt{1.02}+.0035)\sqrt{z(1-z)}
+ \le.137\sqrt{z(1-z)}.
+\]
+
+If $x\le.04P(z)$ put $V=P(z)+x(-T)_+$,
+$t=Kx/(2V)$ and $Z=1+2st+4t^2$. Using \eqref{eq:pskew},
+the coefficients of $Y_\pm$ are at least
+$1/2-2t^2/Z>0$. Hence
+\[
+ A+\lambda D\ge S+\frac{\lambda}{Z}
+ [2tKx-2t^2(S-\beta xT)]\ge S+\frac{\lambda K^2 x^2}{2ZV}.
+\]
+Now $ZV=V+sKx+K^2x^2/V\le V+.020x$.
+Apply \eqref{eq:psmall} and $K^2>.44341$ to obtain a contradiction.
+
+Otherwise let $h=\min(1,x/(2U))$, $r=2h/(1+h^2)$ and
+$\epsilon=.501s$. Here $U=P(z-x)+Nx^2>0$ and
+$r\ge h\ge .04/(2+8\cdot.04)>\epsilon$.
+A supporting line in \eqref{eq:pbd} gives
+\[
+ 2D\ge (r-\epsilon)x_0-\frac{2h^2}{1+h^2}Y_-.
+\]
+Insert $x_0\ge x-s(Y_+-.75Y_-)$.
+In $2(A+\lambda D)$ the coefficients of $Y_\pm$ then remain
+nonnegative. Applying the child bounds yields, with
+$\Gamma=.25S+1.75xT$,
+\[
+ 2(A+\lambda D)\ge
+ 2S+\lambda\left[(r-\epsilon)(x-s\Gamma)-
+                   \frac{2h^2}{1+h^2}(U-Nx^2)\right].
+\]
+For $U\le x/2$ we have $h=1$, $P(z)\le4.5x$ and
+$\Gamma\le8.125x$. The square bracket is at least
+$.478x+Nx^2$. Since $\lambda\ge.90988$, \eqref{eq:plarge} gives
+$(2-\lambda)Nx\le .478\lambda$, as required.
+
+For $U\ge x/2$, multiply the square bracket by $1+h^2$.
+It is at least
+\[
+ \frac{x^2}{2U}+2h^2Nx^2-\epsilon x(1+h^2)-2hs\Gamma_+ .
+\]
+Thus it suffices that
+\[
+ 4NU[1+(1-\lambda)h^2]
+ +\lambda[2\epsilon U(1+h^2)/x+2s\Gamma_+/x]\le\lambda.
+\]
+Here $U(1+h^2)\le P(z)+(.5-T)x$ and
+$\Gamma_+\le .25P(z)+1.75xT_+$. The second bracket is at most
+\begin{multline*}
+ s[1.502P(z)/x+.501+2.498T_++1.002(-T)_+]\\
+ \le .00376P(z)/x+.00126+.00625T_++ .00251(-T)_+.
+\end{multline*}
+The claim follows from \eqref{eq:plarge} since $1+(1-\lambda)h^2\le2-\lambda$.
+This proves \eqref{eq:posind}.
+
+Finally at balance the OR condition holds automatically. If
+$Y(f)<.26$, then $.5\le M\le.5+2s\cdot.26<.502$,
+so $Y(f)\ge P(M)>.25006-.12sY(f)$.
+This proves the asserted quantitative bound, which is immediate if
+$Y(f)\ge.26$. Since $\sqrt{1+s}\ge1+.24s$, in either case
+\[
+ Y(f)>.25/(1+.12s)\ge 1/(2(1+\sqrt{1+s})).
+\]
+For an increasing balanced indicator this gives strictness in
+\eqref{eq:main} when $d_1\ge.008$. For $0<d_1<.008$ strictness
+follows from Proposition~\ref{prop:major}. Lemma~\ref{lem:compression}
+then gives the result and the equality criterion for arbitrary
+balanced indicators. At $\rho=1$ the assertion is immediate.
+\end{proof}
+
+\section{Noise stability and the smallest influence on Hamming layers}\label{sec:radial}
+
+The next induction will split an increasing indicator along a coordinate
+of smallest influence. A general upper bound on this influence follows
+by summing first-level Fourier coefficients. We need a stronger bound
+when the indicator has small half-order stability. To obtain it, we
+use the same layer densities to bound the stability from below and
+the smallest influence from above. Both bounds improve when a layer
+contains vertices of both colors.
+
+Identify each vertex with the set of its negative coordinates. An
+increasing indicator $f$ is then decreasing under inclusion. Write
+$K(S)=|S|$ and let $\E_l$ denote expectation on the uniform $l$-subsets
+of $[n]$. Set
+\[
+ w_l=2^{-n}\binom nl,\qquad m_l=\E_l f,\qquad
+ v_l=m_l(1-m_l)\qquad(0\le l\le n).
+\]
+We assume that $f$ is nonconstant. A uniformly random maximal chain
+shows that $1=m_0\ge\cdots\ge m_n=0$. Hence
+$\lambda_j=m_{j-1}-m_j$, $1\le j\le n$, form a probability vector.
+The layer thresholds $h_j=\one_{\{K<j\}}$ satisfy
+$\sum_j\lambda_j\E_l h_j=m_l$.
+
+Fix $0<\rho<1$ and recall that $p=(1-\rho)/2$, $q=1-p$,
+$s=2\sqrt{pq}$. The transition probabilities needed below are
+\[
+ r_{lj}=\Pp\{K(Y)<j\mid K(X)=l\}
+       =\Pp\{\operatorname{Bin}(l,q)+\operatorname{Bin}(n-l,p)<j\},
+\]
+where the two binomials are independent. In particular $r_{l0}=0$
+and $T_\rho h_j(X)=r_{lj}$ on layer $l$. For $1\le l\le n$, put
+\[
+ c_l=\frac{n}{l(n-l+1)},\qquad
+ \alpha_l=\frac{lpq^{n-1}}{r_{ll}-r_{l,l-1}},\qquad
+ C_l=\alpha_l(\sqrt{r_{ll}}-\sqrt{r_{l,l-1}})^2.
+\]
+Write $Y(f)=(\E\sqrt{T_\rho f}-\E f)/s$.
+
+\begin{theorem}[Comparison with layer thresholds]\label{thm:rad}
+For every increasing nonconstant indicator $f$ and every continuous
+concave function $\Psi$ on $[0,1]$,
+\[
+ \E\Psi(T_\rho f)\ge\sum_{j=1}^n\lambda_j\E\Psi(T_\rho h_j).
+\]
+For $\Psi(t)=\sqrt t$ the inequality is strict unless $f$ is a layer
+threshold. More precisely,
+\begin{equation}\label{eq:radiall}
+ Y(f)\ge \sum_{j=1}^n\lambda_j Y(h_j)
+ +\sum_{l=1}^n w_l\frac{C_l c_l v_{l-1}}{2s\sqrt{1-q^l}}.
+\end{equation}
+The layer densities satisfy $\lambda_l\ge c_l m_{l-1}(1-m_l)$.
+If, in addition, $f$ is shifted toward positive signs in earlier
+coordinates, then $x=\operatorname{Inf}_n(f)/2$ satisfies
+\begin{equation}\label{eq:radcap}
+ x\le \sum_{j=1}^n\lambda_j\frac jn w_j
+       -\frac2n\sum_{l=1}^{n-1}w_l v_l.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Averaging over adjacent layers.}
+On the uniform $k$-subsets of an $N$-set, let $U_k$ map a function
+to its average over the $k$-subsets of a given $(k+1)$-subset.
+The adjoint $D_{k+1}$ averages over supersets. On the subspace
+of functions of mean zero, the squared $L^2$ operator norm satisfies
+\begin{equation}\label{eq:slice-op}
+ \|U_k\|^2\le\frac{k(N-k-1)}{(k+1)(N-k)}
+       =1-\frac{N}{(k+1)(N-k)} .
+\end{equation}
+For $k=0$ the subspace is trivial. For $1\le k<N$, counting the ways to
+exchange a member and a nonmember gives
+\[
+ D_{k+1}U_k=
+ \frac{N-2k}{(k+1)(N-k)}\,\mathrm{Id}
+ +\frac{k(N-k+1)}{(k+1)(N-k)}\,U_{k-1}D_k.
+\]
+Taking the quadratic form on a mean-zero unit vector and applying
+the induction hypothesis to $\|D_k\|^2=\|U_{k-1}\|^2$ proves
+\eqref{eq:slice-op}.
+
+Apply this bound with $N=n$ and $k=l-1$. For $|S|=l$, write
+$a(S)$ for the average of $f$ over the $(l-1)$-subsets of $S$.
+Then $\E_l a=m_{l-1}$ and
+\[
+ \E_l[a(1-a)]=v_{l-1}-\Var_l(a)\ge c_l v_{l-1}.
+\]
+Since $a=1$ wherever $f=1$, we have
+$\operatorname{Cov}_l(a,f)=m_l(1-m_{l-1})$. Cauchy--Schwarz gives
+\[
+ m_l^2(1-m_{l-1})^2\le(1-c_l)v_{l-1}v_l.
+\]
+Canceling $m_l(1-m_{l-1})$ yields
+$\lambda_l\ge c_l m_{l-1}(1-m_l)$. If the factor vanishes, the same
+bound follows from $c_l\le1$.
+
+\paragraph{A conditional mixture of thresholds.}
+Fix $X$ with $K(X)=l$ and put
+$t_k=\E[f(Y)\mid X,K(Y)=k]$. The conditional sets $Y$ admit a coupling
+in which they are nested as $k$ increases. Indeed, given $X$ and
+$K(Y)=k$, the probability that $J=|X\cap Y|$ equals $b$ is proportional to
+\[
+ \binom lb\binom{n-l}{k-b}(q/p)^{2b}.
+\]
+The likelihood ratio for $k+1$ relative to $k$ is increasing in $b$
+on the common support, and the endpoints of the support are
+nondecreasing. Thus $J$ increases stochastically with $k$. By the
+same argument so does $k-J$. Coupling the successive laws of $J$
+by a common uniform quantile therefore makes each increment either
+zero or one. Two independent uniform random orderings of $X$ and
+$[n]\setminus X$ now realize the required sets by taking initial
+segments of lengths $J$ and $k-J$.
+
+It follows that $t_k$ is nonincreasing. With $b_j=t_{j-1}-t_j$ we have
+\[
+ T_\rho f(X)=\sum_{j=1}^n b_j r_{lj},\qquad
+ b_j\ge0,\quad\sum_j b_j=1,\quad \E_l b_j=\lambda_j.
+\]
+For the last identity, $\E_l t_k=m_k$ since the probability of
+$K(Y)=k$ is constant on the $l$-th layer of $X$ and the conditional
+law of $Y$ given the two sizes is permutation invariant.
+Jensen's inequality followed by averaging first on layer $l$ and
+then over $l$ proves the assertion for $\Psi$.
+
+For the square root, put $u=T_\rho f(X)$. The gap in Jensen's
+inequality equals
+\[
+ \sqrt u-\sum_j b_j\sqrt{r_{lj}}
+ =\frac{\sum_{i<j}b_i b_j(\sqrt{r_{lj}}-\sqrt{r_{li}})^2}
+        {\sqrt u+\sum_j b_j\sqrt{r_{lj}}}.
+\]
+For $l\ge1$, keeping just the pairs $i<l\le j$ bounds the numerator
+below by
+$(\sqrt{r_{ll}}-\sqrt{r_{l,l-1}})^2 t_{l-1}(1-t_{l-1})$.
+Conditional on $X$ and $K(Y)=l-1$, the probability of exactly one
+flip is $\alpha_l$. On that event $Y$ is a uniform $(l-1)$-subset
+of $X$. By concavity,
+$t_{l-1}(1-t_{l-1})\ge\alpha_l a(X)(1-a(X))$.
+When $f(X)=0$, at least one negative bit must flip for $f(Y)=1$,
+so $u\le1-q^l$ and the denominator is at most $2\sqrt{1-q^l}$.
+When $f(X)=1$, we have $a=1$ and the lower bound for the numerator
+vanishes. Averaging, using $\E_l[a(1-a)]\ge c_l v_{l-1}$, and
+subtracting the common mean proves \eqref{eq:radiall}. Its correction
+is positive whenever $0<m_j<1$ for some $j$.
+
+\paragraph{The last coordinate.}
+Now assume that $f$ is shifted. Set
+$d_l=\operatorname{Cov}_l(f,\one_{\{n\in X\}})$ and note that
+$d_0=d_n=0$. If $X^{in}$ interchanges coordinates $i$ and $n$,
+then for $1\le l<n$,
+\[
+ \frac12\sum_{i<n}\E_l[(f(X)-f(X^{in}))^2]=n d_l.
+\]
+Indeed, a positive difference is possible only for $n\in X$ and
+$i\notin X$. Summing these differences and using symmetry under
+transposition gives
+$(n-l)\E_l[f\one_{\{n\in X\}}]-l\E_l[f\one_{\{n\notin X\}}]=nd_l$.
+
+Let $F,G$ be the restrictions to absence and presence of $n$,
+with means $a,b$ and variances $V,W$, respectively. For a uniformly
+random nested pair $S\supset T$ in $[n-1]$ of sizes $l,l-1$,
+\begin{align*}
+ n d_l
+ &=\frac{l(n-l)}n\E[(F(S)-G(T))^2]\\
+ &\ge\frac{l(n-l)}n\big[(a-b)^2+V+W-2\theta\sqrt{VW}\big],
+ \qquad \theta^2=\frac{(l-1)(n-l-1)}{l(n-l)}.
+\end{align*}
+Here the covariance is bounded using \eqref{eq:slice-op} with
+$N=n-1$. By the arithmetic-geometric mean inequality, the variance
+terms with their prefactor are at least $((n-l)V+lW)/n$.
+Since $d_l=l(n-l)(b-a)/n^2$, the conditional variance formula gives
+\[
+ n d_l\ge v_l+\frac{(n-1)n^2}{l(n-l)}d_l^2\ge v_l.
+\]
+Finally, condition on the number $j-1$ of negative signs among the
+other $n-1$ coordinates. The difference of the conditional means for
+$X_n=1$ and $X_n=-1$ is the expression in parentheses below. Thus
+\begin{align*}
+ x&=\sum_{j=1}^n\frac jn w_j
+ \left(\lambda_j-\frac{n d_{j-1}}{n+1-j}-\frac{n d_j}{j}\right)\\
+ &=\sum_{j=1}^n\frac jn w_j\lambda_j-2\sum_{l=1}^{n-1}w_l d_l.
+\end{align*}
+Substituting $nd_l\ge v_l$ proves \eqref{eq:radcap}.
+\end{proof}
+
+\paragraph{Refinements of the square-root comparison.}
+On layer $l\ge1$ put $Z=(1-f)a$, where $a$ is the average over
+immediate subsets used in the proof above. Then
+$\E_l Z=\lambda_l$ and
+$\E_l Z^2=\lambda_l-\E_l[a(1-a)]\le\lambda_l-c_l v_{l-1}$.
+The number $h_{\{f=0\}}$ of neighbors in the ones at a zero vertex,
+extended by zero on the ones, equals $lZ$ on this layer.
+As $s\downarrow0$, the single-flip expansion gives
+$Y(f)\to\E\sqrt{h_{\{f=0\}}}/2$. H\"older's inequality, applied to
+$\E_l Z\le(\E_l\sqrt Z)^{2/3}(\E_l Z^2)^{1/3}$, gives the sharper
+boundary estimate
+\[
+ \frac12\E\sqrt{h_{\{f=0\}}}
+ \ge\frac12\sum_{l=1}^n w_l\sqrt l\,
+ \frac{\lambda_l^{3/2}}{\sqrt{\lambda_l-c_l v_{l-1}}},
+\]
+where terms with $\lambda_l=0$ are omitted.
+
+At positive noise define
+\[
+ U_l(z)=1-q^l-lpq^{n-1}(1-z),\qquad
+ D_l(z)=\sqrt{U_l(z)}-\sqrt{U_l(z)-C_l z(1-z)} .
+\]
+For $f(X)=0$ we can subtract the probability of unsuccessful single
+flips of negative bits from $1-q^l$, obtaining $u\le U_l(a)$.
+The numerator in the identity for the Jensen gap is the variance of
+$\sqrt{r_{lj}}$ under the weights $b_j$, and is at least $C_l a(1-a)$.
+Since $\sqrt u-\sqrt{u-v}$ decreases in $u$ for fixed $v\ge0$,
+the gap is at least $D_l(Z)$. This is also true on the ones, where
+$D_l(0)=0$. In particular, the $l$-th correction in
+\eqref{eq:radiall} can be replaced by
+\[
+ \frac{w_l}{s}\big[L\lambda_l+M c_l v_{l-1}\big]
+\]
+whenever $M\ge0$ and $L\in\R$ satisfy
+$D_l(z)\ge Lz+M z(1-z)$ at $z=1/l,\ldots,l/l$.
+
+\subsection{Explicit bounds on the smallest split}\label{sec:radcaps}
+
+The following three implications will allow us to restrict the range
+of splits in \cref{sec:newind}. The bounds on $Y(f)$ depend only on
+the mean. Consequently they can be compared directly with the
+induction profile.
+
+\begin{corollary}\label{cor:radcaps}
+Suppose $n\ge7$, $0<s\le.07$, and $f$ is increasing and shifted.
+Write $m=\E f$ and $x=\operatorname{Inf}_n(f)/2$.
+In each row, if $m$ belongs to the indicated interval and $Y(f)$
+is at most the expression in the middle column, then the stated
+bound on $x$ holds.
+\[
+\begin{array}{ccl}
+ m &\text{upper bound on }Y(f)&\text{conclusion}\\ \hline
+ {[.55,.63]}& .246-.205(m-.56)& x<.09\\
+ {[.63,.85]}&\min\{.182-.52(m-.75),\ .219-.31(m-.67)\}&x<.075\\
+ {[.86,.91]}&.105-.65(m-.88)&x<.055
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+Put $\sigma=.07$ and $Q=.99876$. Since $4Q(1-Q)>\sigma^2$, we have
+$q\ge Q$. We first bound the dimension required in the verification.
+For any $k$ coordinates, the expectation of $f$ times their sum
+is at least $kx$ by shifting. For $n\ge28$ the positive part of
+the sum of $28$ signs therefore gives
+$x\le 2^{-29}\binom{28}{14}<.075$. For the third row and $n\ge16$,
+replace $f$ by $1-f$ and negate the sum of sixteen signs. The largest
+expectation at the prescribed mean is obtained by filling the largest
+values of this sum first. Since $1-m\le.14$, splitting at the value
+$4$ gives
+\[
+ x\le L_{16}(m)\le
+ \frac{4\cdot .14+2^{-15}\sum_{r=0}^{5}(6-r)\binom{16}{r}}{16}
+ <.055.
+\]
+
+For the remaining dimensions put $h=h_{\{f=0\}}$. We will use
+\begin{equation}\label{eq:radones}
+ \E\big[f(1-\sqrt{T_\rho f})\big]
+ \le \frac{p}{1+q^{n/2}}\,\E h.
+\end{equation}
+Indeed, $T_\rho f\ge q^n$ on the ones. Expose the bit flips in sequence.
+Each intermediate vertex is uniform. The probability of a transition
+from a one to a zero is at most the sum of the probabilities of a
+downward crossing at the individual steps, which is $p\E h$ by
+counting the crossing edges from their zero endpoints.
+Rationalizing $1-\sqrt{T_\rho f}$ gives \eqref{eq:radones}.
+
+\paragraph{Seven to nine coordinates.}
+At a zero vertex, $T_\rho f\ge pq^{n-1}h$ by considering exactly
+one flip. Together with \eqref{eq:radones}, this gives
+\[
+ Y(f)\ge \tfrac12 q^{(n-2)/2}\E\sqrt h
+ -\frac{s\E h}{4q(1+q^{n/2})}
+ \ge .4975\E\sqrt h-.0089\E h.
+\]
+\CASbody{15}~The programs \texttt{radial\_small.cpp} and \texttt{radial\_tail.cpp}
+enumerate the shifted up-sets of \cref{sec:prelim}, for the first two
+rows and the third row, respectively. To bound the mean of a partial
+truth table from above or below, assign all undecided entries the
+value one or zero, respectively. To bound $x$ from above, give each
+undecided entry the value of the last positive dictator. The programs
+discard a partial table if these bounds exclude all relevant rows.
+For every surviving complete table they compare the last display
+with the required bound, using six-decimal lower bounds on $\sqrt h$
+checked by integer squaring. The numbers of complete tables tested
+in the three rows are
+\[
+\begin{array}{c|rrr}
+ n&\text{first row}&\text{second row}&\text{third row}\\ \hline
+ 7&122&231&0\\
+ 8&1\,806&6\,341&25\\
+ 9&84\,549&469\,657&0
+\end{array}
+\]
+
+\paragraph{Ten to twenty-seven coordinates.}
+We use \cref{thm:rad} and the refinement following it to reduce
+the verification to integer layer counts. First, for the threshold
+$h_j$, retain the single flips from layer $j$ and the double flips
+from layer $j+1$ that lead into the ones. The respective contributions
+before division by $s$ are
+$w_j\sqrt{jpq^{n-1}}$ and
+$w_{j+1}\sqrt{\binom{j+1}2p^2q^{n-2}}$, with $w_{n+1}=0$.
+The boundary count has mean $jw_j$. Applying \eqref{eq:radones}
+and using $w_{j+1}/w_j=(n-j)/(j+1)$ gives
+\[
+ Y(h_j)\ge\frac{w_j\sqrt j}{2}\left[
+ B+\min\left\{0,\frac{\sigma}{2Q}
+ \left(\frac{B(n-j)}{\sqrt{2(j+1)}}-\frac{\sqrt j}{1+Q^{n/2}}\right)\right\}
+ \right],\qquad B=Q^{(n-2)/2}.
+\]
+Before applying $q\ge Q$ and $0\le s/(2q)\le\sigma/(2Q)$,
+the corresponding expression has $q$ in place of $Q$, $s$ in
+place of $\sigma$, and no minimum with zero.
+
+For the correction on layer $l\ge2$, define
+\[
+ R=\sqrt{\frac{(l-1)(1-Q)}{2Q^{n-1}}},\qquad
+ C=\frac{Q^{n-1}(1-R)}{4(1+R)},\qquad
+ V(z)=\frac{1-Q^{n-1}(1-z)}{4Q}.
+\]
+Counting pairs of flipped negative bits yields
+$r_{l,l-1}\le\binom l2 p^2$, whereas $r_{ll}\ge lpq^{n-1}$.
+Thus $\sqrt{r_{l,l-1}/r_{ll}}\le R<1$. It follows that
+\[
+ C_l=lpq^{n-1}\frac{\sqrt{r_{ll}}-\sqrt{r_{l,l-1}}}
+                         {\sqrt{r_{ll}}+\sqrt{r_{l,l-1}}}
+ \ge ls^2 C,\qquad U_l(z)\le ls^2 V(z),
+\]
+where the second inequality uses $1-q^l\le lp$. Hence for
+$z=1/l,\ldots,(l-1)/l$,
+\[
+ \frac{D_l(z)}{s(1-z)}\ge
+ H_l(z):=\frac{\sqrt l\,Cz}{\sqrt{V(z)}+\sqrt{V(z)-Cz(1-z)}}.
+\]
+Choose $L,M\ge0$ with $L+Mz\le H_l(z)$ at all these arguments.
+For $18\le n\le27$ we can use $L=0$ and $M=C\sqrt{lQ}$ since
+$V(z)\le 1/(4Q)$. For $10\le n\le17$, use the line through the
+computed lower bound at $1/l$ with the smallest secant slope to
+the remaining lower bounds, taking slope zero for $l=2$.
+The programs check the nonnegativity of both coefficients.
+
+Let $\beta_l=\Pp_l(a>0)$, where $\Pp_l$ is uniform probability
+on the $l$-th layer. Multiplying the line by $(1-a)\one_{\{a>0\}}$
+and averaging gives a correction to $Y(f)$ of at least
+\begin{equation}\label{eq:shadowgain}
+ w_l\big[L(\beta_l-m_{l-1})+M c_l v_{l-1}\big].
+\end{equation}
+Here $a=1$ on the ones, and we used
+$\E_l[a(1-a)]\ge c_l v_{l-1}$. The quantity $\beta_l$ measures
+the proportion of $l$-sets containing an $(l-1)$-set on which $f=1$.
+
+\paragraph{Finite shadow bounds.}
+For $n\le17$ we use a finite version of the Kruskal--Katona bound.
+For completeness, we verify the instance needed here. Define
+$K_j(0)=0$, $K_1(i)=1$ for $i>0$, and
+\[
+ K_j\left(\binom rj+b\right)=\binom r{j-1}+K_{j-1}(b)
+ \quad \left(j\ge2,\ j-1\le r<17,\ 1\le b\le\binom r{j-1}\right).
+\]
+The program \texttt{radial\_small.cpp} checks, for $2\le j\le17$,
+\[
+ K_j(a+b)\le \max\{K_j(a),b\}+K_{j-1}(b)
+ \quad\left(0\le a\le\binom{16}j,\quad0\le b\le\binom{16}{j-1}\right).
+\]
+It follows by induction on the size of the ground set that the
+lower shadow of any family of $i$ distinct $j$-sets has size at
+least $K_j(i)$. Indeed, split the family into $a$ members omitting a
+fixed point and $b$ members containing it. The part of the shadow
+omitting the point has size at least $\max\{K_j(a),b\}$, and the
+part containing the point has size at least $K_{j-1}(b)$.
+
+Put $N_j=\binom nj$ and $i_j=N_jm_j$. Then $i_{j-1}\ge K_j(i_j)$.
+Applying the same bound to complements gives
+$\beta_l\ge K_{n-l+1}(i_{l-1})/N_l$.
+If $b_j$ of the $i_j$ sets omit $n$, shifting gives
+$b_j+K_j(b_j)\le i_j$ for $j\ge1$, since replacing any member by
+$n$ preserves membership in the family of negative-coordinate sets.
+Taking the largest such $b_j\le\binom{n-1}j$ and setting $b_0=i_0$,
+we obtain
+\[
+ x\le 2^{-n}\sum_{j=0}^n(2b_j-i_j).
+\]
+For $n\ge18$ use \eqref{eq:radcap} and the constraint
+$\lambda_l\ge c_l m_{l-1}(1-m_l)$ instead.
+
+\paragraph{Exhausting the layer counts.}
+The resulting upper bound on $x$, lower bound on $Y(f)$, and exact
+mean $m$ are all sums of functions of the individual counts $i_j$.
+In particular, $\sum_{j=1}^n\lambda_j(j/n)w_j
+=\sum_{j=0}^n(1-2j/n)w_jm_j$ by summation by parts.
+Start with $i_0=1$, $i_n=0$, and $0\le i_j\le N_j$ otherwise.
+Propagate the consecutive-layer constraints backward for the lower
+endpoints and forward for the upper endpoints. Discard inconsistent
+intervals and intervals whose possible means miss the prescribed range.
+
+For a putative exception satisfying $x\ge x_*$,
+$Y(f)\le b-d(m-e)$ and $m\in[l,h]$, we have for $A\ge0$ and $D\in\R$
+\[
+ x-AY(f)+Dm\ge x_*-A(b+de)+\min\{l(D+Ad),h(D+Ad)\}.
+\]
+For the second row take the larger of the two resulting lower bounds.
+For each pair of multipliers in the programs, bound the left side
+from above by maximizing separately over each layer interval.
+For $n\ge18$ each contribution to the upper bound is affine in $i_j$
+minus a nonnegative multiple of $v_j$. It is therefore convex and it
+suffices to test both endpoints. If no comparison eliminates the box,
+bisect the widest remaining integer interval.
+
+\CASbody{16}~The programs \texttt{radial\_check.py} and \texttt{radial\_tail.py}
+use rational arithmetic and integer square roots to enclose radicals
+to $10^{-10}$. Lower bounds for $Y(h_j)$ are rounded down before
+multiplication by $\lambda_j\ge0$. After scaling by $2^n$, the
+coefficients in \eqref{eq:shadowgain} are rounded down on the same
+mesh, which is valid since $\beta_l\ge m_{l-1}$.
+For convex functions the endpoint test is applied before outward
+rounding of the final bounds. All boxes are eliminated, with $232$
+terminal boxes for the first two rows in dimensions $10$ to $27$
+and $23$ for the third row in dimensions $10$ to $15$.
+\end{proof}
+
+\section{An induction with two rational corrections}\label{sec:newind}
+
+We now treat the interval between the preceding correlation estimates.
+Two features of the induction are useful here. First, we allow the
+cost of a section to depend on its mean. Although the two correction
+terms vanish at balance, their coefficients at the child means need
+not agree. The resulting differences contribute two terms to the
+pointwise comparison. Second, we allow unequal weights on the two
+sections. The expectation of the difference of the noisy section
+values is prescribed, so we can use a multiple of this difference
+to compensate for the change of the induction bound.
+
+\begin{theorem}[Half-order stability at intermediate noise levels]\label{thm:bridge}
+If $1/400\le s=\sqrt{1-\rho^2}\le .325$, then every balanced
+Boolean indicator on every finite cube satisfies
+\[
+ \E\sqrt{T_\rho f}\ge\tfrac12\sqrt{1+s}.
+\]
+Equality holds precisely for signed dictators.
+\end{theorem}
+
+\paragraph{Choice of the coordinate.}
+By \cref{lem:compression}, it suffices to prove the inequality and
+the equality statement for increasing shifted indicators.
+Fixing the last coordinate preserves both properties on the remaining
+coordinates. Delete dummy coordinates at every step, retaining the
+induced order. Write $m=\E f$, let $f_\pm$ be the sections obtained by
+fixing $X_n=\pm1$, and put $\E f_\pm=m\pm x$. For a nonconstant
+indicator, $x=\E[f(X)X_n]>0$ is the smallest first-level coefficient
+after deleting dummy coordinates. Indeed, for $i<n$ the difference
+$\E[f(X)(X_i-X_n)]$ is nonnegative by shifting.
+
+If at least seven coordinates are active, sum seven first-level
+coefficients. At fixed $m$, the expectation of $f$ times the sum
+of these signs is maximized by filling the highest layers first,
+allowing a fraction of the last layer. By symmetry the same bound
+holds with $1-m$ in place of $m$. The successive layer sizes
+$1,7,21,35$ give, for $u=\min(m,1-m)$,
+\begin{equation}\label{eq:cap7}
+ x\le L_7(m):=\frac17\min\{7u,5u+2/128,3u+18/128,u+76/128\}.
+\end{equation}
+
+\paragraph{Induction statement.}
+Put $g_0(y)=y(1-y)$ and define
+\[
+ g_j(y)=\frac{y^2(1-y)}{1-k_j y}\quad (j=1,2),\qquad
+ F_m(y)=g_0(y)+s\sum_{j=1}^2 A_j(m)g_j(y).
+\]
+We use two families of functions $(B,A_1,A_2)$ of $m$, depending
+also on $s$. The first family has $(k_1,k_2)=(.30,.85)$ and applies
+for $.070\le s\le .325$. The second family has
+$(k_1,k_2)=(.50,.94)$ and applies for $1/400\le s\le .070$.
+Either choice works at $s=.070$. The profiles specified below satisfy
+$A_1(1/2)=A_2(1/2)=0$ and
+\[
+ c_s:=\frac1{2(1+\sqrt{1+s})},\qquad
+ \delta_s:=B(1/2)-c_s>0,\qquad \widetilde B:=B-\delta_s.
+\]
+For the first family the induction ranges over all increasing shifted
+indicators. For the second, we require in addition $d_2\ge .0125$,
+where $d_2$ is the distance in probability to the nearest OR of two
+positive coordinates, allowing dummy coordinates. In either case
+we prove
+\begin{equation}\label{eq:newind}
+ \E F_m(\sqrt{T_\rho f})\ge s\widetilde B(m)
+\end{equation}
+with strict inequality except for a dictator.
+At balance $d_2\ge1/4$ by comparing means. Since
+$\E T_\rho f=1/2$ and $1/2+sc_s=\sqrt{1+s}/2$, the claim at
+$m=1/2$ gives \cref{thm:bridge}.
+
+\subsection{The pointwise comparison}
+
+For a function $h$ of the mean, put
+\[
+ S_h=\frac{h(m+x)+h(m-x)}2,\quad
+ T_h=\frac{h(m+x)-h(m-x)}{2x},\quad N_h=\frac{h(m)-S_h}{x^2}.
+\]
+At a given $(s,m,x)$, choose $K>0$ and $Q\in\R$ so that
+$w_\pm=(1-Kx^2)/2\pm sxQ\ge0$. These choices must be common to
+all points of the smaller cube. Set
+\[
+ \Gamma=N_B+K S_B-2sQT_B,\qquad
+ \ell_0=K,\quad n_0=Q,\quad d_0=1.
+\]
+For $j=1,2$ put
+\begin{align*}
+ \ell_j&=s(N_{A_j}+K S_{A_j}-2sQT_{A_j}),\\
+ n_j&=\tfrac12(1-Kx^2)T_{A_j}+sQ S_{A_j},\qquad
+ d_j=sA_j(m).
+\end{align*}
+In this calculation only, $d_j$ denotes a coefficient rather than
+a distance. At a common input on the smaller cube let
+$a=\sqrt{T_\rho f_+}$ and $b=\sqrt{T_\rho f_-}$. Since $f_+\ge f_-$,
+we have $1\ge a\ge b\ge0$, and the two corresponding values of
+$\sqrt{T_\rho f}$ are
+\[
+ a'=\sqrt{qa^2+pb^2},\qquad b'=\sqrt{pa^2+qb^2}.
+\]
+Write $\bar g_j=(g_j(a)+g_j(b))/2$ and
+$\Delta g_j=g_j(a)-g_j(b)$. Expanding the weighted child costs gives
+\begin{align}
+ &\frac{F_m(a')+F_m(b')}2-w_+ F_{m+x}(a)-w_- F_{m-x}(b)
+       -sx\Gamma\frac{a^2-b^2}{2}\notag\\
+ &=\sum_{j=0}^2 d_j\left(\frac{g_j(a')+g_j(b')}2-\bar g_j\right)
+    +x^2\sum_{j=0}^2\ell_j\bar g_j\notag\\
+ &\hspace{30mm}{}-sx\left(\sum_{j=0}^2 n_j\Delta g_j
+                         +\Gamma\frac{a^2-b^2}{2}\right).
+ \label{eq:newpoint}
+\end{align}
+Suppose this expression is nonnegative for all $1\ge a\ge b\ge0$
+and the induction hypotheses hold for both children. Taking expectations
+and using $\E(a^2-b^2)=2x$ gives
+\begin{align*}
+ \E F_m(\sqrt{T_\rho f})
+ &\ge s\{w_+\widetilde B(m+x)+w_-\widetilde B(m-x)+x^2\Gamma\}\\
+ &=s\{\widetilde B(m)+Kx^2\delta_s\}>s\widetilde B(m).
+\end{align*}
+Indeed, $w_+B(m+x)+w_-B(m-x)=B(m)-x^2\Gamma$ and
+$w_++w_-=1-Kx^2$. Thus subtracting the same $\delta_s$ at every
+mean recovers equality for the dictator and gives strictness at
+every split satisfying the comparison.
+
+\paragraph{Removing the vanishing factors.}
+When $a=0$, both sides of \eqref{eq:newpoint} vanish. Otherwise set
+$z=b/a$, $v=1-z$, $\lambda=x/s$ and $\xi=v/\lambda$. Define
+\[
+ r=\sqrt{z^2+s^2(1-z^2)^2/4},\qquad
+ \nu=\frac{(1+z)^2}{4(r+z)(\sqrt{1+z^2+2r}+1+z)}.
+\]
+We have $a'b'=a^2r$ and $a'^2+b'^2=a^2+b^2$.
+Rationalizing twice gives
+\[
+ U:=\frac{a'+b'-a-b}{2}
+ =\frac{a(r-z)}{\sqrt{1+z^2+2r}+1+z}
+ =as^2v^2\nu .
+\]
+Write $P=a+b$. For $k=k_j$ define
+\begin{align*}
+ D_k&=(1-ka)(1-kb),\qquad D'_k=D_k+2kU[-1+k(P+U)],\\
+ \kappa_k&=\frac{1-k}{k^2}\left(1+
+ \frac{D_k+(2-kP)[-1+k(P+U)]}{D_kD'_k}\right).
+\end{align*}
+Then $(g_j(a')+g_j(b'))/2-\bar g_j$ equals $U$ for $j=0$
+and $U\kappa_{k_j}$ for $j=1,2$. To see this, note that
+$a'b'-ab=2U(P+U)$, whence $D'_k=(1-ka')(1-kb')$, and use
+\[
+ g_j(y)=\frac{y^2}k+\frac{1-k}{k^2}
+      \left(y+\frac1k-\frac{1}{k(1-ky)}\right).
+\]
+These formulas extend continuously to $z=1$.
+
+Decompose $\bar g_j/a=(1-a)L_j+v M_j$ and
+$\Delta g_j=(a-b)P_j$. For $j=0$ take
+$L_0=(1+z^2)/2$, $M_0=z/2$ and $P_0=1-P$.
+For $j=1,2$ the corresponding expressions are
+\begin{align*}
+ L_j&=\frac a2\left(\frac1{1-ka}+\frac{z^3}{1-kb}\right),
+ &M_j&=\frac{bz}{2(1-kb)},\\
+ P_j&=P-\frac{(1-k)(P^2-ab-kabP)}{D_k}.
+\end{align*}
+Set $L=\sum_{j=0}^2\ell_j L_j$, $M=\sum_{j=0}^2\ell_j M_j$, and
+\[
+ R_0=-\sum_{j=0}^2 n_j P_j-\Gamma P/2,\qquad
+ R=\lambda M+R_0,\qquad
+ D=\nu\left(1+\sum_{j=1}^2d_j\kappa_{k_j}\right).
+\]
+After division by $ax^2$, nonnegativity in \eqref{eq:newpoint}
+is equivalent to
+\begin{equation}\label{eq:splitquad}
+ (1-a)L+\xi R+\xi^2D
+   =(1-a)L+vM+\xi R_0+\xi^2D\ge0.
+\end{equation}
+The first form keeps the constant coefficient equal to zero at $a=1$.
+The second retains the identity $\lambda\xi=1-z$ when $x$ is small.
+Both will be used to verify the comparison on the full square
+$0\le a,z\le1$.
+
+\subsection{Profiles, base cases, and exceptional sections}
+
+Both families use clamped cubic B-splines in $m$ with simple interior knots
+\[
+ .005,.010,.020,.040,\quad .05,.10,\ldots,.95,\quad
+ .960,.980,.990,.995
+\]
+and endpoint knots $0,1$ each repeated four times. Each row in a
+table consists of the three control integers for $(B,A_1,A_2)$,
+in order of increasing spline index. Divide by $10^{11}$.
+Between adjacent parameter tables interpolate all controls linearly in $s$.
+All tables and the comparison programs for this section are in the
+directory \texttt{split}.
+
+\CASbody{17}~For the first family the files have prefix \texttt{k} and suffix
+$10^3s=70,80,\ldots,320,325$. For the second they have prefix
+\texttt{g} and suffix $10^5s=15,500,1000,\ldots,7000$.
+Only the portion $s\ge1/400$ of the first interpolation interval
+of the second family is needed.
+
+\begin{lemma}\label{lem:splinebase}
+For either family, $A_1(1/2)=A_2(1/2)=0$, $B(1/2)>c_s$,
+and $B(0)=B(1)=0$. On each of $[0,.005]$ and $[.995,1]$,
+$B$ is affine and the $A_j$ are constant. For every $m$ the map
+$t\mapsto F_m(\sqrt t)$ is strictly concave on $[0,1]$.
+If $f$ belongs to the corresponding induction class and has at most
+six active coordinates, then
+\[
+ \E F_m(\sqrt{T_\rho f})>sB(m)
+\]
+unless $f$ is constant or a dictator.
+\end{lemma}
+
+\begin{proof}
+At each parameter knot, the central three controls of each $A_j$
+with weights $(1,4,1)/6$ give zero at $m=1/2$. Interval evaluation
+gives $B(1/2)>c_s$ at the same knots. The function $s\mapsto c_s$
+is convex as the composition of the decreasing convex reciprocal
+with a positive concave function. Thus the strict inequality
+persists under linear interpolation.
+
+\CASbody{18}~The integer check \texttt{shape.py} verifies that at either
+end, reading inward, the first four controls of $B$ are proportional
+to $(0,1,3,7)$, and the first four controls of each $A_j$ coincide.
+Thus $B(0)=B(1)=0$, and on each of $[0,.005]$ and $[.995,1]$
+the function $B$ is affine and the $A_j$ are constant.
+Indeed the first four Greville abscissae, measured from that
+endpoint, are $(.005/3)(0,1,3,7)$, and cubic splines reproduce
+affine functions with these control arguments.
+
+To check concavity, set $y=\sqrt t$ for $0<t\le1$. Then
+\[
+ -4y^3\frac{d^2}{dt^2} F_m(\sqrt t)
+ =1+s\sum_{j=1}^2 A_j(m)Q_{k_j}(y),\qquad
+ Q_k(y)=\frac{(1-k)y^2(3-ky)}{(1-ky)^3}.
+\]
+For each spline control of $A_j$ with endpoint values $u,w$ on a
+parameter interval $[a,b]$, the quadratic Bernstein coefficients of
+the corresponding control of $s A_j$ are
+$au,(aw+bu)/2,bw$. It suffices to check every pair of coefficients,
+one for each $j$ at the same spline index and Bernstein index,
+since both bases are nonnegative partitions of unity.
+On each interval $[i/1000,(i+1)/1000]$ in $y$, take the left
+endpoint in a nonnegative term and the right one in a negative term,
+using $Q'_k(y)=6(1-k)y/(1-ky)^4\ge0$. Clearing positive
+denominators in \texttt{shape.py} gives a lower bound of $.108316$
+for the first family (files beginning with \texttt{k}) and $.113888$
+for the second (files beginning with \texttt{g}).
+
+We next verify the strict inequality on six bits. By
+\cref{lem:compression}, the functions to be considered are up-sets
+for the order generated by changing a zero bit to one and by moving
+a one to an empty adjacent position of higher significance.
+The lower set of each vertex is the union of that vertex with
+the lower sets of its immediate predecessors, all of smaller index.
+\CASbody{19}~The program \texttt{base.cpp} computes these sets in increasing index
+order and the upper sets by transposition. For the least undecided
+vertex, exclusion forces exclusion of its lower set and inclusion forces
+inclusion of its upper set. These two disjoint branches enumerate
+all $1173$ up-sets.
+These include all smaller dimensions by adjoining dummy coordinates
+of lower significance. Removing the constants and the sorted
+dictator leaves $1170$ functions for the first family. For the second
+family the sorted two-bit OR must also be removed. This is the only
+additional exclusion, since nonzero distances on six bits are at
+least $1/64>.0125$ and an OR involving a new dummy coordinate
+has distance at least $1/4$. Thus $1169$ functions remain.
+
+For a vertex $v$, let $n_j(v)$ count the vertices at distance $j$
+having the opposite value of $f$. Write $p=(1-\rho)/2$, $q=1-p$ and
+\[
+ t_v=\frac{1}{2(1+\rho)}
+        \sum_{j=1}^6 n_j(v)p^{j-1}q^{6-j}.
+\]
+The probability that the noisy value differs from $f(v)$ is $s^2 t_v$.
+Thus for $y_v=\sqrt{T_\rho f(v)}$ we obtain
+\[
+ (y_v,G_v)=
+ \begin{cases}
+ (s\sqrt{t_v},\sqrt{t_v}(1-s\sqrt{t_v})),&f(v)=0,\\
+ (\sqrt{1-s^2t_v},s t_v y_v/(1+y_v)),&f(v)=1,
+ \end{cases}
+ \quad G_v=y_v(1-y_v)/s.
+\]
+At each endpoint of a parameter interval we use the Cox--de Boor
+recursion at $m=|f^{-1}(1)|/64$ with integer knots in units of $10^{-3}$.
+On any subinterval the values of $s,B,A_1,A_2$ are enclosed by
+the hulls of their endpoint intervals. The comparison made is
+\[
+ \sum_{v}G_v\left(1+s\sum_{j=1}^2 A_j(m)\frac{y_v}{1-k_j y_v}\right)
+     >64 B(m).
+\]
+The programs \texttt{base.cpp} and \texttt{lowbase.cpp} bisect
+a parameter interval for a given function only if the comparison is
+undecided. They give $31\,323$ successful terminal comparisons on
+the $26$ parameter intervals of the first family and $16\,563$ on
+the $14$ intervals of the second.
+
+Interval endpoints are integer multiples of $1/U$, $U=2^{43}$.
+Products use the extremal corner products with an allowance of
+one unit after truncation, and reciprocals of strictly positive
+intervals use integer division with outward rounding.
+For nonnegative $a/U$ the square root enclosure uses
+$\lfloor\sqrt{aU}\rfloor$ and its successor in the same units.
+The floating-point initial guess is corrected using integer square
+comparisons in both directions. Intermediate products use signed
+128-bit integers.
+\end{proof}
+
+In particular, if $m\le .0025$ or $m\ge .9975$, then $m$ and
+$m\pm x$ belong to the same affine piece. In this case the test
+function is identical for both sections and their parent. Taking
+the average of the two section bounds and applying concavity
+therefore gives \eqref{eq:newind} whenever both sections belong
+to the induction class.
+
+\begin{lemma}\label{lem:bridgeexception}
+Suppose that $1/400\le s\le .070$ and $f$ is increasing and shifted
+with at least seven active coordinates and $d_2(f)\ge .0125$.
+Use the second family and split at the last active coordinate.
+If $\E F_m(\sqrt{T_\rho f})\le sB(m)$, then both sections have
+$d_2\ge .0125$. Moreover, all three bounds on $x$ in
+\cref{cor:radcaps} hold on the indicated mean intervals.
+\end{lemma}
+
+\begin{proof}
+\CASbody{20}~Two rational checks, \texttt{guard.py} and \texttt{radial\_tail.py},
+give $A_j>0$ for $j=1,2$ on $[.55,.85]\cup[.86,.91]$, together with
+\begin{align*}
+ B(m)&<.246-.205(m-.56) &&(.55\le m\le .63),\\
+ B(m)&<\min\{.219-.31(m-.67),.182-.52(m-.75)\}
+                  &&(.63\le m\le .85),\\
+ B(m)&<.105-.65(m-.88) &&(.86\le m\le .91),\\
+ B(m)&<.176776-s/16-\lambda(m-.75)+c
+                  &&(.6875\le m\le .8125).
+\end{align*}
+For each interpolation interval take $(\lambda,c)$ in
+\cref{lem:annplus} corresponding to the smallest listed upper
+limit that covers its right endpoint.
+For these checks we take subintervals in $m$ of width $1/400$, so that
+all the displayed boundaries and all relevant spline knots are mesh
+points. Each comparison on a subinterval is cubic in $m$ and affine
+in $s$. At each of the two parameter endpoints, evaluate the cubic
+at the ends and the two trisection points. The program converts these
+four values to the four Bernstein coefficients of degree three and
+checks their signs. This suffices by the nonnegativity and partition
+of unity of the Bernstein basis.
+
+On the indicated intervals, $F_m(y)\ge g_0(y)$ and hence
+$Y(f)\le \E F_m(\sqrt{T_\rho f})/s\le B(m)$. The first three
+bounds now give the assertions about $x$ by \cref{cor:radcaps}.
+
+Suppose one section has distance $d'<.0125$ to a two-bit OR $g$.
+Extend $g$ to the original cube by ignoring the split coordinate.
+Since $f_-\le f_+$, the two sections differ with probability $2x$.
+The distance of the other section to $g$ is thus at most $d'+2x$,
+so $d=\Pr(f\ne g)\le d'+x$. Choose a set $I$ of five active
+coordinates outside the defining bits of $g$. By independence,
+\[
+ 5x\le \sum_{i\in I}\E[fX_i]
+   =\E\left[|f-g|(1-2g)\sum_{i\in I}X_i\right].
+\]
+The signed sum inside the expectation exceeds $3$ only at $5$,
+which has probability $1/32$. Consequently
+\[
+ 5x\le3d+2/32,\qquad .0125\le d\le\tfrac52d'+1/32<1/16.
+\]
+In particular, $|m-.75|\le d<1/16$. To apply
+\cref{lem:annplus}, we first estimate $Y(g)$ by
+\[
+ \frac{\E\sqrt{T_\rho g}-.75}{s}
+ =\frac{\sqrt{1-q^2}+2\sqrt{1-pq}+\sqrt{1-p^2}-3}{4s}
+ \ge \frac{\sqrt2}{8}-\frac{s}{16}.
+\]
+Indeed, $z=pq=s^2/4$, $z\le p\le .251s^2$ and
+$1-q^2=2z+p^2$. Rationalizing the square roots gives
+$\sqrt{1-q^2}\ge s/\sqrt2+2p^2/(3s)$, since
+$\sqrt{1-q^2}+s/\sqrt2\le 1.5s$.
+For $0\le t\le .002$ one has
+$1-\sqrt{1-t}\le t/2+.13t^2$ by squaring.
+The excess $2p^2/(3s)$ covers $.26z^2+.51p^2$.
+It follows from \cref{lem:annplus} and $d\ge.0125$ that
+\[
+ Y(f)\ge Y(g)-\lambda(m-.75)+c
+ \ge \sqrt2/8-s/16-\lambda(m-.75)+c>B(m),
+\]
+where the last inequality uses the fourth spline bound and
+$\sqrt2/8>.176776$. This contradicts $Y(f)\le B(m)$.
+\end{proof}
+
+\subsection{Feasible weights and completion of the induction}
+
+The last ingredient is a uniform choice of weights at each split.
+In particular, one must choose the weights before averaging over
+the input to the two sections.
+
+\begin{lemma}\label{lem:splits}
+Let $.0025\le m\le .9975$ and $0<x\le L_7(m)$.
+For the second family restrict to $s\ge1/400$, and in addition take
+$x\le .09$ for $.55\le m\le .63$, $x\le .075$ for
+$.63\le m\le .85$, and $x\le .055$ for $.86\le m\le .91$. For every such $(s,m,x)$ in either family,
+there exist $K>0$ and $Q\in\R$ with $1-Kx^2\ge2sx|Q|$ that satisfy
+\eqref{eq:splitquad} for the entire square $0\le a,z\le1$.
+\end{lemma}
+
+\CASbody{21}~The computer-assisted proof of \cref{lem:splits} is given in
+Appendix~\ref{sec:cert}.
+
+\begin{proof}[Proof of \cref{thm:bridge}]
+We prove \eqref{eq:newind} by induction on the number of active
+coordinates. The inequality is strict for constants, since
+$B(0)=B(1)=0$ and $\delta_s>0$. The identities at $1/2$ give equality
+for a dictator. The other cases with at most six active coordinates
+follow from \cref{lem:splinebase}.
+
+Now split at the last active coordinate, with at least seven active
+coordinates present. We may suppose that
+$\E F_m(\sqrt{T_\rho f})\le sB(m)$, since otherwise the desired
+inequality is strict. In the second family, \cref{lem:bridgeexception}
+therefore guarantees both the required distances of the children
+from every two-bit OR and the extra bounds on $x$. Thus both children
+are in the induction class in either family.
+
+When $m\le.0025$ or $m\ge.9975$, use the affine part of
+$\widetilde B$ and the constant values of $A_1,A_2$ on the
+corresponding end interval. By \eqref{eq:sections} and strict
+concavity, the average parent cost strictly exceeds the average child
+cost, since the two child posteriors have different means.
+Otherwise \eqref{eq:cap7} and \cref{lem:splits} supply admissible
+weights. Taking expectations in \eqref{eq:newpoint} as above gives
+a surplus of at least $sKx^2\delta_s>0$. This proves the induction.
+At balance \eqref{eq:newind} reduces to the theorem, and
+\cref{lem:compression} gives the equality statement before sorting.
+\end{proof}
+
+\section{Proof of the main results and consequences}\label{sec:completion}
+
+\subsection{The half-order inequality and its sharpness}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The first three rows of \cref{tab:ranges}, established in
+\cref{thm:lowhalf,thm:mid,thm:cubic}, cover
+$0\le\rho\le\sqrt{1-(129/400)^2}$. Equivalently, they cover
+$129/400\le s\le1$. By \cref{thm:bridge,thm:posnoise} the result
+also holds for $0<s\le13/40$. These ranges overlap, since
+$13/40=130/400$. The same theorems give the equality statement for
+$0<\rho<1$. At $\rho=0$ the posterior is identically $1/2$, and at
+$\rho=1$ it is $f$.
+
+To prove sharpness, first fix a cube and a set $A$.
+For $x\notin A$ the contribution to $T_{1-2p}\one_A(x)$ from
+exactly one flip is $p(1-p)^{n-1}d_A(x)$, and the contribution from
+two or more flips is $O_n(p^2)$. For $x\in A$ the posterior is
+$1-O_n(p)$. Taking the $\alpha$th power and averaging over the
+fixed cube proves \eqref{eq:expansion}, since $p=o(p^\alpha)$ for
+$0<\alpha<1$. This argument includes the vertices with $d_A(x)=0$
+outside $A$.
+
+For the majority set on $2k+1$ bits, the only outside vertices
+contributing to \eqref{eq:expansion} have exactly $k$ positive
+coordinates, and each has $k+1$ neighbors in the set. Hence
+\[
+ \E[\one_{A^c}d_A^\alpha]
+   =2^{-2k-1}\binom{2k+1}{k}(k+1)^\alpha
+   \sim\frac{k^{\alpha-1/2}}{\sqrt\pi}
+ \quad (k\to\infty).
+\]
+For every $\alpha<1/2$ in the stated range this tends to zero,
+whereas a dictator gives exactly $1/2$. Choose a fixed $k$ making
+the coefficient strictly less than $1/2$, then take $p>0$
+sufficiently small. This gives the strict reverse comparison claimed
+in the theorem.
+\end{proof}
+
+\subsection{Interpolation between the half-order and second moments}
+
+The two powers $t^{1/2}$ and $t^2$ are controlled in opposite
+directions. The following interpolation uses this difference of
+signs and treats the Shannon kernel at the same time.
+
+\begin{lemma}[Two points of contact]\label{lem:twopoint}
+Let $0<p<q<1$ and $1/2<\alpha<2$. There exist real numbers
+$A,B,C,D$ with $B,D>0$ such that
+\begin{equation}\label{eq:interpolation}
+ H_\alpha(t)\le P(t):=A-B\sqrt t+Ct+Dt^2,\qquad 0\le t\le1,
+\end{equation}
+with equality precisely at $p$ and $q$.
+\end{lemma}
+
+\begin{proof}
+Impose equality of values and first derivatives at $p,q$. These
+four linear conditions have a unique solution. Indeed, a homogeneous
+solution would have two double zeros, so $P''$ would have at least two
+distinct zeros between $p$ and $q$. Since
+$t^{3/2}P''=B/4+2Dt^{3/2}$, this requires $B=D=0$, and the
+remaining affine function must vanish identically.
+
+Let $R=H_\alpha-P$. For the Shannon kernel as well as the power
+kernels we have $H_\alpha''(t)=\alpha t^{\alpha-2}$. Consequently
+\begin{align*}
+ U(t)&:=t^{3/2}R''(t)=\alpha t^{\alpha-1/2}-B/4-2Dt^{3/2},\\
+ U'(t)&=t^{\alpha-3/2}
+ \big[\alpha(\alpha-1/2)-3Dt^{2-\alpha}\big].
+\end{align*}
+Rolle's theorem first gives a zero of $R'$ in $(p,q)$ in addition
+to $p,q$, and then two distinct zeros of $U$ in $(p,q)$. This
+forces $D>0$. The derivative formula now shows that $U$ increases
+and then decreases, so these zeros are the only ones and $U$ has
+successive signs $-,+,-$. In particular $-B/4=U(0+)<0$.
+
+Thus $R$ has strict local maxima at both contacts and is strictly
+concave on the two exterior intervals. An additional zero between
+the contacts would give at least three distinct zeros of $R''$ by
+Rolle's theorem. It follows that $R<0$ everywhere else, including
+the endpoints by strict monotonicity on the exterior intervals and
+continuity.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:tsallis}]
+It suffices to take $0<\rho<1$. Write $Z=T_\rho f(X)$ and
+$Z_*=T_\rho d(X)$ for a dictator $d$. With $g=2f-1$,
+\eqref{eq:parseval} and balance give
+\begin{equation}\label{eq:secondgap}
+ \E Z_*^2-\E Z^2
+ =\frac14\sum_{j\ge2}(\rho^2-\rho^{2j})W_j(g)
+ \ge\frac{\rho^2(1-\rho^2)}4(1-W_1(g)).
+\end{equation}
+If $W_1(g)=1$, then $g=\sum_i a_i X_i$ and $g^2=1$ implies
+$a_i a_j=0$ whenever $i\ne j$, by comparing Fourier coefficients.
+Hence $f$ is a dictator.
+
+For $1/2<\alpha<2$, apply \cref{lem:twopoint} at the two values of
+$Z_*$. Since $\E Z=\E Z_*$, we obtain
+\begin{align*}
+ \E H_\alpha(Z_*)-\E H_\alpha(Z)
+ &\ge \E P(Z_*)-\E P(Z)\\
+ &=B\big(\E\sqrt Z-\E\sqrt{Z_*}\big)+D\big(\E Z_*^2-\E Z^2\big).
+\end{align*}
+The first term is nonnegative by \cref{thm:main}, and the second is
+strictly positive unless $f$ is a dictator. The endpoint orders
+$1/2$ and $2$ follow directly from \eqref{eq:main} and
+\eqref{eq:secondgap}, respectively.
+\end{proof}
+
+\begin{remark}[Functions with values in the unit interval]
+The inequalities in \cref{thm:main,thm:tsallis} also hold for
+$f\colon\{-1,1\}^n\to[0,1]$ with $\E f=1/2$. The extreme points
+of this polytope are Boolean. Indeed, two fractional values can be
+perturbed in opposite directions, and a single fractional value is
+impossible because the sum of the values is an integer. Decomposing
+$f$ into extreme points and using concavity of the square root or
+convexity of $H_\alpha$ proves the claim. For $\rho\ne0$, the operator
+$T_\rho$ is injective by its Fourier multipliers, so strict curvature
+gives a strict inequality for every non-Boolean $f$.
+\end{remark}
+
+\subsection{A quantitative boundary consequence}
+
+Strictness at positive noise need not survive passage to the boundary
+limit in \eqref{eq:expansion}. We record a quantitative
+version that uses the margin in \cref{thm:posnoise} and also controls
+the loss of information about a function's distance to dictators
+during compression.
+
+\begin{corollary}\label{cor:boundary}
+For every set $A$ of measure $1/2$ and every $\alpha\ge1/2$,
+\begin{equation}\label{eq:boundarycor}
+ \E[\one_{A^c}d_A^\alpha]\ge
+ \frac12+\min\{.28\,\delta(\one_A),.00012\}.
+\end{equation}
+In particular, equality with $1/2$ holds precisely for dictators.
+\end{corollary}
+\begin{proof}
+It is enough to treat $\alpha=1/2$ since the neighbor count is an
+integer. Write $\mathcal B(f)=\E[\one_{\{f=0\}}\sqrt{d_{\{f=1\}}}]$.
+Starting with $f=\one_A$, sort once in each coordinate to obtain
+an increasing function $f^\uparrow$. By \cref{lem:compression} and
+\eqref{eq:expansion}, $\mathcal B$ cannot increase at any step.
+If $d_1(f^\uparrow)\ge.008$, apply \cref{thm:posnoise} to
+$f^\uparrow$, subtract $1/2$, divide by $\sqrt p$ and let $p$
+decrease to zero. Since $s/\sqrt p\to2$, the resulting bound is
+$\mathcal B(f)\ge2\cdot.25006=.50012$.
+
+Otherwise choose $i$ attaining $d_1(f^\uparrow)<.008$ and let $v$
+be the function immediately before sorting bit $i$. Label its sections
+$b,c$ with means $t,1-t$, respectively, where $0\le t\le1/2$.
+All sorts except the one in bit $i$ preserve the $i$th first-level
+coefficient. Thus $t\ge\delta(f)$ by \eqref{eq:distance}. Moreover,
+\[
+ \beta:=\Pp(b=c=0)=\Pp(b=c=1)=d_1(f^\uparrow)<.008.
+\]
+Indeed, the first equality follows from balance. The section at
+$X_i=-1$ immediately after sorting is $bc$, and its mean is
+unchanged by subsequent sorts. By balance this mean is the final
+distance to the positive dictator on bit $i$.
+
+If $0<t\le.01$, the zeros of $b$ facing ones of $c$ contribute
+at least $1-2t$ in that section. In the other section use the
+small-set inequality of \cite[Theorem~1.1]{DIRX} on the zeros of $c$, of measure
+$t$. Ignoring vertical edges there gives
+\[
+ \mathcal B(v)\ge\tfrac12(1-2t+t\sqrt{\log_2(1/t)})
+ \ge\tfrac12+.28t.
+\]
+The case $t=0$ is immediate. Finally, if $.01\le t\le1/2$, first
+count one vertical edge at every zero. Correcting for pairs of zeros
+costs at most $\beta$, since $\sqrt{1+h}-\sqrt h\le1$. The baseline
+is $1/2$. For the additional horizontal contribution on the zeros of
+$b$, \eqref{eq:shiftboundary} gives
+\[
+ \mathcal B(v)\ge\tfrac12-\beta+\tfrac12D_1(t),\qquad
+ D_1(t)=\frac{1.8t(1-t)}{1+7t}.
+\]
+The concave function $D_1$ exceeds $.01624$ at both endpoints of this
+interval. Hence $\mathcal B(f)\ge\mathcal B(v)>.50012$, as required.
+\end{proof}
+
+\section*{Acknowledgments}
+\paragraph{Statement on AI Use and Formal Verification.} In an earlier version of this work, the author established the result at order $7/8$, using ChatGPT 6 to explore proof strategies and to develop and check mathematical arguments. The complete proof in the present version was developed through iterative conversations with ChatGPT 6.3. ChatGPT was also used to write verification programs and assist in preparing the manuscript.
+All proofs in this paper have been formally verified in Lean. The author takes full responsibility for the statements and proofs in this paper.
+
+\paragraph{Funding.} This work was supported by the National Key
+Research and Development Program of China under grant 2023YFA1009604
+and the NSFC under grant 62101286.
+
+\appendix
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+
+\section{Verification of the split comparison}\label{sec:cert}
+
+This appendix proves \cref{lem:splits}. We describe the subdivision,
+the sufficient inequalities used on each box, and the treatment of
+rounding. The spline tables and the programs identified in
+Appendix~\ref{app:CAS-index} form part of the proof.
+
+\begin{proof}[Proof of \cref{lem:splits}]
+The outer subdivision uses $m$, the linear interpolation parameter
+$w$ of $s$, and a split parameter $t$. Split the mean interval at all
+spline knots, changes of the affine bound in \eqref{eq:cap7}, and
+changes of the additional bounds used in that run. At a shared endpoint
+take the smaller admissible bound. Denote the resulting bound on $x$
+by $C(m)$. The first family takes $x=C(m)t$ for $0\le t\le1$.
+For the second, on a given parameter interval $s_-\le s\le s_+$,
+take a power of two $J$ with $Js_+\le1$. Use $x=sC(m)t$ on
+$[0,J]$, and $x=C(m)t$ on $[u,1]$ for a nonnegative dyadic
+$u\le Js_-$. The intervals overlap. In the first parameter interval
+of the second family, the interpolation parameter ranges over the
+successive subintervals with endpoints $7,12,20,32$ or $15,20,32$ divided by $32$.
+The larger left endpoint gives $s=.0024234375<1/400$.
+All other parameter intervals are used in full.
+
+\paragraph{Evaluation of divided differences.}
+The program \texttt{table.py} uses rational de Boor recursion to
+convert each spline to cubics in $m$ minus the current left knot.
+For each function $h$, initially use the cubic of the parent interval
+on the whole split. Its values of $T_h,N_h$ are
+$h'(m)+x^2h'''(m)/6$ and $-h''(m)/2$.
+At an internal knot $b$ let $c$ be the jump of the cubic coefficient
+from left to right and $d=|m-b|$. Put
+\[
+ W=\frac12 x(1-d/x)_+^3 .
+\]
+Subtract $cW$ from $N_h$ and add $cxW$ to $T_h$ if $b$ is
+to the right, or $-cxW$ if to the left. These identities follow
+from the continuity of the first two derivatives at the knot.
+Finally $S_h=h(m)-x^2N_h$. The perspective $2W$ is convex in
+$(x,d)$, with continuous extension $0$ at $x=0$.
+For $0\le u\le1$ a supporting plane is
+$(1+2u)(1-u)^2x-3(1-u)^2d$. Bound the nonnegative error by
+the largest of its values at the four corners of the enclosing
+nonnegative rectangle. This avoids interval division by a split
+whose lower endpoint may be zero.
+
+\paragraph{Choice and verification of weights.}
+The only role of the linear program in \texttt{LP} is to suggest weights.
+It samples \eqref{eq:splitquad} and maximizes a weighted minimum of
+the sampled residuals. The algorithm may add affine adjustments to
+$K,Q$ in the normalized outer parameters. The final binary
+coefficients of these affine functions are taken as exact choices.
+On each outer box the program checks $K>0$ and both weights, then
+uses a second recursive subdivision of the $(a,z)$ square.
+Thus the verified $K,Q$ do not depend on $a,z$. A failed inner test
+requires a finer outer subdivision or terminates the run with failure.
+All accepted boxes use one of the following sufficient checks.
+\begin{enumerate}
+\item Bound $(1-a)L$, $R$ and $D$ from below and test the resulting
+quadratic on an enclosure of $\xi$. Nonnegative coefficients,
+a discriminant test and a value and derivative test at an endpoint
+are sufficient alternatives. One refinement uses a uniform
+nonnegative lower bound on $L$ and keeps the affine dependence of
+$R$ on $a$. It suffices to test both endpoints of $a$ since this
+lower bound is affine in $a$ at each fixed $\xi$.
+\item For either expression $A+\xi E+\xi^2D$ in
+\eqref{eq:splitquad}, choose $t_0$ in the enclosing interval
+of $\xi$, near the minimum of the central quadratic. Keep the
+affine terms together when bounding its value at $t_0$ below by
+$Z$, and its derivative there by $[d-e,d+e]$.
+For $\underline D>0$ it suffices that
+\[
+ Z>0,\qquad 4Z\underline D>
+  \max\{0,d+e,e-d\}^2 .
+\]
+At the left endpoint omit $d+e$, and at the right omit $e-d$.
+This follows by completing the square on each allowed side of $t_0$.
+\item Test $\lambda^2(1-a)L+v(\lambda R+vD)$ directly by
+affine arithmetic. This is \eqref{eq:splitquad} multiplied by
+$\lambda^2>0$.
+\end{enumerate}
+The inner routines can use an unbounded upper endpoint for $\xi$.
+The first-family routine \texttt{main.cpp} uses $10^{60}$ in its place
+when the lower bound for $\lambda$ is nonpositive. Here is a justification.
+In this routine $K,Q$ are independent of $t$, whose upper endpoint is at least
+$2^{-41}$. For each fixed $s,m$ in that box the verified weights
+therefore imply $K<10^{30}$ and $|Q|<10^{19}$ by taking
+$x\ge .0025\cdot2^{-41}>10^{-15}$. The control magnitudes after
+scaling are below $10$, and the spline differentiation rule with
+minimum positive knot gap $.005$ bounds the functions and their first
+two derivatives by $10^{10}$. In particular $|N_h|\le
+\|h''\|_\infty/2$ and $|T_h|\le\|h'\|_\infty$.
+Substitution gives $|R|,|R_0|<10^{50}$.
+The shape check gives $D\ge .108\nu$ by applying concavity to
+$F_m(\sqrt{\cdot})-.108g_0(\sqrt{\cdot})$ at the two mixed values.
+Also $r\le(1+z^2)/2$ in the definition of $\nu$, so $\nu\ge1/8$.
+Both quadratics thus increase beyond the cutoff.
+
+\paragraph{Enclosures and rounding.}
+An affine enclosure with centre $a_0$, slopes $a_i$ and error $e_A$
+denotes $a_0+\sum a_i u_i+[-e_A,e_A]$ with the same independent
+$u_i\in[-1,1]$ throughout each calculation. Write
+$r_A=e_A+\sum |a_i|$, $n_A=|a_0|+r_A$.
+For a product keep the constant and linear terms and take error
+$|a_0|e_B+|b_0|e_A+r_A r_B$ before rounding.
+For a positive argument with lower bound $l>0$ the reciprocal
+and square-root errors, after first-order expansion, are at most
+\[
+ \frac{e_A+r_A^2/l}{a_0^2},\qquad
+ \frac{e_A+r_A^2/(\sqrt l+\sqrt{a_0})^2}{2\sqrt{a_0}}.
+\]
+These follow from the identities for the reciprocal remainder and
+the squared difference of two square roots. If a lower bound is
+insufficient, the program uses absolute bounds $10^{12}$ for
+reciprocals and $10^6$ for roots. In the actual expressions all
+root arguments are in $[0,4]$, $r+z\ge s/2$,
+$1-ky\ge .06$ for $0\le y\le1$, and $D'_k\ge .06^2$.
+Cached posterior enclosures use the same normalized parameter for
+$s$ as the mean calculation or the full parameter interval as an
+independent error.
+
+The arithmetic assumes IEEE binary64, round to nearest with gradual
+underflow, correctly rounded square root, no reassociation and no
+contraction. The programs add $3\cdot10^{-14}$ times the relevant
+absolute scale to the elementary bounds. For sums use $n_A+n_B$,
+for products $n_A n_B$, and for a reciprocal or square root the
+magnitude of the central value. The following details give conservative
+rounding budgets. Put $u=2^{-53}$. A sum of up to six magnitudes costs
+at most $6u/(1-6u)$ times their sum. On expanding the centre, linear
+coefficients and absolute errors in a product, including the sum of
+up to four products in \texttt{linear}, any summand passes through
+fewer than $60$ rounded operations. The corresponding relative
+factor is at most $60u/(1-60u)<6.67\cdot10^{-15}$. The sum of absolute monomials
+before padding is bounded by the corresponding sum of $n_A n_B$.
+For the reciprocal and root one has $r_A<a_0$, and the sum of
+the retained magnitudes is bounded by twice the central magnitude.
+The positive remainder is evaluated with the padded lower endpoint.
+If $l$ is small, its outward allowance of at least $10^{-14}n_A$
+more than compensates the relative rounding of $1/l$ in the
+reciprocal remainder. For example using $l$ in place of
+$a_0-r_A$ gives a relative surplus of at least
+$10^{-14}n_A/(a_0-r_A)$ in that term. The square-root error
+before padding is at most the central root. These budgets fit within
+$3\cdot10^{-14}$, with absolute floors of order $10^{-180}$ in
+the stored errors and interval extraction. Binary input conversion
+of the rational coefficients is enclosed by the same padding.
+
+In the perspective computation take the chosen floating-point $u$
+as an exact supporting parameter. The plane coefficients cost at
+most six relative roundings each, covered by scalar multiplication
+padding. The four corner evaluations use an additional
+$10^{-13}(1+n_x+n_d)$, since for $0\le d\le x$ the ratio is at most
+one and cubing on $[0,1]$ has derivative at most three.
+
+The choice of the affine bound on $x$ uses the midpoint of the mean
+interval. We check that rounding does not move this midpoint across
+a cut. Let $h$ and $r_w$ be the half-widths in $m$ and $w$.
+Initially $.001<h<.026$ and $r_w\ge1/64$. In the subdivision rules
+the score for bisecting $m$ is less than $400h$ and the score for
+$w$ exceeds $.002r_w$. For the latter bound the respective factors
+are at least $.47\cdot.005/.325$ and $.035\cdot.00485/.070$ before
+rounding. At a node eligible for further subdivision the total depth
+is at most $55$. After $37$ bisections of $m$ there have therefore
+been at most $18$ bisections of $w$, and
+\[
+ 400\cdot.026\cdot2^{-37}<.002\cdot2^{-24}\le .002r_w .
+\]
+Thus $m$ is bisected at most $37$ times. The exact midpoint remains
+at distance at least $.001\cdot2^{-37}$ from the original cuts.
+Rounding the initial endpoints and computing the midpoint and half-width
+costs less than $4\cdot10^{-16}$ in absolute error, including the
+propagated error of the half-width. Halvings are exact and each
+subsequent midpoint addition costs at most $2^{-53}$, so the total
+error is less than $5\cdot10^{-15}$. This is smaller than the
+distance just obtained.
+
+Mean bisections have an extra absolute allowance of $10^{-13}$,
+and the other outer parameters have at most $56$ bisections,
+covered by the input padding. The inner dyadic endpoints are exact
+through depth $49$. The final scalar tests use additional
+$2\cdot10^{-13}$ or $3\cdot10^{-13}$ times absolute scales as in
+\texttt{two} and \texttt{quad}. In the latter, for instance, the
+scale is at least $(1+t_0^2)(1+n_A+n_E+n_D)$ for the value,
+and $(1+t_0)(1+n_A+n_E+n_D)$ for the derivative, with a further
+allowance in the squared comparison. Each requires fewer than
+$60$ roundings on any term. No accuracy of the linear program or
+of a subdivision heuristic is assumed.
+
+\paragraph{Reproduction.}
+The command \texttt{bash verify\_splits.sh} in the source directory
+performs the checks in this section. The table conversion, base,
+profile and guard tests are run before the box verification.
+The programs use the same identities with different candidate
+grids and subdivision rules. Some runs check a larger domain by
+omitting the restriction $x\le.055$. The unmodified comparison in
+these runs is sufficient on the smaller domain as well. The terminal counts by parameter
+interval are recorded in \texttt{counts.tsv}. The reference checks used $1\,705\,959$
+accepted outer boxes. Across the two families there are $40$ parameter
+intervals and $28$ original mean knot spans. \CASbody{22}~The program \texttt{coverage.py}
+checks the partition into $1\,120$ pairs, including both end intervals
+truncated at $.0025$ and $.9975$. Only termination with
+success on every listed interval constitutes the split check.
+\end{proof}
+
+\clearpage
+\section{Index of computer-assisted comparisons}\label{app:CAS-index}
+
+The source archive includes the programs, the tables specifying the
+profiles and the verification logs. Run \texttt{bash verify.sh} in
+the extracted directory with assertions enabled. The checks require
+Python~3 with NumPy and SymPy, Bash, GNU utilities, and a C++17
+compiler supporting signed 128-bit integers. Use the binary64
+arithmetic and compilation flags specified in Appendix~\ref{sec:cert}
+and in the accompanying instructions. The split programs and their
+headers, spline tables, and the files \texttt{table.py},
+\texttt{shape.py} and \texttt{guard.py} are in \texttt{split/}.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{.49\linewidth}>{\raggedright\arraybackslash}p{.395\linewidth}@{}}
+\toprule
+Mark & Comparison & Files\\
+\midrule
+\endfirsthead
+\toprule
+Mark & Comparison & Files\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\CASrow{01} & Taylor coefficients near a dictator in \eqref{eq:half-L}. & \texttt{certlow.py}\\
+\CASrow{02} & Polynomial bounds in \eqref{eq:half-scalar} and \eqref{eq:half-margin}. & \texttt{certlow.py}\\
+\CASrow{03} & Profiles, five-bit cases and splits in \cref{thm:mid}. & \texttt{middle.cpp} \texttt{upper.cpp}\\
+\CASrow{04} & Small complements in \cref{sec:midbase} via \cref{lem:medium}. & \texttt{cert16.py}\\
+\CASrow{05} & Polynomial comparison for \eqref{eq:cubpair}. & \texttt{kernel.py}\\
+\CASrow{06} & Base cases and cubic split tests in \cref{thm:cubic}. & \texttt{cubic.cpp}\\
+\CASrow{07} & Removal profiles in \cref{lem:removal} and the estimate in \cref{prop:major}. & \texttt{cert16.py} \texttt{certA.py}\\
+\CASrow{08} & Boundary profile in \eqref{eq:lines}--\eqref{eq:bdtail}. & \texttt{bcert.cpp}\\
+\CASrow{09} & Eight-bit base in \cref{lem:bstar}. & \texttt{uplenum.cpp} \texttt{bcert.cpp}\\
+\CASrow{10} & Shifted two-point inequalities in \cref{lem:bothshifts}. & \texttt{pair\_cert.py} \texttt{verifysh.py}\\
+\CASrow{11} & Local OR comparison in \cref{lem:ann}. & \texttt{certann.py}\\
+\CASrow{12} & Strengthened OR comparison in \cref{lem:annplus}. & \texttt{certplus.py}\\
+\CASrow{13} & The local OR bound for $s\le .005$ in \cref{cor:highor}. & \texttt{certhighor.py}\\
+\CASrow{14} & Profile bounds and splits in \cref{thm:posnoise}. & \texttt{pos.cpp}\\
+\CASrow{15} & Small cubes and shadows in \cref{cor:radcaps}. & \texttt{radial\_small.cpp} \texttt{radial\_tail.cpp}\\
+\CASrow{16} & Layer estimates in \cref{cor:radcaps}. & \texttt{radial\_check.py} \texttt{radial\_tail.py}\\
+\CASrow{17} & Spline conversion and identities in \cref{sec:newind}. & \texttt{table.py} \texttt{audit\_identities.py}\\
+\CASrow{18} & Endpoint structure and curvature in \cref{lem:splinebase}. & \texttt{shape.py}\\
+\CASrow{19} & Six-bit base in \cref{lem:splinebase}. & \texttt{base.cpp} \texttt{lowbase.cpp}\\
+\CASrow{20} & Profile comparisons in \cref{lem:bridgeexception}. & \texttt{guard.py} \texttt{radial\_tail.py}\\
+\CASrow{21} & Universal split comparison in \cref{lem:splits}. & \texttt{main.cpp} \texttt{kmix.cpp} \texttt{mix.cpp} \texttt{fast.cpp} \texttt{slope.cpp} \texttt{eff.cpp} \texttt{lift.cpp}\\
+\CASrow{22} & Partition and reference logs in Appendix~\ref{sec:cert}. & \texttt{coverage.py} \texttt{counts.tsv}\\
+\end{longtable}
+\endgroup
+
+The command \texttt{python3 coverage.py counts.tsv} checks only the
+partition and the recorded counts. Running the comparison programs is
+necessary to verify the inequalities on the continuous parameter ranges.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Yu}
+L.~Yu, ``Local optimality of dictator functions with applications to
+Courtade--Kumar and Li--M\'edard conjectures,''
+arXiv:2410.10147, 2024 (updated manuscript, 2026).
+
+\bibitem{LiMedard}
+J.~Li and M.~M{\'e}dard,
+``Boolean functions: Noise stability, non-interactive correlation
+distillation, and mutual information,''
+\emph{IEEE Transactions on Information Theory}, vol.~67, no.~2,
+pp.~778--789, 2021, doi:10.1109/TIT.2020.3041028.
+
+\bibitem{witsenhausen1975sequences}
+H.~S.~Witsenhausen, ``On sequences of pairs of dependent random variables,''
+\emph{SIAM Journal on Applied Mathematics}, vol.~28, no.~1,
+pp.~100--113, 1975.
+
+\bibitem{mossel2005coin}
+E.~Mossel and R.~O'Donnell, ``Coin flipping from a cosmic source:
+On error correction of truly random bits,'' \emph{Random Structures
+\& Algorithms}, 2005, doi:10.1002/rsa.20062.
+
+\bibitem{CK}
+T.~A.~Courtade and G.~R.~Kumar,
+``Which Boolean functions maximize mutual information on noisy inputs?''
+\emph{IEEE Transactions on Information Theory}, vol.~60, no.~8,
+pp.~4515--4525, 2014, doi:10.1109/TIT.2014.2326877.
+
+\bibitem{samorodnitsky2016entropy}
+A.~Samorodnitsky, ``On the entropy of a noisy function,''
+\emph{IEEE Transactions on Information Theory}, 2016,
+doi:10.1109/TIT.2016.2584625.
+
+\bibitem{YuPhi}
+L.~Yu, ``On the $\Phi$-stability and related conjectures,''
+\emph{Probability Theory and Related Fields}, vol.~186, pp.~1045--1080, 2023,
+doi:10.1007/s00440-023-01209-5.
+
+\bibitem{Chen}
+Z.~Chen, A.~Gohari, A.~Javanmard, H.~Lin, V.~Mirrokni, C.~Nair,
+and D.~P.~Woodruff, ``A proof of the most informative Boolean
+function conjecture,'' arXiv:2609.24931, 2026.
+
+\bibitem{KT}
+V.~K.~Ky and T.~Tran, ``Dictators are most informative,''
+arXiv:2609.24184, 2026.
+
+\bibitem{MB}
+H.~Mahdavifar and A.~Beirami, ``The most informative bit and beyond:
+A proof of the Courtade--Kumar conjecture and multibit extensions,''
+arXiv:2609.26444, 2026.
+
+\bibitem{KramerSaglam}
+D.~Kramer and M.~Saglam, ``On the most informative Boolean function
+under noise,'' preprint, September 2026,
+\url{https://mnsaglam.com/papers/courtade-kumar.pdf}.
+
+\bibitem{OpenAI2}
+OpenAI, ``Sharp binary-information contraction on the discrete cube,''
+research manuscript, 24 September 2026.
+
+\bibitem{BarnesOzgur}
+L.~P.~Barnes and A.~{\"O}zg{\"u}r,
+``The Courtade--Kumar most informative Boolean function conjecture and a
+symmetrized Li--M\'edard conjecture are equivalent,''
+in \emph{2020 IEEE International Symposium on Information Theory (ISIT)},
+pp.~2205--2209, 2020, doi:10.1109/ISIT44484.2020.9174063.
+
+\bibitem{CWY}
+J.~Chen, S.~Watanabe, and L.~Yu,
+``Symmetric noise stability on the hypercube: Order $1/2$,''
+\href{https://arxiv.org/abs/2612.13118}{arXiv:2612.13118}, 2026.
+
+\bibitem{JMW}
+A.~Javanmard, V.~Mirrokni, and D.~P.~Woodruff,
+``A proof of the symmetric $q$-stability conjecture for Boolean functions on $[1/2,9]$,''
+\href{https://arxiv.org/abs/2612.11578}{arXiv:2612.11578}, 2026.
+
+\bibitem{Yu78}
+L.~Yu, ``Noise stability on the hypercube: Order $7/8$,''
+\href{https://arxiv.org/abs/2611.00868}{arXiv:2611.00868}, 2026.
+
+\bibitem{OpenAI}
+OpenAI, ``Hellinger contraction with arbitrary Boolean output bias,''
+manuscript, 24 September 2026.
+
+\bibitem{DIRX}
+P.~Durcik, P.~Ivanisvili, J.~Roos, and X.~Xie,
+``Sharp isoperimetric inequalities on the Hamming cube II:
+The critical exponent,'' arXiv:2602.20462, 2026.
+
+\bibitem{Bobkov}
+S.~G.~Bobkov,
+``An isoperimetric inequality on the discrete cube, and an elementary proof
+of the isoperimetric inequality in Gauss space,''
+\emph{The Annals of Probability}, vol.~25, no.~1, pp.~206--214, 1997.
+
+\bibitem{CN}
+Z.~Chen and C.~Nair, ``On the optimality of dictator functions and
+isoperimetric inequalities on Boolean hypercubes,'' in
+\emph{Proceedings of ISIT}, pp.~3380--3385, 2024.
+
+\bibitem{ODonnell}
+R.~O'Donnell, \emph{Analysis of Boolean Functions}.
+Cambridge University Press, 2014. Revised edition,
+\href{https://arxiv.org/abs/2105.10386}{arXiv:2105.10386}.
+
+\bibitem{MOS}
+E.~Mossel, K.~Oleszkiewicz, and A.~Sen, ``On reverse hypercontractivity,''
+\href{https://arxiv.org/abs/1108.1210}{arXiv:1108.1210}.
+
+\end{thebibliography}
+\end{document}

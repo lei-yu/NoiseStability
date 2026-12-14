@@ -1,0 +1,81 @@
+25 34
+50 68
+75 102
+100 133
+125 155
+150 173
+175 187
+202 201
+PASS 201
+P 16 6 16641/1600000 119 0.010400625
+D 4 2 5547/16000 15 0.3466875
+E 4 0 338367/1600000 5 0.211479375
+B 4 0 12601324707/16000000000 5 0.7875827941875
+Tested 7574 five-bit functions on 265090 intervals.
+Part -1 passed on 70 leaves
+Part 8 passed on 141 leaves
+Part 10 passed on 729 leaves
+Part 11 passed on 1254 leaves
+Part 6 passed on 1629 leaves
+Part 2 passed on 177170 leaves
+Part 3 passed on 25216 leaves
+Part 4 passed on 40275 leaves
+Part 5 passed on 183221 leaves
+Part 0 passed on 273157 leaves
+Part 1 passed on 1368327 leaves
+Local Taylor comparison passed
+Paired bounds on [1/10, 2/5] passed at depths [6, 5, 6]
+Eight margin polynomials on [1/10, 2/5] passed without subdivision
+Paired bounds on [2/5, 1/2] passed at depths [7, 7, 7]
+Eight margin polynomials on [2/5, 1/2] passed without subdivision
+Tested 7574 five-bit functions on 643790 intervals.
+Part -1 passed on 335 leaves
+Part 8 passed on 591 leaves
+Part 9 passed on 88 leaves
+Part 0 passed on 14674 leaves
+Part 1 passed on 34704 leaves
+Part 2 passed on 12638 leaves
+Part 3 passed on 2191 leaves
+Part 4 passed on 1335 leaves
+Part 5 passed on 2891 leaves
+Part 6 passed on 9428 leaves
+Part 7 passed on 8643 leaves
+Tested 7574 five-bit functions on 204498 intervals.
+Part -1 passed on 108 leaves
+Part 8 passed on 82 leaves
+Part 9 passed on 234 leaves
+Part 0 passed on 25951 leaves
+Part 1 passed on 33211 leaves
+Part 2 passed on 11216 leaves
+Part 3 passed on 1382 leaves
+Part 4 passed on 1092 leaves
+Part 5 passed on 3031 leaves
+Part 6 passed on 20410 leaves
+Part 7 passed on 806483 leaves
+0 4 36 0
+4 10 71 0
+10 16 106 0
+16 22 141 0
+22 32 174 0
+32 42 207 0
+42 52 240 0
+52 67 271 0
+67 82 302 0
+82 102 334 0
+102 122 366 0
+122 142 398 0
+142 172 430 0
+172 202 462 0
+202 282 487 377
+282 462 512 652
+462 500 541 668
+500 600 197 817
+600 750 402 915
+750 1000 574 1009
+1000 1500 745 1149
+1500 2150 860 1270
+2150 2700 952 1357
+2700 3100 1074 1432
+3100 3400 1174 1560
+PASS. Bernstein patches 541 basic-profile cells 1174 reverse HC cells 1841
+Initial checks passed.

@@ -1,0 +1,73 @@
+k PASS 108316 /10^6
+g PASS 113888 /10^6
+PASS 15 500 margin > 336 / 10^7
+PASS 500 1000 margin > 434 / 10^7
+PASS 1000 1500 margin > 528 / 10^7
+PASS 1500 2000 margin > 630 / 10^7
+PASS 2000 2500 margin > 728 / 10^7
+PASS 2500 3000 margin > 824 / 10^7
+PASS 3000 3500 margin > 824 / 10^7
+PASS 3500 4000 margin > 831 / 10^7
+PASS 4000 4500 margin > 837 / 10^7
+PASS 4500 5000 margin > 837 / 10^7
+PASS 5000 5500 margin > 824 / 10^7
+PASS 5500 6000 margin > 824 / 10^7
+PASS 6000 6500 margin > 832 / 10^7
+PASS 6500 7000 margin > 834 / 10^7
+Tail guard passed 15
+Tail guard passed 500
+Tail guard passed 1000
+Tail guard passed 1500
+Tail guard passed 2000
+Tail guard passed 2500
+Tail guard passed 3000
+Tail guard passed 3500
+Tail guard passed 4000
+Tail guard passed 4500
+Tail guard passed 5000
+Tail guard passed 5500
+Tail guard passed 6000
+Tail guard passed 6500
+Tail guard passed 7000
+Tail caps passed 23
+PASS 80 count 1211
+PASS 90 count 2422
+PASS 100 count 3629
+PASS 110 count 4836
+PASS 120 count 6051
+PASS 130 count 7263
+PASS 140 count 8474
+PASS 150 count 9685
+PASS 160 count 10895
+PASS 170 count 12100
+PASS 180 count 13300
+PASS 190 count 14496
+PASS 200 count 15692
+PASS 210 count 16888
+PASS 220 count 18084
+PASS 230 count 19280
+PASS 240 count 20484
+PASS 250 count 21696
+PASS 260 count 22906
+PASS 270 count 24114
+PASS 280 count 25321
+PASS 290 count 26527
+PASS 300 count 27730
+PASS 310 count 28934
+PASS 320 count 30138
+PASS 325 count 31323
+PASS 500 count 1185
+PASS 1000 count 2382
+PASS 1500 count 3569
+PASS 2000 count 4752
+PASS 2500 count 5931
+PASS 3000 count 7111
+PASS 3500 count 8291
+PASS 4000 count 9471
+PASS 4500 count 10650
+PASS 5000 count 11830
+PASS 5500 count 13010
+PASS 6000 count 14191
+PASS 6500 count 15377
+PASS 7000 count 16563
+Base and shape checks passed.
