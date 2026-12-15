@@ -1,2 +1,0 @@
-Covered all 1120 pairs of parameter intervals and mean intervals
-Checked all 56 recorded ranges with 1705959 accepted outer boxes and 2055734916 inner evaluations.

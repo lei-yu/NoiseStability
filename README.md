@@ -1,96 +1,116 @@
 # Noise Stability on the Hypercube: Order 1/2
 
-This Lean formalization accompanies the paper of the same title. It uses Lean 4.19.0 and Mathlib v4.19.0. Section numbers and numbered computational checks refer to the paper. The mathematical comments in the source files are in English.
+**Lei Yu · Nankai University**
 
-**Scope of the formalization.** The half-order lower bound in arbitrary dimension in Theorem 1 and the full range of orders in Theorem 2 remain conditional on `NoiseStability.Remaining`. The project does not yet prove this proposition. Lean proofs of the sharpness of the lower endpoint in Theorem 1, the equivalence of the two main inequalities including their equality cases, and several special cases are independent of this assumption.
-
-**Verification results.** All 44 modules compiled in a clean output directory with no warnings. The 12,328-line single-file edition also compiled independently. Of the 71 public declarations audited, 4 depend on no axioms and 67 depend only on `propext`, `Classical.choice`, and `Quot.sound`. The Lean proofs use no `sorry`, `admit`, `native_decide`, or user-defined axioms. A separate check of the spline grid passed all 3,720,000 integer comparisons.
-
-## Getting started and reproducing the checks
-
-The single-file edition, `NoiseStability_Half.lean`, imports only Std and Mathlib. Place it in an existing Mathlib v4.19.0 project and run `lake env lean NoiseStability_Half.lean`. Use one edition at a time because the single-file and modular editions declare the same names.
-
-For the modular edition, start with the three propositions in `NoiseStability/Statements.lean`, then inspect `Remaining` in `NoiseStability/Main.lean`. You can check each module individually once its imports have been built. With elan, Git, and Python 3.9 or later installed, run the following commands from the root of the extracted project.
-
-```bash
-lake update
-lake exe cache get
-lake build
-lake env lean Audit.lean
-lake env lean --run scripts/check_spline_grid.lean
-```
-
-The initial setup requires internet access to download Lean, Mathlib, and their dependencies. For a clean rebuild and audit, run
-
-```bash
-lake env python3 scripts/verify.py
-```
-
-The script compiles all modules in dependency order in a fresh temporary directory, checks theorem signatures and axiom dependencies, and runs the separate spline-grid check. Set `JOBS=1` to run one compilation at a time. The accompanying `verification.log` records the results and the SHA-256 digest of each module's source file. The recorded run invoked the Lean compiler directly with locally installed, pinned Mathlib dependencies. The Lake commands above reproduce the checks on a machine with internet access.
-
-**How to read the audit.** `#print axioms` lists only axiom dependencies. An unproved hypothesis can also appear as an argument in a theorem's type. Inspect `#check theorem1`, `#print Remaining`, and the fields of the corresponding structures. Even when the audit lists only Lean's standard foundational axioms, a proof of `Remaining → OneSidedHalf` still requires a proof of `Remaining` to establish `OneSidedHalf`.
-
-## Notation
-
-The definition `Cube n := Fin n → Bool` encodes −1 as `false` and +1 as `true`. Functions are real-valued, with `Boolean f` restricting their values to 0 and 1. The operator `avg` takes the uniform average over the finite cube, and `noise ρ f` applies the product transition kernel. The one-sided quantity `half ρ f` is the average of the square root of the noisy posterior. The benchmark `benchmark ρ` is the average of the square roots of the two probabilities $(1-ρ)/2$ and $(1+ρ)/2$.
-
-The predicate `Dictator f` allows either sign of a coordinate. For `boundary α f`, each vertex where $f=0$ contributes the number of its neighbors in the support of $f$, raised to the power $α$. All other vertices contribute zero. The average is over the entire cube.
-
-## Results independent of `Remaining`
-
-The table omits the outer namespace `NoiseStability.` from declaration names. Throughout, $s=\sqrt{1-\rho^2}$.
-
-| Paper section | Lean declarations | Result or hypotheses |
-|---|---|---|
-| §§1–2 | `score_dictator`, `score_neg`, `score_zero`, `score_one` | The dictator value, invariance under a change in the sign of the correlation, and the endpoint values |
-| §2 | `compress` | Monotone compression and transfer of the equality case back to the original function |
-| §3 | `reverse_half`, `lowL_bound`, `lowL_strict` | Reverse hypercontractivity at low correlation and an estimate for nested sections that reduces strictness near dictators to the endpoint δ = 9/40 |
-| §3 | `psi_lower`, `lowBound_strict` | Two scalar inequalities in the low-correlation argument |
-| §4 | `MidQuartic.exists_mid_quartic` | A quartic lower bound on the gain at intermediate correlations |
-| §5 | `CubicCheck.mark05`, `CubicCheck.increment` | The polynomial certificate for check 05 and a lower bound on the increment derived from the scalar equation |
-| §6 | `Pair.pair`, `Removal.refined` | The two-point comparison and the induction for a given admissible profile |
-| §6 | `UpperTail.half_ge_rho` | An explicit upper-tail lower bound for functions of mean at least 0.998 when s ≤ 0.54 and 0 ≤ ρ < 1 |
-| §6 | `FullRadius.near_dictator_full` | Strictness at high correlation when the distance to a signed dictator is positive and at most 1/25 |
-| §§7, 12 | `shifted_boundary`, `small_boundary`, `quantitative_near` | The shifted boundary estimate, the small-set bound, and the quantitative conclusion within distance 1/100 of a signed dictator |
-| §9 | `SmallChecks.layer37` | Integer checks for the 37-bit layer bound and extension to each linear segment |
-| §11 | `Spline.select_any`, `Spline.Selection.strictConcave` | Selection of a profile from two families of control points and strict concavity of the corrected cost |
-| §11 and appendices | `Certificates.k_coefficients`, `Certificates.g_coefficients`, `Coverage.partition` | Integer certificates for the spline control points and coverage of the listed tasks |
-| §12 | `second_moment_strict`, `two_contact`, `transfer_gap` | Strictness of the second-moment inequality, two-point contact, and a bound on the Tsallis deficit |
-| §12 | `half_iff_tsallis` | Equivalence of the half-order and full-range Tsallis inequalities, including the equality cases |
-| §12 | `first_variation`, `boundary_majority`, `sharpness_rho` | The boundary expansion and majority-function counterexamples for every 0 < α < 1/2 |
-| Example in §1 | `SmallChecks.four_asymmetry` | The difference between the leading terms for a set and its complement in dimension four |
-| Additional results | `sharp_of_band`, `tsallis_small` | A sufficient condition when all posterior values lie between the two dictator posteriors, and the full result in dimensions at most two |
-
-## Remaining proof obligations
-
-| Range | Structure or proposition | What remains to be proved |
-|---|---|---|
-| 0 < ρ ≤ 1/2 | `LowChecks` | The strict scalar inequality at δ = 9/40 and the spectral and even-part estimates for functions far from dictators |
-| 1/2 ≤ ρ ≤ 183/200 | `Profiles.Middle` | Construction of the profile, the low-dimensional base cases, the estimates at both ends of the mean interval, and strict gain in the splitting step |
-| 183/200 ≤ ρ ≤ √143359 / 400 | `Profiles.Cubic` | The crossover inequalities for the two profiles, the small-mean estimate, the low-dimensional base cases, and both split comparisons for the cubic correction |
-| 1/400 ≤ s ≤ 13/40 | `Spline.Numerics` | The six-dimensional base case for the selected spline, the radial and annular estimates, the remaining profile comparisons, and feasibility of the split comparison on the entire square |
-| 0 < s ≤ 1/400 | `HighInputs` | The quantitative estimate for increasing balanced functions at distance at least 1/125 from every positive dictator |
-
-The theorem `interior` proves that the five ranges cover all interior correlations and transfers the equality cases. The outstanding hypotheses include analytic inequalities and combinatorial induction arguments. Successful execution of the paper's original programs alone cannot discharge them in Lean.
-
-### Corollary 3
-
-The theorem `corollary3` requires only `Boundary.FarEstimate`, the estimate in the last row of the table. To retain the constants in the paper, `TinyProfile.lean` uses
+This repository contains the Python and C++ programs, numerical tables and reference results for the 22 computer-assisted comparisons in Appendix B of *Noise Stability on the Hypercube: Order 1/2*. For a balanced Boolean function on the discrete hypercube and $0\le \rho\le 1$, the main inequality is
 
 $$
- B(t)=t(1-t)\left(1.61-0.75t(1-t)+\frac{1}{1+30t}\right).
+\mathbb E\sqrt{T_\rho f}\;\ge\;\frac{\sqrt{1+\sqrt{1-\rho^2}}}{2}.
 $$
 
-For $0\le t\le 0.01$, the proof establishes `B(t) ≥ 2t + 2 min(0.28t, 0.00012)`. Passing to the limit in `Removal.boundary_refined` gives the required small-set bound. The theorems `ShiftScalar.scalar` and `Shifted.shifted` give the shifted estimate for the other section.
+The programs verify the computational steps. The analytic arguments and the derivation of the main results are in the paper.
 
-The theorem `Boundary.sorting` tracks the distances before and after sorting each coordinate. The proposition `Boundary.Quantitative` asserts that the lower bound holds for some signed dictator. This is equivalent to stating it in terms of the nearest dictator because the lower bound is nondecreasing in the distance and the set of signed dictators is finite.
+## Getting started
 
-## Reference materials and computational certificates
+Run the commands from the repository root on **Linux x86-64**. Install Bash, GNU coreutils, GNU xargs, Python 3.10 or newer, and GNU C++17 with libstdc++, 128-bit integers, OpenMP and the undefined behavior sanitizer. On a Mac, use an x86-64 Linux environment to reproduce the reference configuration.
 
-The `reference/` directory contains the paper, its LaTeX source, the Python and C++ programs, the spline control tables, and the original run logs. These files supply the mathematical statements and data. Compiling the Lean proofs does not require running the original programs. The appendix to the paper indexes 22 computational checks.
+The [reference environment](results/environment.txt) used Python 3.12.16 and GCC 14.2.0. With Python 3.12, install the reference Python packages as follows.
 
-- **Check 05.** The script `scripts/cubic_coeffs.py` uses SymPy to generate the coefficients. Lean verifies the polynomial identities and sign conditions on the closed intervals, including the endpoints.
-- **Check 18.** The command `scripts/extract_splines.py reference/split` reads the 42 tables row by row as integers. The files `Certificates.lean` and `Curvature.lean` provide the control-point certificates and their analytic consequences. The executable grid check is a separate diagnostic.
-- **Check 22.** The script `scripts/job_data.py` generates `Jobs.lean` from the original task list. The coverage theorem verifies the order, ranges, and multiplicities of all 1,120 tasks. The counting theorem checks the aggregate totals. Check 21 still requires a proof of the comparison on each parameter box.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy==2.3.5 sympy==1.14.0
+python3 verify_env.py
+```
 
-The script `scripts/single_file.py` assembles the single-file edition in dependency order and preserves the proofs in each module. The project includes all generated Lean files, so Lean verification requires neither SymPy nor data regeneration.
+### Quick checks
+
+```bash
+sha256sum -c SHA256SUMS
+python3 check_logs.py
+python3 audit_identities.py
+```
+
+These commands check the distributed files, cross-check both reference logs against the 56 tasks, and verify the exact identities and all 42 spline tables. The log checker invokes [coverage.py](coverage.py). The quick checks do not rerun the universal split comparisons.
+
+### Full verification
+
+```bash
+unset BASE_ONLY PYTHONOPTIMIZE
+bash verify.sh
+```
+
+Keep assertions enabled in Python and C++. The script stops on failure. A successful run ends with **All checks passed.** All computations run locally after the dependencies are installed. To save a fresh transcript with fewer parallel workers, use Bash and run
+
+```bash
+set -o pipefail
+JOBS=2 OMP_NUM_THREADS=2 bash verify.sh 2>&1 | tee verification.log
+```
+
+### Run individual groups
+
+    python3 audit_identities.py
+    bash verify_initial.sh
+    bash verify_aux.sh
+    bash verify_splits.sh
+
+The exact audit expands the rational identities, checks the conversion error of the stored polynomial coefficients, and tests continuity through the second derivative at all knots of all 42 tables. The initial group checks the low and intermediate ranges, the cubic correction and the profile estimates. The auxiliary group checks the local OR estimates, the eight-bit boundary enumeration, the positive-noise induction and the layer comparisons. The split group converts all splines and runs the shape, profile, base-case and split checks.
+
+The scripts use temporary directories. JOBS controls the number of simultaneous split jobs, and OMP_NUM_THREADS controls the OpenMP programs. Both default to 4. OPENMP=0 is available for a serial build of the initial comparisons. For a diagnostic that stops before the universal split comparisons, run
+
+    BASE_ONLY=1 bash verify_splits.sh
+
+The checksums and the coverage script test integrity and task coverage. Verifying the inequalities on the boxes requires the compiled programs.
+
+## Index of computational comparisons
+
+Numbers follow Appendix B. The split programs use the headers in [split/](split/).
+
+| Check | Comparison | Files |
+| --- | --- | --- |
+| 01 | Taylor coefficients near a dictator | [`certlow.py`](certlow.py) |
+| 02 | Polynomial majorants and margins | [`certlow.py`](certlow.py) |
+| 03 | Intermediate profiles, five-bit cases and splits | [`middle.cpp`](middle.cpp), [`upper.cpp`](upper.cpp) |
+| 04 | Small complements at intermediate correlations | [`cert16.py`](cert16.py) |
+| 05 | Polynomial comparison for the cubic increment | [`kernel.py`](kernel.py) |
+| 06 | Cubic base cases and split tests | [`cubic.cpp`](cubic.cpp) |
+| 07 | Removal profiles and the dictator neighborhood | [`cert16.py`](cert16.py), [`certA.py`](certA.py) |
+| 08 | Boundary profile | [`bcert.cpp`](bcert.cpp) |
+| 09 | Eight-bit boundary base | [`uplenum.cpp`](uplenum.cpp), [`bcert.cpp`](bcert.cpp) |
+| 10 | Shifted two-point inequalities | [`pair_cert.py`](pair_cert.py), [`verifysh.py`](verifysh.py) |
+| 11 | Local two-bit OR comparison | [`certann.py`](certann.py) |
+| 12 | Strengthened OR comparison | [`certplus.py`](certplus.py) |
+| 13 | Local OR bound for $s\le 0.005$ | [`certhighor.py`](certhighor.py) |
+| 14 | Positive-noise profiles and splits | [`pos.cpp`](pos.cpp) |
+| 15 | Small cubes and shadows | [`radial_small.cpp`](radial_small.cpp), [`radial_tail.cpp`](radial_tail.cpp) |
+| 16 | Hamming layer estimates | [`radial_check.py`](radial_check.py), [`radial_tail.py`](radial_tail.py) |
+| 17 | Spline conversion and identities | [`split/table.py`](split/table.py), [`audit_identities.py`](audit_identities.py) |
+| 18 | Endpoint structure and curvature | [`split/shape.py`](split/shape.py) |
+| 19 | Six-bit base | [`split/base.cpp`](split/base.cpp), [`split/lowbase.cpp`](split/lowbase.cpp) |
+| 20 | Profile comparisons for exceptional sections | [`split/guard.py`](split/guard.py), [`radial_tail.py`](radial_tail.py) |
+| 21 | Universal split comparison | [`split/main.cpp`](split/main.cpp), [`split/kmix.cpp`](split/kmix.cpp), [`split/mix.cpp`](split/mix.cpp), [`split/fast.cpp`](split/fast.cpp), [`split/slope.cpp`](split/slope.cpp), [`split/eff.cpp`](split/eff.cpp), [`split/lift.cpp`](split/lift.cpp) |
+| 22 | Task partition and reference counts | [`coverage.py`](coverage.py), [`counts.tsv`](counts.tsv), [`check_logs.py`](check_logs.py) |
+
+## Split comparison
+
+The 56 rows of counts.tsv specify runs covering 1,120 pairs of parameter intervals and original mean knot spans. The k-family suffix is 1,000 times s and the g-family suffix is 100,000 times s. The first g-family pair is used only on a subinterval that starts below 1/400. The two families meet at s = 0.070. Their control values may differ there.
+
+Each row calls the indicated executable with two table suffixes, the first mean-span index, and the exclusive last index. The 28 spans are indexed from 0 to 27. The first and last are restricted to the central range [.0025,.9975]. On the remaining tails the proof uses concavity and linearity.
+
+| Files in split/ | Purpose |
+| --- | --- |
+| k*.txt and g*.txt | Integer spline controls for B, A1, A2 in units of 10^(-11) |
+| table.py | Rational conversion of spline controls to local cubics by de Boor recursion |
+| shape.py and guard.py | Curvature, endpoint identities and profile comparisons |
+| base.cpp and lowbase.cpp | Six-bit up-set enumeration and integer enclosures |
+| main.cpp and kmix.cpp | First family with different grids for proposing weights |
+| mix.cpp, fast.cpp, slope.cpp, eff.cpp and lift.cpp | Second family with different proposals, caching and subdivisions |
+| Headers | Affine arithmetic, divided differences, posterior coefficients and proposal solver |
+
+The last large-mean comparison also uses radial_tail.py in the root directory. Some split programs prove the inequality without the extra restriction. The linear program only proposes weights. The routines two and quad prove sufficient inequalities on whole boxes of posterior pairs. Appendix A specifies the error budgets and the checks close to a zero split.
+
+## Reproducibility and scope
+
+The split verifier assumes IEEE 754 binary64 with round-to-nearest, correctly rounded square root and gradual underflow. Use the flags in verify_splits.sh, in particular -ffp-contract=off and -fno-fast-math. The remaining programs use rational or integer enclosures.
+
+The reference output in results/split_ranges.log records the original ranges in table order. The manuscript preparation run is summarized in results/full_splits.log in completion order. The logs for the initial, auxiliary, base, identity and coverage checks are in the same directory. Run `python3 check_logs.py` to compare the two recorded runs with counts.tsv. The reference totals are 1,705,959 accepted outer boxes and 2,055,734,916 inner evaluations. The inner counter includes attempts that triggered additional outer subdivisions. Repeating the proof on another system can change these counts through the proposal solver. A new calculation should be judged by successful verification of all parameter ranges.
